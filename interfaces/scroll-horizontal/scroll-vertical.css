@@ -1,0 +1,82 @@
+body{
+    margin: 0;
+    overflow-x: hidden;
+    background-color: hotpink;
+}
+
+main{
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    position: absolute;
+    top: 92px;
+    overflow-y: auto;
+    scroll-snap-type: y proximity;
+}
+
+section{
+    background-size: cover;
+    position: relative;
+    flex: 0 0 100%;
+    border-radius: 15%;
+    scroll-snap-align: center;
+}
+
+section:nth-child(1){
+    background-image: url("https://images2.alphacoders.com/118/thumb-1920-1184687.jpg");
+    margin-top: 25vh;
+}
+
+section:nth-child(2){
+    background-image: url("https://images6.alphacoders.com/130/thumb-1920-1304699.png");
+}
+
+section:nth-child(3){
+    background-image: url("https://images6.alphacoders.com/124/thumb-1920-1241083.jpg");
+}
+
+section:nth-child(4){
+    background-image: url("https://images7.alphacoders.com/129/thumb-1920-1291380.jpg");
+}
+
+section:nth-child(5){
+    background-image: url("https://images4.alphacoders.com/141/thumb-1920-1417823.jpg");
+    margin-bottom: 25vh;
+}
+
+p{
+    position: absolute;
+    top: 100px;
+    left: 100px;
+    width: 40%;
+    height: 30vh;
+    background-color: rgba(255, 255, 255, 0.5);
+    color: black;
+    padding: 1rem;
+}
+
+nav{
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    z-index: 1;
+}
+
+ol{
+    display: flex;
+    list-style: none;
+}
+
+li{
+    display: flex;
+}
+
+a{
+    color: inherit;
+    text-decoration: none;
+    padding: 1rem;
+}

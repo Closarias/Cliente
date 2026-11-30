@@ -22,9 +22,15 @@
 
         form{
             width: 80%;
-            margin: 10px 0;
+            margin: 10px auto;
             display: flex;
             justify-content: space-between;
+        }
+
+        div {
+            width: 80%;
+            margin: auto;
+            font-size: 30px;
         }
     </style>
 </head>
@@ -38,6 +44,8 @@
         </select>
     </form>
 
+    <div></div>
+
     <p></p>
 
     <script>
@@ -45,6 +53,7 @@
         let fichaUsuario = "";
         let fichaOrdenador = "";
         let final = false;
+        let movimientos = 0;
 
         window.onload = function(){
             tablero.forEach(function (valor, indice){
@@ -60,7 +69,10 @@
 
                 document.forms[0].style.display = "none";
 
-                comprobar(fichaUsuario);
+                comienzo = Math.ceil(Math.random()*2);
+                comienzo == 1 ? (primero = "Ordenador", mueveOrdenador()) : primero = "Usuario";
+
+                document.querySelector("div").innerHTML = `Usuario es ${fichaUsuario} | Ordenador es ${fichaOrdenador}. Comienza ${primero}`;
             }
         }
 
@@ -71,14 +83,16 @@
                 tablero[pos1][pos2] = fichaUsuario;
 
                 comprobar(fichaUsuario);
-                setTimeout(mueveOrdenador(), 500);
+                final == false ? setTimeout(mueveOrdenador, 500) : void(0);
             } else {
                 alert("Elige X u O, y pulsa una casilla vacía")
             }
         }
 
         function comprobar(laFicha){
-            ganador = laFicha == fichaUsuario ? "Usuario" : "Ordenador";
+            movimientos++;
+
+            let ganador = laFicha == fichaUsuario ? "Usuario" : "Ordenador";
 
             tablero[0][0] == laFicha && tablero[0][1] == laFicha && tablero[0][2] == laFicha ? final = true : void(0);
             tablero[1][0] == laFicha && tablero[1][1] == laFicha && tablero[1][2] == laFicha ? final = true : void(0);
@@ -90,14 +104,19 @@
             tablero[0][2] == laFicha && tablero[1][1] == laFicha && tablero[2][0] == laFicha ? final = true : void(0);
 
             final ? confirm(`Ha ganado ${ganador}, ¿Otra partida?`) ? location.reload() : void(0) : void(0);
+
+            if (final == false && movimientos == 9) {
+                final = true;
+                confirm("Empate, ¿Otra partida?") ? location.reload() : void(0);
+            }
         }
 
         function mueveOrdenador(){
             if (final == false){
-                fila = Math.floor(Math.random()*3);
-                columna = Math.floor(Math.random()*3);
+                let fila = Math.floor(Math.random()*3);
+                let columna = Math.floor(Math.random()*3);
 
-                posicion = (fila * 3) + columna;
+                let posicion = (fila * 3) + columna;
                 document.querySelectorAll("span")[posicion].innerHTML == "" ? (document.querySelectorAll("span")[posicion].innerHTML = fichaOrdenador, tablero[fila][columna] = fichaOrdenador, comprobar(fichaOrdenador)) : mueveOrdenador();
             }
         }

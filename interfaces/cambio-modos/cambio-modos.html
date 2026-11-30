@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cambio modos</title>
+    <style>
+        :root{
+            color-scheme: light;
+            --fondo: light-dark(white, black);
+            --texto: light-dark(black, white);
+        }
+
+        :root:has(header :checked){
+            color-scheme: dark;
+        }
+
+        body{
+            width: 80%;
+            margin: 0 auto;
+            border: 1px solid var(--texto);
+        }
+
+        header{
+            border-bottom: 1px solid var(--texto);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+        }
+
+        h1{
+            margin: 0;
+        }
+
+        main{
+            padding: 10%;
+        }
+
+        input{
+            display: none;
+        }
+
+        label{
+            width: 60px;
+            height: 30px;
+            background-color: blue;
+            display: block;
+            border-radius: 999px;
+            position: relative;
+        }
+
+        label:after{
+            content: "";
+            width: 30px;
+            height: 30px;
+            background-color: dodgerblue;
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        :checked+label{
+            background-color: midnightblue;
+        }
+
+        :checked+label:after{
+            background-color: cornflowerblue;
+            left: 30px;
+        }
+
+        main label {
+            display: inline-block;
+            width: 40px;
+            height: 20px;
+            margin-right: 15px;
+        }
+
+        main label:after{
+            width: 17px;
+            height: 17px;
+            border: 1px solid var(--texto);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Web</h1>
+        <input type="checkbox" id="modo" name="modo">
+        <label for="modo"></label>
+    </header>
+    <main>
+        <section>
+            <article>
+                <p>
+                    Utilizamos cookies. Marca cuáles quieres aceptar
+                </p>
+                <p><input type="checkbox" id="tecnicas" name="tecnicas"><label for="tecnicas"></label>Cookies técnicas</p>
+                <p><input type="checkbox" id="comerciales" name="comerciales"><label for="comerciales"></label>Cookies comerciales</p>
+                <p><input type="checkbox" id="chocolate" name="chocolate"><label for="chocolate"></label>Cookies chocolate</p>
+                <p><input type="checkbox" id="informaticas" name="informaticas"><label for="informaticas"></label>Cookies informáticas</p>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

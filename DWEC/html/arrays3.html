@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Arrays</title>
+</head>
+<body>
+
+    <script>
+        window.onload = function() {
+            tablero.forEach(function (valor, indice) {
+                valor.forEach(function (valor2, indice2) {
+                    document.querySelector("p").innerHTML += `<span onclick="pintar(this, ${indice}, ${indice2})"></span>`;
+                });
+            });
+        }
+
+        let tablero = [["X", "O", ""], ["", "X", "O"], ["O", "", "O"]];
+        let miTablero = [];
+        letFichaOrdenador = "X";
+
+        for (let i = 0; i < 3; i++) {
+            miTablero.push(tablero[i].map(miFuncion));
+        }
+
+        function miFuncion(elemento){
+            switch (elemento){
+                case "X" : return 5; break;
+                case "O" : return -5; break;
+                case "" : return 0; break;
+            }
+        }
+
+        let calculos = [];
+
+        calculos.push(miTablero[0].reduce((suma, n) => suma + n, 0));
+        calculos.push(miTablero[1].reduce((suma, n) => suma + n, 0));
+        calculos.push(miTablero[2].reduce((suma, n) => suma + n, 0));
+
+        calculos.push(miTablero.reduce((total, fila) => total + fila[0], 0));
+        calculos.push(miTablero.reduce((total, fila) => total + fila[1], 0));
+        calculos.push(miTablero.reduce((total, fila) => total + fila[2], 0));
+
+        calculos.push(miTablero.reduce((total, fila, indice) => total + fila[indice], 0));
+        calculos.push(miTablero.reduce((total, fila, indice) => total + fila[fila.length - 1 - indice], 0));
+
+        let mayor = calculos.indexOf(Math.max(...calculos))
+        let menor = calculos.indexOf(Math.min(...calculos))
+
+        calculos[mayor] * -1 > calculos[menor] ? decision = mayor : decision = menor;
+        fichaOrdenador == "X" ? mayor == menor ? decision = mayor : decision = menor : void(0);
+
+        switch (decision){
+            case 0 : mueveOrdenador [[0,0],[0,1],[0,2]]; break;
+            case 1 : mueveOrdenador [[1,0],[1,1],[1,2]]; break;
+            case 2 : mueveOrdenador [[2,0],[2,1],[2,2]]; break;
+            case 3 : mueveOrdenador [[0,0],[1,0],[2,0]]; break;
+            case 4 : mueveOrdenador [[0,1],[1,1],[2,1]]; break;
+            case 5 : mueveOrdenador [[0,2],[1,2],[2,2]]; break;
+            case 6 : mueveOrdenador [[0,0],[1,1],[2,2]]; break;
+            case 7 : mueveOrdenador [[0,2],[1,1],[2,0]]; break;
+        }
+
+        function nueva(...argumentos){
+            argumentos.forEach((valor, indice) => {
+                posicion = valor[0] * 3 + valor[1];
+                fila = valor[0];
+                columna = valor[1];
+                document.querySelectorAll("span")[posicion].innerHTML == "" ? (document.querySelectorAll("span")[posicion].innerHTML = fichaOrdenador, tablero[fila][columna] = fichaOrdenador, comprobar(fichaOrdenador)) : mueveOrdenador();
+            })
+        }
+    </script>
+
+</body>
+</html>

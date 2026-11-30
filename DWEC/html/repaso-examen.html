@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Repaso</title>
+    <!--<script src="../js/mifichero.js" defer></script>-->
+</head>
+<body>
+
+    <script>
+
+        let a = 0; //variables
+        const NOMBRE = "Espirales"; //constantes
+
+        // --FORMAS DE INICIAR EL SCRIPT--
+
+        // window.onload = nombreFuncion;
+        //window.onload = function() {}
+        //window.onload = () => {}
+        window.addEventListener("load", function() {
+
+            // --YA DENTRO DEL SCRIPT--
+
+            true ? alert ("hola") : alert ("Adiós"); //Condicional ternario
+            let nombre = a == 0 ? "Macarrones" : "Espaguetis"
+
+            for (let i = 0; i < 10; i++) { //locales las variables dentro de llaves y los parámetros de una función
+                console.log(i);
+            }
+            console("I vale: " + i); //variable local -> No muestra resultado fuera de llaves
+
+            function nueva(num1, num2) {
+                // alert(num1 + num2); //No da nada porque faltan los valores
+                return num1 + num2;
+            }
+            let suma = nueva(2, 5);
+
+            // --BUCLES--
+
+            while (a < 4) {
+                //reglas
+            }
+
+            do {
+                alert(a);
+            } while (a < 5);
+
+            switch (a) {
+                case 1 : alert("hola"); break;
+                case 2 : alert("adiós"); break;
+                default : alert("Macarrones");
+            }
+
+        });
+    </script>
+
+</body>
+</html>

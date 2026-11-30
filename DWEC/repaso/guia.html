@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Guía de examen DWEC</title>
+    <style>
+        /* CSS de la propia guía: lectura sencilla, sin librerías externas. */
+        * { box-sizing: border-box; }
+        body {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            color: #202124;
+            font: 16px/1.55 Arial, sans-serif;
+        }
+        h1, h2 { line-height: 1.2; }
+        h2 { margin-top: 2rem; border-bottom: 1px solid #bbb; padding-bottom: .35rem; }
+        h3 { margin-bottom: .4rem; }
+        .codigo {
+            display: block;
+            width: 100%;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f1f1f1;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            color: inherit;
+            font: 14px/1.45 Consolas, "Courier New", monospace;
+            resize: vertical;
+        }
+
+        .ejemplo { margin: 1rem 0; padding: 1rem; border: 1px solid #bbb; }
+        .prueba { margin-top: .75rem; padding: .75rem; background: #f7f7f7; }
+        label { display: inline-block; margin: .25rem .25rem .25rem 0; }
+        input, select, button { margin: .25rem; padding: .4rem; font: inherit; }
+        button { cursor: pointer; }
+        output { display: block; min-height: 1.5em; margin-top: .5rem; font-weight: bold; }
+        .resaltado { padding: .4rem; background: #fff3a6; }
+        .fila-scroll { display: flex; gap: .5rem; overflow-x: auto; padding: .5rem; }
+        .fila-scroll span { flex: 0 0 10rem; padding: 1rem; background: #e5e5e5; }
+        @media (max-width: 600px) {
+            body { padding: .8rem; }
+        }
+    </style>
+</head>
+<body>
+    <h1>DWEC: guía para el examen</h1>
+    <p>Un solo archivo HTML con apuntes, código de ejemplo y pruebas que funcionan. Los bloques grises son código de referencia; usa los controles para probar algunos ejemplos.</p>
+
+    <h2>1. HTML: estructura y formularios</h2>
+    <p>HTML define el contenido. Esta página está escrita en un único archivo: el CSS está en el bloque style y el JavaScript en el bloque script. También se pueden enlazar archivos externos, pero no es obligatorio.</p>
+    <textarea class="codigo" rows="13" readonly spellcheck="false" aria-label="Ejemplo de código"><!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Título</title>
+    <style> /* reglas CSS */ </style>
+</head>
+<body>
+    <h1>Contenido</h1>
+    <script> /* instrucciones JavaScript */ </script>
+</body>
+</html></textarea>
+    <p>head contiene configuración; body, lo que se muestra. h1–h6 son títulos, p párrafos, div contenedor, span texto en línea, a enlace y button botón. En formularios usa label, input, select y textarea. El for del label debe coincidir con el id del control.</p>
+    <textarea class="codigo" rows="5" readonly spellcheck="false" aria-label="Ejemplo de código"><form id="datos">
+    <label for="edad">Edad</label>
+    <input id="edad" name="edad" type="number" min="0" required>
+    <button type="submit">Enviar</button>
+</form></textarea>
+
+    <h2>2. CSS: selectores y modelo de caja</h2>
+    <p>CSS selecciona elementos y define su aspecto. p selecciona etiquetas, .clase selecciona class y #id selecciona un id. El id debería ser único. Si varias reglas chocan, intervienen especificidad y orden.</p>
+    <textarea class="codigo" rows="11" readonly spellcheck="false" aria-label="Ejemplo de código">p { color: navy; }                 /* etiqueta */
+.aviso { color: red; }             /* class="aviso" */
+#salida { font-weight: bold; }      /* id="salida" */
+
+* { box-sizing: border-box; }
+.caja {
+    width: 200px;
+    padding: 10px;                  /* espacio interior */
+    border: 1px solid black;
+    margin: 10px;                   /* espacio exterior */
+}</textarea>
+    <p>La caja se compone de contenido, padding, borde y margin. display: none oculta y quita el espacio; display: flex o grid organiza hijos.</p>
+
+    <h3>Flex, grid, responsive y scroll</h3>
+    <textarea class="codigo" rows="18" readonly spellcheck="false" aria-label="Ejemplo de código">/* Flexbox: distribuir en una dimensión */
+.fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Grid: filas y columnas */
+.rejilla {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+/* Responsive: cambiar reglas según el ancho */
+@media (max-width: 600px) {
+    .rejilla { grid-template-columns: 1fr; }
+}
+
+/* Scroll horizontal */
+.carrusel {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+.carrusel > * { flex: 0 0 80%; scroll-snap-align: start; }</textarea>
+    <p>La siguiente fila usa realmente display:flex y overflow-x:auto. Desplázala horizontalmente.</p>
+    <div class="fila-scroll" aria-label="Ejemplo de scroll horizontal">
+        <span>Elemento 1</span><span>Elemento 2</span><span>Elemento 3</span><span>Elemento 4</span>
+    </div>
+    <p>Unidades: px fijo; % relativo al contenedor; rem relativo al tamaño base; vw/vh relativo a la ventana. :hover y :focus son estados; @media aplica estilos bajo una condición.</p>
+
+    <h2>3. JavaScript: variables, tipos y operadores</h2>
+    <textarea class="codigo" rows="9" readonly spellcheck="false" aria-label="Ejemplo de código">const nombre = "Ana";       // no reasignar
+let contador = 0;           // se puede reasignar
+const activo = true;        // boolean
+let sinValor;               // undefined
+const vacio = null;
+
+const numero = Number("12");     // 12
+parseInt("12", 10);              // entero
+parseFloat("3.5");               // decimal</textarea>
+    <p>Tipos habituales: string, number, boolean, undefined, null, array y object. input.value es string: conviértelo antes de calcular. "2" + 3 da "23"; Number("2") + 3 da 5.</p>
+    <textarea class="codigo" rows="12" readonly spellcheck="false" aria-label="Ejemplo de código">+  -  *  /  %       // operaciones; % es el resto
+=  -=  ++  --       // asignaciones
+===  !==  >  <  >=  <=  // comparaciones
+&&  ||  !            // y, o, no
+
+if (edad >= 18) {
+    mensaje = "Mayor";
+} else {
+    mensaje = "Menor";
+}
+
+const mensaje = edad >= 18 ? "Mayor" : "Menor";</textarea>
+    <p>Usa === y !== para comparar sin conversión implícita. En switch, usa break para no continuar con el siguiente caso.</p>
+
+    <h2>4. Bucles y funciones</h2>
+    <textarea class="codigo" rows="14" readonly spellcheck="false" aria-label="Ejemplo de código">for (let i = 0; i < 5; i++) {
+    console.log(i);         // 0, 1, 2, 3, 4
+}
+
+let cuenta = 3;
+while (cuenta > 0) {
+    console.log(cuenta);
+    cuenta--;               // actualizar para no crear bucle infinito
+}
+
+function sumar(a, b) {
+    return a + b;
+}
+const resultado = sumar(2, 3);</textarea>
+    <p>for suele usarse cuando sabes cuántas vueltas dar; while mientras una condición sea verdadera. break termina el bucle y continue salta a la vuelta siguiente. Los parámetros son nombres de entrada; los argumentos son los valores al llamar la función. return devuelve un resultado.</p>
+    <div class="ejemplo">
+        <strong>Prueba: tabla de multiplicar (for + conversión + validación)</strong>
+        <div class="prueba">
+            <label for="numeroTabla">Número:</label>
+            <input id="numeroTabla" type="number" value="4">
+            <button id="probarTabla" type="button">Calcular</button>
+            <output id="salidaTabla" aria-live="polite"></output>
+        </div>
+    </div>
+
+    <h2>5. Arrays, matrices y objetos</h2>
+    <textarea class="codigo" rows="10" readonly spellcheck="false" aria-label="Ejemplo de código">const notas = [4, 7, 9];
+notas[0];              // primer elemento; índices empiezan en 0
+notas.length;          // cantidad de elementos
+notas.push(10);        // añade al final
+notas.pop();           // elimina el último
+notas.unshift(2);      // añade al principio
+notas.shift();         // elimina el primero
+notas.slice(0, 2);     // copia; el final no se incluye
+notas.splice(1, 1);    // modifica el original
+notas.sort((a, b) => a - b); // orden numérico</textarea>
+    <p>reverse invierte y sort ordena el array original. Sin comparador, sort() ordena como texto. forEach recorre, filter selecciona y map transforma.</p>
+    <textarea class="codigo" rows="8" readonly spellcheck="false" aria-label="Ejemplo de código">const aprobadas = notas.filter(nota => nota >= 5);
+const dobles = notas.map(nota => nota * 2);
+
+const producto = { nombre: "Libro", precio: 22 };
+producto.nombre;                 // acceder a propiedad
+
+const tablero = [["", ""], ["", ""]];
+tablero[1][0] = "X";              // matriz: fila 2, columna 1</textarea>
+    <div class="ejemplo">
+        <strong>Prueba: filter y map</strong>
+        <div class="prueba">
+            <button id="probarArray" type="button">Procesar [4, 7, 9, 3]</button>
+            <output id="salidaArray" aria-live="polite"></output>
+        </div>
+    </div>
+
+    <h2>6. Strings, búsqueda y Math</h2>
+    <textarea class="codigo" rows="18" readonly spellcheck="false" aria-label="Ejemplo de código">const texto = "JavaScript en el navegador";
+texto.length;                   // longitud
+texto.indexOf("navegador");     // posición; -1 si no está
+texto.includes("JavaScript");  // true o false
+texto.slice(0, 10);             // fin excluido
+texto.toLowerCase();
+texto.toUpperCase();
+const saludo = `Hola, ${nombre}`; // plantilla con backticks
+
+const partes = "a,b,c".split(","); // string a array
+partes.join(" - ");                 // array a string
+
+Math.floor(4.9);                // 4
+Math.ceil(4.1);                 // 5
+Math.round(4.5);                // 5
+Math.trunc(4.9);                // 4
+Math.random();                  // desde 0 hasta menos de 1
+const dado = Math.floor(Math.random() * 6) + 1; // 1 a 6</textarea>
+    <div class="ejemplo">
+        <strong>Prueba: buscar término con indexOf</strong>
+        <div class="prueba">
+            <form id="formularioBusqueda">
+                <label for="textoBusqueda">Texto:</label>
+                <input id="textoBusqueda" value="JavaScript permite buscar texto">
+                <label for="terminoBusqueda">Término:</label>
+                <input id="terminoBusqueda" value="buscar">
+                <button type="submit">Buscar</button>
+            </form>
+            <output id="salidaBusqueda" aria-live="polite"></output>
+        </div>
+        <textarea class="codigo" rows="7" readonly spellcheck="false" aria-label="Ejemplo de código">formulario.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    const posicion = texto.indexOf(termino);
+    salida.textContent = posicion === -1
+        ? "No aparece"
+        : `Aparece en índice ${posicion}`;
+});</textarea>
+    </div>
+    <p>Regexp: /patrón/gi; g busca todas las coincidencias, i ignora mayúsculas. Escapa el término si construyes la expresión con texto del usuario.</p>
+
+    <h2>7. Date, temporizadores y navegador</h2>
+    <textarea class="codigo" rows="18" readonly spellcheck="false" aria-label="Ejemplo de código">const hoy = new Date();
+hoy.getDate();       // día del mes
+hoy.getMonth();      // 0 = enero, 11 = diciembre
+hoy.getFullYear();   // año
+hoy.getHours();
+hoy.getMinutes();
+hoy.getSeconds();
+
+setTimeout(funcion, 1000);  // ejecutar una vez
+setInterval(funcion, 1000); // repetir cada segundo
+clearTimeout(id);
+clearInterval(id);
+
+window.innerWidth;   // ancho del viewport
+screen.width;        // ancho de pantalla
+location.href;       // URL actual
+history.back();      // volver
+navigator.language;  // idioma del navegador</textarea>
+    <p>getMonth() empieza en cero. setTimeout ejecuta una vez y setInterval se repite. Guarda su id para cancelarlo. confirm devuelve true/false; prompt devuelve texto o null; valida antes de convertir.</p>
+    <div class="ejemplo">
+        <strong>Prueba: Date (calcular edad)</strong>
+        <div class="prueba">
+            <label for="fechaNacimiento">Fecha de nacimiento:</label>
+            <input id="fechaNacimiento" type="date">
+            <button id="calcularEdad" type="button">Calcular edad</button>
+            <output id="salidaEdad" aria-live="polite"></output>
+        </div>
+    </div>
+    <div class="ejemplo">
+        <strong>Prueba: setTimeout y clearTimeout</strong>
+        <div class="prueba">
+            <button id="iniciarTemporizador" type="button">Esperar 3 segundos</button>
+            <button id="cancelarTemporizador" type="button">Cancelar</button>
+            <output id="salidaTemporizador" aria-live="polite"></output>
+        </div>
+    </div>
+
+    <h2>8. DOM y eventos</h2>
+    <textarea class="codigo" rows="11" readonly spellcheck="false" aria-label="Ejemplo de código">const salida = document.querySelector("#salida"); // primero que coincide
+const botones = document.querySelectorAll("button"); // todos
+
+salida.textContent = "Solo texto";
+salida.innerHTML = "<strong>HTML</strong>"; // interpreta etiquetas
+salida.classList.add("activo");
+salida.classList.toggle("activo");
+
+boton.addEventListener("click", function (evento) {
+    salida.textContent = evento.target.textContent;
+});</textarea>
+    <p>textContent inserta texto; es lo normal para datos del usuario. innerHTML interpreta etiquetas HTML. innerText considera el texto visible. outerHTML reemplaza también el elemento. addEventListener conecta el evento con una función.</p>
+    <div class="ejemplo">
+        <strong>Prueba: click, classList y cambio del DOM</strong>
+        <div class="prueba">
+            <button id="botonDom" type="button">Cambiar estado</button>
+            <p id="textoDom">Pulsa el botón para cambiar este elemento.</p>
+        </div>
+    </div>
+
+    <h2>9. Formularios y almacenamiento</h2>
+    <textarea class="codigo" rows="13" readonly spellcheck="false" aria-label="Ejemplo de código">formulario.addEventListener("submit", function (evento) {
+    evento.preventDefault();        // evita recargar la página
+    const valor = campo.value;      // leer input
+    salida.textContent = valor;     // mostrar texto
+});
+
+localStorage.setItem("color", "blue");
+const color = localStorage.getItem("color"); // string o null
+localStorage.removeItem("color");
+
+// Para arrays/objetos:
+localStorage.setItem("cesta", JSON.stringify(productos));
+const productos = JSON.parse(localStorage.getItem("cesta") || "[]");</textarea>
+    <p>localStorage persiste entre visitas; sessionStorage dura la sesión de la pestaña. Ambos guardan strings. Usa JSON.stringify/JSON.parse para arrays y objetos. No guardes datos sensibles.</p>
+    <div class="ejemplo">
+        <strong>Prueba: preferencia guardada en localStorage</strong>
+        <div class="prueba">
+            <label for="colorTexto">Color:</label>
+            <select id="colorTexto">
+                <option value="black">Negro</option>
+                <option value="darkblue">Azul</option>
+                <option value="darkgreen">Verde</option>
+            </select>
+            <button id="guardarColor" type="button">Guardar y aplicar</button>
+            <p id="textoColor">Este texto cambia de color. Al recargar, se intenta recuperar la preferencia.</p>
+            <output id="salidaColor" aria-live="polite"></output>
+        </div>
+    </div>
+
+    <h2>10. Errores típicos y orden de trabajo</h2>
+    <ul>
+        <li>= asigna; === compara.</li>
+        <li>Los índices empiezan en cero; slice no incluye la posición final.</li>
+        <li>Convierte input.value a número si vas a hacer operaciones.</li>
+        <li>Recuerda return, break y actualizar la condición del while.</li>
+        <li>En un formulario, usa preventDefault() si no quieres recargar la página.</li>
+        <li>querySelector devuelve uno; querySelectorAll devuelve una lista.</li>
+    </ul>
+    <textarea class="codigo" rows="7" readonly spellcheck="false" aria-label="Ejemplo de código">// Orden típico de un ejercicio:
+// 1. Seleccionar elementos del HTML.
+// 2. Escuchar click / submit / change.
+// 3. Leer value y convertir si hace falta.
+// 4. Validar con if.
+// 5. Calcular con funciones, bucles o arrays.
+// 6. Mostrar el resultado en el DOM.</textarea>
+
+    <script>
+        // Tabla: value -> Number -> validar -> bucle -> mostrar.
+        document.querySelector("#probarTabla").addEventListener("click", function () {
+            const numero = Number(document.querySelector("#numeroTabla").value);
+            const salida = document.querySelector("#salidaTabla");
+            if (!Number.isInteger(numero)) {
+                salida.textContent = "Escribe un número entero.";
+                return;
+            }
+            const lineas = [];
+            for (let i = 1; i <= 10; i++) {
+                lineas.push(`${numero} × ${i} = ${numero * i}`);
+            }
+            salida.textContent = lineas.join(" | ");
+        });
+
+        // filter selecciona los aprobados; map crea otro array con sus dobles.
+        document.querySelector("#probarArray").addEventListener("click", function () {
+            const notas = [4, 7, 9, 3];
+            const aprobadas = notas.filter(nota => nota >= 5);
+            const dobles = aprobadas.map(nota => nota * 2);
+            document.querySelector("#salidaArray").textContent =
+                `Aprobadas: ${aprobadas.join(", ")}. Dobles: ${dobles.join(", ")}`;
+        });
+
+        // submit recarga la página por defecto; preventDefault lo evita.
+        document.querySelector("#formularioBusqueda").addEventListener("submit", function (evento) {
+            evento.preventDefault();
+            const texto = document.querySelector("#textoBusqueda").value;
+            const termino = document.querySelector("#terminoBusqueda").value;
+            const posicion = texto.toLowerCase().indexOf(termino.toLowerCase());
+            document.querySelector("#salidaBusqueda").textContent =
+                posicion === -1 ? "No aparece." : `Aparece en el índice ${posicion}.`;
+        });
+
+        // Edad en años, teniendo en cuenta si ya pasó el cumpleaños este año.
+        document.querySelector("#calcularEdad").addEventListener("click", function () {
+            const valor = document.querySelector("#fechaNacimiento").value;
+            const salida = document.querySelector("#salidaEdad");
+            if (!valor) {
+                salida.textContent = "Selecciona una fecha.";
+                return;
+            }
+            const nacimiento = new Date(`${valor}T00:00:00`);
+            const hoy = new Date();
+            if (nacimiento > hoy) {
+                salida.textContent = "La fecha no puede ser futura.";
+                return;
+            }
+            let edad = hoy.getFullYear() - nacimiento.getFullYear();
+            const noHaCumplido =
+                hoy.getMonth() < nacimiento.getMonth() ||
+                (hoy.getMonth() === nacimiento.getMonth() && hoy.getDate() < nacimiento.getDate());
+            if (noHaCumplido) edad--;
+            salida.textContent = `Edad: ${edad}`;
+        });
+
+        // setTimeout devuelve un identificador; clearTimeout lo cancela.
+        let temporizador;
+        const salidaTemporizador = document.querySelector("#salidaTemporizador");
+        document.querySelector("#iniciarTemporizador").addEventListener("click", function () {
+            window.clearTimeout(temporizador);
+            salidaTemporizador.textContent = "Esperando...";
+            temporizador = window.setTimeout(function () {
+                salidaTemporizador.textContent = "Han pasado 3 segundos.";
+            }, 3000);
+        });
+        document.querySelector("#cancelarTemporizador").addEventListener("click", function () {
+            window.clearTimeout(temporizador);
+            salidaTemporizador.textContent = "Temporizador cancelado.";
+        });
+
+        // classList alterna una clase; textContent cambia el texto del elemento.
+        document.querySelector("#botonDom").addEventListener("click", function () {
+            const texto = document.querySelector("#textoDom");
+            texto.classList.toggle("resaltado");
+            texto.textContent = texto.classList.contains("resaltado")
+                ? "Clase añadida y texto actualizado."
+                : "Clase quitada. Pulsa para repetir.";
+        });
+
+        // La guía sigue funcionando si el navegador bloquea localStorage.
+        const selectorColor = document.querySelector("#colorTexto");
+        const textoColor = document.querySelector("#textoColor");
+        const salidaColor = document.querySelector("#salidaColor");
+        try {
+            const guardado = localStorage.getItem("guia-dwec-color");
+            if (guardado && ["black", "darkblue", "darkgreen"].includes(guardado)) {
+                selectorColor.value = guardado;
+                textoColor.style.color = guardado;
+            }
+        } catch (error) {
+            salidaColor.textContent = "El navegador no permite leer localStorage en este contexto.";
+        }
+        document.querySelector("#guardarColor").addEventListener("click", function () {
+            const color = selectorColor.value;
+            textoColor.style.color = color;
+            try {
+                localStorage.setItem("guia-dwec-color", color);
+                salidaColor.textContent = "Color aplicado y guardado.";
+            } catch (error) {
+                salidaColor.textContent = "Color aplicado, pero no se pudo guardar.";
+            }
+        });
+    </script>
+</body>
+</html>

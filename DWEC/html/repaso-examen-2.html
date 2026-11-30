@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Repaso</title>
+</head>
+<body>
+
+    <p id="Espaguetis"></p>
+
+    <script>
+        window.alert();
+        elemento = document.getElementById("Espaguetis"); //pilla el elemento del id
+        //elemento = document.querySelector("p"); //pila la etiqueta p
+        //elemento = document.querySelectorAll("p")[0]; //pilla la etiqueta p que se indique
+
+        prompt(); //aunque no se ponga ya viene con window
+        confirm();
+        isNaN("Macarrones");
+
+        elemento.innerHTML = "<span>Macarrones</span>";
+        elemento.innerText = "Macarrones";
+        elemento.innerText = "Macarrones";
+        elemento.outerHTML = "<div id='macarrones'>Macarrones</div>";
+
+        window.open(url, nombre, "width=800,height=600");
+
+        innerHeight;
+        innerWidth;
+        localStorage.getItem("nombre");
+        localStorage.setItem("nombre", "Macarrones");
+        sessionStorage;
+
+        let numero = 1;
+
+        window.onload = mostrar;
+
+        function mostrar() {
+            numero++;
+            document.querySelector("p").innerHTML = numero;
+            if (numero == 10) clearInterval(intervalo);
+            setTimeout(mostrar, 1000);
+            //setInterval(mostrar, 1000);
+        }
+    </script>
+
+</body>
+</html>
