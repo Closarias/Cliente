@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+
+        main{
+            border: 1px solid black;
+            width: 80%;
+            padding: 10px;
+            margin: auto;
+        }
+
+        h1{
+            text-align: center;
+        }
+
+        form{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        input{
+            width: 80%;
+        }
+
+        #calcular{
+            width: auto;
+            height: 25px;
+            margin-top: 10px;
+        }
+
+        #guardar{
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <h1>Cálculo de pago a trabajadores</h1>
+        <form>
+            <label for="trabajador">Trabajador</label>
+            <input type="text" id="trabajador" name="trabajador">
+            <label for="salario">Salario bruto diario</label>
+            <input type="number" id="salario" name="salario">
+            <label for="diaInicial">Primer día de trabajo</label>
+            <input type="date" id="diaInicial" name="diaInicial">
+            <label for="diaFinal">Último día de trabajo</label>
+            <input type="date" id="diaFinal" name="diaFinal">
+            <input type="submit" value="Calcular" id="calcular">
+        </form>
+
+        <div>
+            <p></p>
+            <input type="submit" value="Guardar último" id="guardar">
+        </div>
+    </main>
+
+    <script>
+        let trabajadores = [];
+        let texto = "";
+
+        window.onload = () => {
+
+            capa = document.querySelector("p");
+
+            document.forms[0].onsubmit = (e) =>{
+                e.preventDefault();
+
+                let trabajadorFormulario = trabajador.value;
+                let salarioFormulario = salario.value - (salario.value * 0.15);
+                let fecha = calcular();
+                let jornada = fecha * salarioFormulario;
+
+                //console.log(trabajadorFormulario + "/ " + salarioFormulario + "/ " + diaInicialFormulario + "/ " + diaFinalFormulario);
+
+                trabajadores.push(trabajadorFormulario, salarioFormulario, fecha, jornada);
+
+                mostrar();
+            }
+        }
+
+        function calcular(){
+            let fechaInicio = new Date(diaInicial.value);
+            let fechaFinal = new Date(diaFinal.value);
+
+            let inicio = Math.trunc(fechaInicio.getTime() / 1000/60/60/24);
+            let final = Math.trunc(fechaFinal.getTime() / 1000/60/60/24);
+
+            return trabajado = final - inicio;
+        }
+
+        function mostrar(){
+            if (trabajadores > 0) {
+                trabajadores.forEach(function (valor, indice){
+                    for (campo of valor){
+                        texto += `<span>${campo}</span>`
+                    }
+                    texto += "<button onclick='borrar("+indice+")' title='"+indice+"'>X</button>"
+                });
+
+                capa.innerHTML += texto;
+            }
+        }
+
+        function borrar(indice){
+            trabajadores.splice(indice,1);
+            capa.innerHTML="";
+            mostrar();
+        }
+    </script>
+
+</body>
+</html>

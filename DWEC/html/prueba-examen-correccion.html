@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        body{
+            width: 880px;
+            border: 1px solid black;
+            padding: 10px;
+            margin: 10px auto;
+        }
+
+        h1{
+            text-align: center;
+        }
+
+        form{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        input{
+            width: 80%;
+        }
+        span{
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Cálculo de pago a trabajadores</h1>
+
+    <form>
+        <label for="nombre">Trabajador</label>
+        <input type="text" id="nombre" name="nombre" required>
+
+        <label for="costeDia">Salario bruto diario</label>
+        <input type="number" id="costeDia" min="1" max="500" step="0.1" required>
+
+        <label for="fechaInicio">Primer día trabajador</label>
+        <input type="date" id="fechaInicio" name="fechaInicio" required>
+
+        <label for="fechaFin"></label>
+        <input type="date" id="fechaFin" name="fechaFin" required>
+
+        <input type="submit" value="Calcular">
+    </form>
+
+    <div id="resultado"></div>
+
+    <div id="listado"></div>
+
+    <script>
+        let trabajadores = [];
+
+        window.onload = function() {
+            if (localStorage.getItem("listaTrabajadores")){
+                ultimo = localStorage.getItem("listaTrabajadores").split(",");
+
+                trabajadores.push(ultimo);
+
+                mostrar();
+            }
+
+            document.forms[0].onsubmit = function() {
+                event.preventDefault();
+
+                inicio = new Date(fechaInicio.value);
+                fin = new Date(fechaFin.value);
+                hoy = new Date();
+
+                if (inicio > hoy || fin > hoy) {
+                    alert("No puede ser posterior a la fecha de hoy");
+                } else if (fin < inicio) {
+                    alert("No puede ser anterior a la fecha de hoy");
+                } else {
+                    milisengundos = 1000 * 60 * 60 * 24;
+                    dias = (fin - inicio) / milisengundos;
+
+                    salarioDia = costeDia.value * 0.85;
+                    salario = dias * salarioDia;
+
+                    resultado.innerHTML = `${nombre.value} ha trabajado ${dias} ${dias > 1 ? "días" : "día"} días y tenemos que pagarle ${salario.toFixed(2)} <button>Añadir a la lista</button>`;
+
+                    document.querySelector("button").onclick = function(){
+                        trabajadores.push([nombre.value, salarioDia, dias, salario])
+                        mostrar();
+                    }
+                }
+
+            }
+        }
+
+        function mostrar(){
+            listado.innerHTML = "";
+            trabajadores.forEach((valor, indice) => {
+                listado.innerHTML += "<p><span>" + valor[0] + "</span><span>" + valor[1] + " €/día</span><span>" + valor[2] + " días laborables</span><span>" + valor[3] + " €</span><span onclick='borrar("+indice+")'>❌</span></p>"
+            });
+            listado.innerHTML += "<p><b>Guardar último</b></p>";
+            document.querySelector("b").onclick = function(){
+                localStorage.setItem("listaTrabajadores", trabajadores.slice(trabajadores.length - 1));
+            }
+        }
+
+        function borrar(indice){
+            trabajadores.splice(indice, 1);
+            mostrar();
+        }
+    </script>
+
+</body>
+</html>
