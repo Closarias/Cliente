@@ -54,6 +54,7 @@
 
     <script>
         let trabajadores = [];
+        let laborables = 0;
 
         window.onload = function() {
             if (localStorage.getItem("listaTrabajadores")){
@@ -82,7 +83,12 @@
                     salarioDia = costeDia.value * 0.85;
                     salario = dias * salarioDia;
 
-                    resultado.innerHTML = `${nombre.value} ha trabajado ${dias} ${dias > 1 ? "días" : "día"} días y tenemos que pagarle ${salario.toFixed(2)} <button>Añadir a la lista</button>`;
+                    for (let i = inicio; i < fin; i += milisengundos){
+                        dia = new Date(i).getDay();
+                        dia > 0 && dia < 6 ? laborables++ : festivos++;
+                    }
+
+                    resultado.innerHTML = `${nombre.value} ha trabajado ${laborables} ${laborables > 1 ? "días" : "día"} días y tenemos que pagarle ${salario.toFixed(2)} <button>Añadir a la lista</button>`;
 
                     document.querySelector("button").onclick = function(){
                         trabajadores.push([nombre.value, salarioDia, dias, salario])
