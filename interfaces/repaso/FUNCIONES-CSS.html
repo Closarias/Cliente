@@ -1,0 +1,2299 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Muestrario visual de funciones CSS con ejemplos y código listo para adaptar.">
+  <title>Funciones CSS: muestrario visual</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --fondo: #f3f5f8;
+      --papel: #fff;
+      --texto: #202630;
+      --suave: #657184;
+      --borde: #dce2e9;
+      --codigo: #f1f4f7;
+      --acento: #9c2113;
+      --acento-claro: #fff0ed;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--texto);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .contenedor {
+      width: min(100% - 2rem, 1120px);
+      margin: 0 auto;
+    }
+
+    .cabecera {
+      padding: clamp(2.5rem, 8vw, 5rem) 0 2rem;
+    }
+
+    .sobrelinea {
+      margin: 0 0 .4rem;
+      color: var(--acento);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 16ch;
+      margin-bottom: .8rem;
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      line-height: 1.05;
+      letter-spacing: -.045em;
+    }
+
+    .introduccion {
+      max-width: 72ch;
+      margin-bottom: 1.5rem;
+      color: var(--suave);
+      font-size: 1.08rem;
+    }
+
+    .nota {
+      padding: 1rem 1.2rem;
+      border-left: 4px solid var(--acento);
+      border-radius: .4rem;
+      background: var(--papel);
+    }
+
+    .nota p { margin: 0; }
+
+    .indice {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin: 1.5rem 0 2.5rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .indice a {
+      display: inline-block;
+      padding: .45rem .75rem;
+      border: 1px solid var(--borde);
+      border-radius: 999px;
+      background: var(--papel);
+      color: var(--texto);
+      font-size: .9rem;
+      text-decoration: none;
+    }
+
+    .indice a:hover, .indice a:focus-visible {
+      border-color: var(--acento);
+      color: var(--acento);
+    }
+
+    section { scroll-margin-top: 1rem; }
+
+    .grupo-titulo {
+      margin: 2.8rem 0 1rem;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    .grupo-descripcion {
+      margin: -.5rem 0 1.2rem;
+      color: var(--suave);
+    }
+
+    .rejilla {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+      gap: 1rem;
+    }
+
+    .tarjeta {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--borde);
+      border-radius: .9rem;
+      background: var(--papel);
+      box-shadow: 0 .5rem 1.5rem rgb(28 39 55 / 5%);
+    }
+
+    .tarjeta-cabecera { padding: 1.1rem 1.2rem .25rem; }
+
+    .tarjeta h3 {
+      margin-bottom: .2rem;
+      font-size: 1.1rem;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      margin: .25rem 0 .45rem;
+      padding: .12rem .5rem;
+      border-radius: 999px;
+      background: var(--acento-claro);
+      color: var(--acento);
+      font-size: .73rem;
+      font-weight: 750;
+    }
+
+    .tarjeta p {
+      margin-bottom: .6rem;
+      color: var(--suave);
+      font-size: .92rem;
+    }
+
+    .muestra {
+      display: grid;
+      min-height: 130px;
+      place-items: center;
+      margin: .65rem 1.2rem 1rem;
+      padding: 1rem;
+      overflow: hidden;
+      border: 1px dashed var(--borde);
+      border-radius: .65rem;
+      background-color: #fafbfc;
+    }
+
+    .muestra > * { max-width: 100%; }
+
+    pre {
+      max-height: 230px;
+      margin: 0;
+      padding: 1rem 1.2rem;
+      overflow: auto;
+      border-top: 1px solid var(--borde);
+      background: var(--codigo);
+      font: .83rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+      tab-size: 2;
+    }
+
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+    .barra-calculada {
+      width: calc(100% - 2rem);
+      height: 2.4rem;
+      border-radius: .4rem;
+      background: #9c2113;
+    }
+
+    .texto-fluido {
+      margin: 0;
+      color: #842012;
+      font-size: clamp(1rem, 5vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .ancho-minimo {
+      width: min(100%, 16rem);
+      padding: 1rem;
+      border-radius: .5rem;
+      background: #dff3ea;
+      text-align: center;
+    }
+
+    .ancho-maximo {
+      width: max(75%, 10rem);
+      margin-top: .6rem;
+      padding: .6rem;
+      border-radius: .5rem;
+      background: #dceaff;
+      text-align: center;
+    }
+
+    .muestra-ancho {
+      width: 100%;
+      color: #19304b;
+      font-size: .85rem;
+    }
+
+    .caja-variable {
+      padding: 1rem 1.5rem;
+      border-radius: .6rem;
+      background: var(--color-tarjeta, #5145cd);
+      color: white;
+      font-weight: 700;
+    }
+
+    .muestra-variable { --color-tarjeta: #5145cd; }
+
+    .color-rgb {
+      width: 100%;
+      height: 5rem;
+      border-radius: .5rem;
+      background:
+        linear-gradient(90deg, rgb(220 38 38 / 95%), rgb(37 99 235 / 40%)),
+        repeating-linear-gradient(45deg, #fff 0 8px, #e6eaf0 8px 16px);
+    }
+
+    .color-hsl {
+      width: 100%;
+      height: 5rem;
+      border-radius: .5rem;
+      background: hsl(155 65% 42%);
+    }
+
+    .degradado-lineal {
+      width: 100%;
+      height: 5rem;
+      border-radius: .5rem;
+      background: linear-gradient(120deg, #f97316, #ec4899 55%, #6366f1);
+    }
+
+    .degradado-radial {
+      width: 100%;
+      height: 5rem;
+      border-radius: .5rem;
+      background: radial-gradient(circle at 30% 35%, #fff7ad, #f97316 42%, #7c2d12);
+    }
+
+    .degradado-conico {
+      width: 5.5rem;
+      height: 5.5rem;
+      border-radius: 50%;
+      background: conic-gradient(#ef4444 0 25%, #facc15 25% 50%, #22c55e 50% 75%, #3b82f6 75%);
+    }
+
+    .transformable {
+      padding: .8rem 1.2rem;
+      border-radius: .5rem;
+      background: #ffe2aa;
+      color: #51320a;
+      font-weight: 750;
+      transform: translateX(12px) rotate(-5deg) scale(1.08);
+    }
+
+    .filtro {
+      width: 7rem;
+      height: 4.5rem;
+      display: grid;
+      place-items: center;
+      border-radius: .7rem;
+      background: linear-gradient(135deg, #23b5af, #4854d8);
+      color: white;
+      font-size: 1.5rem;
+      font-weight: 800;
+      filter: saturate(.65) drop-shadow(7px 8px 3px rgb(22 33 55 / 35%));
+    }
+
+    .boton-animado {
+      padding: .8rem 1.2rem;
+      border: 0;
+      border-radius: .5rem;
+      background: #2563eb;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .25s cubic-bezier(.2, .8, .2, 1.4), background-color .25s ease;
+    }
+
+    .boton-animado:hover, .boton-animado:focus-visible {
+      transform: translateY(-5px) scale(1.05);
+      background: #1747ae;
+    }
+
+    .boton-transicion {
+      padding: .8rem 1.2rem;
+      border: 0;
+      border-radius: .5rem;
+      background: #0f766e;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .3s ease;
+    }
+
+    .boton-transicion:hover, .boton-transicion:focus-visible {
+      transform: translateY(-5px) scale(1.05);
+    }
+
+    .rejilla-funcional {
+      display: grid;
+      width: 100%;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .5rem;
+    }
+
+    .rejilla-funcional span {
+      display: grid;
+      min-height: 3rem;
+      place-items: center;
+      border-radius: .4rem;
+      background: #dceaff;
+      color: #19304b;
+      font-size: .83rem;
+      font-weight: 700;
+    }
+
+    .mezcla {
+      width: 100%;
+      padding: 1rem;
+      border-radius: .5rem;
+      background: color-mix(in srgb, #9c2113 35%, #ffd166);
+      color: #38200e;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .muestra-scroll {
+      display: block;
+      padding: .8rem;
+    }
+
+    .galeria-demo {
+      display: flex;
+      gap: .65rem;
+      overflow-x: auto;
+      padding: .2rem .2rem .65rem;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-color: #9c2113 #e2e7ed;
+      scrollbar-width: thin;
+    }
+
+    .panel-demo {
+      display: grid;
+      min-height: 5rem;
+      flex: 0 0 78%;
+      place-items: center;
+      border-radius: .5rem;
+      background: #e8e1ff;
+      color: #382677;
+      font-weight: 750;
+      scroll-snap-align: center;
+    }
+
+    .panel-demo:nth-child(2) { background: #d7f3e7; color: #15583b; }
+    .panel-demo:nth-child(3) { background: #ffe4d5; color: #87390e; }
+
+    .demo-timeline {
+      width: 100%;
+      timeline-scope: --avance;
+    }
+
+    .timeline-scroller {
+      display: flex;
+      gap: .5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scroll-timeline: --avance inline;
+    }
+
+    .timeline-panel {
+      display: grid;
+      min-height: 4.5rem;
+      flex: 0 0 82%;
+      place-items: center;
+      border-radius: .45rem;
+      background: #dceaff;
+      color: #19304b;
+      font-weight: 750;
+      scroll-snap-align: start;
+    }
+
+    .barra-demo {
+      height: .45rem;
+      margin-top: .55rem;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e3e7ed;
+    }
+
+    .barra-demo span {
+      display: block;
+      width: 25%;
+      height: 100%;
+      border-radius: inherit;
+      background: #9c2113;
+    }
+
+    @supports (animation-timeline: --avance) {
+      .barra-demo span {
+        width: 100%;
+        transform: scaleX(0);
+        transform-origin: left;
+        animation: avance-scroll linear both;
+        animation-timeline: --avance;
+      }
+    }
+
+    @keyframes avance-scroll {
+      to { transform: scaleX(1); }
+    }
+
+    .pelota-animada {
+      display: grid;
+      width: 3.5rem;
+      height: 3.5rem;
+      place-items: center;
+      border-radius: 50%;
+      background: #9c2113;
+      color: white;
+      font-weight: 800;
+      animation: rebote 1.2s ease-in-out infinite;
+    }
+
+    @keyframes rebote {
+      0%, 100% { transform: translateY(12px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .muestra-menu { overflow: visible; }
+
+    .menu-demo {
+      position: relative;
+      width: 100%;
+      min-height: 6rem;
+      overflow: hidden;
+      border-radius: .55rem;
+      background: #f4e8d8;
+    }
+
+    .menu-demo input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .menu-demo label {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      margin: .6rem;
+      padding: .55rem .8rem;
+      border-radius: .4rem;
+      background: #9c2113;
+      color: white;
+      cursor: pointer;
+    }
+
+    .menu-demo input:focus-visible + label {
+      outline: 3px solid #222;
+      outline-offset: 3px;
+    }
+
+    .panel-revelado {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: #9c2113;
+      color: white;
+      font-weight: 750;
+      clip-path: circle(0% at 3.7rem 1.5rem);
+      transition: clip-path .55s ease;
+    }
+
+    .menu-demo input:checked ~ .panel-revelado {
+      clip-path: circle(150% at 3.7rem 1.5rem);
+    }
+
+    .panel-vertical {
+      display: grid;
+      min-height: 100%;
+      place-items: center;
+      background: #e8e1ff;
+      color: #382677;
+      font-weight: 750;
+      scroll-snap-align: start;
+    }
+
+    .panel-vertical:nth-child(2) { background: #d7f3e7; color: #15583b; }
+    .panel-vertical:nth-child(3) { background: #ffe4d5; color: #87390e; }
+
+    .sticky-demo {
+      width: 100%;
+      height: 7rem;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      border: 1px solid var(--borde);
+      border-radius: .45rem;
+      background: white;
+      scrollbar-color: #9c2113 #e2e7ed;
+      scrollbar-width: thin;
+    }
+
+    .sticky-demo h4 {
+      position: sticky;
+      top: 0;
+      margin: 0;
+      padding: .45rem .7rem;
+      background: #9c2113;
+      color: white;
+    }
+
+    .sticky-demo p { margin: 0; padding: .7rem; }
+
+    .muestra-menu-icono {
+      display: block;
+      min-height: 6rem;
+      overflow: visible;
+    }
+
+    .menu-icono-demo {
+      position: relative;
+      display: flex;
+      width: 100%;
+      min-height: 5rem;
+      align-items: center;
+      gap: .75rem;
+      overflow: hidden;
+      border-radius: .5rem;
+      background: #f4e8d8;
+    }
+
+    .menu-icono-demo input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .menu-icono-demo label {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      width: 3rem;
+      height: 2.5rem;
+      flex: 0 0 auto;
+      flex-direction: column;
+      justify-content: space-around;
+      margin-left: .65rem;
+      padding: .4rem;
+      cursor: pointer;
+    }
+
+    .menu-icono-demo label > span:not(.solo-lectores) {
+      display: block;
+      height: 3px;
+      border-radius: 2px;
+      background: #202630;
+      transition: transform .3s ease, opacity .2s ease;
+    }
+
+    .menu-icono-demo input:focus-visible + label {
+      outline: 3px solid #222;
+      outline-offset: 3px;
+    }
+
+    .solo-lectores {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .menu-icono-demo input:checked + label > span:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-icono-demo input:checked + label > span:nth-child(2) { opacity: 0; }
+
+    .menu-icono-demo input:checked + label > span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .panel-deslizante {
+      position: absolute;
+      inset: 0 0 0 auto;
+      display: grid;
+      width: 72%;
+      place-items: center;
+      background: #9c2113;
+      color: white;
+      font-weight: 750;
+      transform: translateX(100%);
+      transition: transform .4s ease;
+    }
+
+    .menu-icono-demo input:checked ~ .panel-deslizante {
+      transform: translateX(0);
+    }
+
+    .selector-demo {
+      position: relative;
+      display: grid;
+      width: 100%;
+      grid-template-columns: repeat(3, 1fr);
+      overflow: hidden;
+      border-radius: .5rem;
+      background: #e6e9ef;
+    }
+
+    .selector-demo input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .selector-demo label {
+      z-index: 1;
+      padding: .7rem .2rem;
+      color: #202630;
+      font-size: .85rem;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .selector-demo input:focus-visible + label {
+      outline: 2px solid #202630;
+      outline-offset: -3px;
+    }
+
+    .selector-demo > span {
+      position: absolute;
+      inset: .2rem auto .2rem .2rem;
+      width: calc(100% / 3 - .15rem);
+      border-radius: .4rem;
+      background: white;
+      box-shadow: 0 1px 5px rgb(20 35 50 / 15%);
+      transition: transform .3s ease;
+    }
+
+    .selector-demo input:nth-of-type(2):checked ~ span { transform: translateX(100%); }
+    .selector-demo input:nth-of-type(3):checked ~ span { transform: translateX(200%); }
+
+    .enlace-animado {
+      position: relative;
+      color: #9c2113;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .enlace-animado::after {
+      position: absolute;
+      right: 0;
+      bottom: -.35rem;
+      left: 0;
+      height: 3px;
+      border-radius: 2px;
+      background: currentColor;
+      content: "";
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+
+    .enlace-animado:hover::after,
+    .enlace-animado:focus-visible::after { transform: scaleX(1); }
+
+    .lista-escalonada {
+      display: flex;
+      width: 100%;
+      flex-direction: column;
+      gap: .35rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .lista-escalonada li {
+      padding: .35rem .6rem;
+      border-radius: .35rem;
+      background: #e8e1ff;
+      color: #382677;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(.5rem);
+    }
+
+    .muestra-escalonada:hover li,
+    .muestra-escalonada:focus-within li {
+      animation: entrada-escalonada .4s ease both;
+      animation-delay: calc(var(--orden) * .12s);
+    }
+
+    @keyframes entrada-escalonada {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .muestra-target {
+      display: block;
+      padding: .8rem;
+    }
+
+    .muestra-target nav {
+      display: flex;
+      gap: .5rem;
+      margin-bottom: .6rem;
+    }
+
+    .muestra-target nav a {
+      padding: .25rem .55rem;
+      border-radius: .35rem;
+      background: #e8e1ff;
+      color: #382677;
+      text-decoration: none;
+    }
+
+    .muestra-target p {
+      display: none;
+      margin: 0;
+      padding: .65rem;
+      border-radius: .35rem;
+      background: #f4e8d8;
+    }
+
+    .muestra-target p:target { display: block; }
+
+    .muestra-tema:has(input:checked) {
+      background: #202630;
+      color: white;
+    }
+
+    .muestra-tema label { cursor: pointer; }
+
+    .objeto-pausable {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: .6rem;
+      background: #2563eb;
+      animation: vaiven 1s ease-in-out infinite alternate;
+    }
+
+    .objeto-pausable:hover { animation-play-state: paused; }
+
+    @keyframes vaiven {
+      to { transform: translateX(5rem) rotate(20deg); }
+    }
+
+    .reveal-scroller {
+      width: 100%;
+      height: 7rem;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .reveal-item {
+      display: grid;
+      min-height: 100%;
+      place-items: center;
+      background: #e8e1ff;
+    }
+
+    .reveal-item:nth-child(2) { background: #d7f3e7; }
+    .reveal-item:nth-child(3) { background: #ffe4d5; }
+
+    .reveal-item span {
+      display: block;
+      padding: .6rem 1rem;
+      border-radius: .45rem;
+      background: white;
+      color: #202630;
+      font-weight: 750;
+    }
+
+    @supports (animation-timeline: view()) {
+      .reveal-item span {
+        animation: aparecer-al-scroll linear both;
+        animation-timeline: view(block);
+        animation-range: entry 0% cover 45%;
+      }
+    }
+
+    @keyframes aparecer-al-scroll {
+      from { opacity: 0; transform: translateY(1rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pasos-demo {
+      width: 100%;
+      height: 1.2rem;
+      overflow: hidden;
+      border-radius: 999px;
+      background: repeating-linear-gradient(
+        90deg,
+        #dce2e9 0 calc(20% - 3px),
+        white calc(20% - 3px) 20%
+      );
+    }
+
+    .pasos-demo span {
+      display: block;
+      width: 20%;
+      height: 100%;
+      border-radius: inherit;
+      background: #9c2113;
+      animation: pasos 2s steps(5, end) infinite;
+    }
+
+    .pasos-demo:hover span { animation-play-state: paused; }
+
+    @keyframes pasos {
+      to { transform: translateX(400%); }
+    }
+
+    .relleno-demo {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      flex-direction: column;
+      gap: .75rem;
+    }
+
+    .relleno-demo input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .relleno-demo label {
+      padding: .45rem .7rem;
+      border-radius: .4rem;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+    }
+
+    .relleno-demo input:focus-visible + label {
+      outline: 3px solid #202630;
+      outline-offset: 3px;
+    }
+
+    .relleno-demo input:checked ~ .relleno-caja {
+      animation: entrar-relleno .6s ease .15s both;
+    }
+
+    .relleno-caja {
+      padding: .6rem 1rem;
+      border-radius: .4rem;
+      background: #d7f3e7;
+      color: #15583b;
+      font-weight: 750;
+      opacity: 0;
+      transform: translateY(.5rem);
+    }
+
+    @keyframes entrar-relleno {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scrollbar-ejemplo {
+      display: flex;
+      width: 100%;
+      gap: .5rem;
+      overflow-x: auto;
+      padding-bottom: .5rem;
+      scrollbar-color: #9c2113 #e2e7ed;
+      scrollbar-width: thin;
+    }
+
+    .scrollbar-ejemplo span {
+      display: grid;
+      min-height: 4rem;
+      flex: 0 0 65%;
+      place-items: center;
+      border-radius: .4rem;
+      background: #e8e1ff;
+      color: #382677;
+      font-weight: 750;
+    }
+
+    .scrollbar-ejemplo::-webkit-scrollbar { height: 10px; }
+    .scrollbar-ejemplo::-webkit-scrollbar-track { background: #e2e7ed; border-radius: 99px; }
+    .scrollbar-ejemplo::-webkit-scrollbar-thumb { background: #9c2113; border: 2px solid #e2e7ed; border-radius: 99px; }
+
+    .overscroll-demo {
+      width: 100%;
+      height: 7rem;
+      overflow-y: auto;
+      padding: .4rem;
+      border: 1px solid var(--borde);
+      border-radius: .45rem;
+      background: #fafbfc;
+    }
+
+    .overscroll-demo p { margin: 0; padding: .3rem; }
+
+    .overscroll-demo .zona-anidada {
+      height: 4rem;
+      overflow-y: auto;
+      padding: .2rem;
+      border: 2px solid #9c2113;
+      border-radius: .35rem;
+      background: white;
+      overscroll-behavior: contain;
+    }
+
+    .anclas-demo {
+      width: 100%;
+      height: 7rem;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      scroll-padding-top: 2.4rem;
+      scrollbar-width: thin;
+    }
+
+    .anclas-demo nav {
+      position: sticky;
+      z-index: 1;
+      top: 0;
+      display: flex;
+      gap: .4rem;
+      padding: .3rem;
+      background: #f3f5f8;
+    }
+
+    .anclas-demo nav a {
+      padding: .2rem .5rem;
+      border-radius: .3rem;
+      background: #9c2113;
+      color: white;
+      text-decoration: none;
+    }
+
+    .anclas-demo section {
+      min-height: 6rem;
+      padding: .7rem;
+      scroll-margin-top: 2.4rem;
+    }
+
+    .anclas-demo section:nth-of-type(even) { background: #e8e1ff; }
+    .anclas-demo section:nth-of-type(odd) { background: #d7f3e7; }
+
+    .responsive-scroll {
+      display: flex;
+      width: 100%;
+      gap: .5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+
+    .responsive-scroll span {
+      display: grid;
+      min-height: 5rem;
+      flex: 0 0 75%;
+      place-items: center;
+      border-radius: .4rem;
+      background: #e8e1ff;
+      color: #382677;
+      font-weight: 750;
+      scroll-snap-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .responsive-scroll {
+        max-height: 7rem;
+        flex-direction: column;
+        overflow-x: hidden;
+        overflow-y: auto;
+        scroll-snap-type: y mandatory;
+      }
+
+      .responsive-scroll span {
+        min-height: 5rem;
+        flex-basis: 5rem;
+        scroll-snap-align: start;
+      }
+    }
+
+    .tooltip-demo {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      min-height: 6rem;
+    }
+
+    .tooltip-demo button {
+      padding: .65rem .9rem;
+      border: 0;
+      border-radius: .45rem;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+    }
+
+    .tooltip-demo button::after {
+      content: attr(data-info);
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      padding: .35rem .55rem;
+      border-radius: .35rem;
+      background: #202630;
+      color: white;
+      font-size: .78rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, .25rem);
+      transition: .2s ease;
+      white-space: nowrap;
+    }
+
+    .tooltip-demo button:hover::after,
+    .tooltip-demo button:focus-visible::after {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .contador-demo {
+      width: min(100%, 17rem);
+      margin: 0;
+      padding: 0 0 0 1.2rem;
+      counter-reset: paso;
+      list-style: none;
+    }
+
+    .contador-demo li {
+      counter-increment: paso;
+      margin: .35rem 0;
+      padding: .35rem .5rem;
+      border-radius: .35rem;
+      background: #f1f4f7;
+    }
+
+    .contador-demo li::before {
+      content: counter(paso, decimal-leading-zero) ".";
+      margin-right: .55rem;
+      color: #9c2113;
+      font-weight: 800;
+    }
+
+    .ajuste-demo {
+      display: grid;
+      width: 100%;
+      place-items: start;
+      gap: .5rem;
+    }
+
+    .ajuste-demo span {
+      width: fit-content;
+      max-width: 100%;
+      padding: .5rem .75rem;
+      border-radius: .4rem;
+      background: #d7f3e7;
+      color: #15583b;
+    }
+
+    .ajuste-demo span:last-child {
+      width: fit-content(20rem);
+      background: #ffe4d5;
+      color: #7a3219;
+    }
+
+    .entorno-demo {
+      width: 100%;
+      padding: env(safe-area-inset-top, 1rem) 1rem env(safe-area-inset-bottom, 1rem);
+      border: 1px dashed #9c2113;
+      border-radius: .45rem;
+      background: #fff0ed;
+      text-align: center;
+    }
+
+    .imagen-adaptable {
+      width: 100%;
+      min-height: 7rem;
+      border-radius: .45rem;
+      background-image: image-set(
+        linear-gradient(135deg, #5145cd, #2563eb) 1x,
+        linear-gradient(135deg, #9c2113, #e67e22) 2x
+      );
+      background-size: cover;
+    }
+
+    .clamp-variaciones {
+      display: grid;
+      width: 100%;
+      gap: .45rem;
+    }
+
+    .clamp-variaciones span {
+      display: block;
+      width: clamp(35%, 65%, 80%);
+      min-height: clamp(2.2rem, 5vw, 3.5rem);
+      padding: clamp(.35rem, 1vw, .75rem);
+      border-radius: .4rem;
+      background: #dceaff;
+      color: #19304b;
+      text-align: center;
+    }
+
+    .clamp-variaciones span:last-child {
+      width: clamp(8rem, 55%, 13rem);
+      background: #d7f3e7;
+      color: #15583b;
+    }
+
+    .minmax-variaciones {
+      display: grid;
+      width: 100%;
+      grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr));
+      gap: .5rem;
+    }
+
+    .minmax-variaciones span {
+      display: grid;
+      min-height: 3.5rem;
+      place-items: center;
+      border-radius: .4rem;
+      background: #ffe4d5;
+      color: #87390e;
+      font-weight: 750;
+    }
+
+    .ciclos-demo {
+      display: flex;
+      width: 100%;
+      gap: .45rem;
+      justify-content: center;
+    }
+
+    .ciclos-demo span {
+      width: 3.2rem;
+      height: 3.2rem;
+      border-radius: 50%;
+      background: #5145cd;
+    }
+
+    .ciclos-demo span:nth-child(2) {
+      border-radius: 20%;
+      background: #2563eb;
+      transform: rotate(45deg);
+    }
+
+    .ciclos-demo span:nth-child(3) {
+      border-radius: .55rem;
+      background: #9c2113;
+      transform: scale(.75) rotate(-20deg);
+    }
+
+    .ciclos-demo span:nth-child(4) {
+      background: #e67e22;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+
+    .contras-demo {
+      display: grid;
+      width: 100%;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .5rem;
+    }
+
+    .contras-demo span {
+      display: grid;
+      min-height: 4rem;
+      place-items: center;
+      border: 1px solid #dce2e9;
+      border-radius: .45rem;
+      background: #f1f4f7;
+    }
+
+    .contras-demo span:nth-child(odd) { background: #d7f3e7; }
+    .contras-demo span:nth-child(3n) { background: #ffe4d5; }
+    .contras-demo span:not(.especial) { color: #202630; }
+    .contras-demo .especial {
+      border: 2px solid #9c2113;
+      color: #9c2113;
+      font-weight: 800;
+    }
+
+    .focus-demo {
+      display: grid;
+      width: 100%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .5rem;
+    }
+
+    .focus-demo a {
+      padding: .65rem;
+      border: 1px solid #dce2e9;
+      border-radius: .45rem;
+      background: white;
+      color: #202630;
+      text-align: center;
+      text-decoration: none;
+      transition: transform .2s ease, background-color .2s ease;
+    }
+
+    .focus-demo a:hover,
+    .focus-demo a:focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 2px;
+      background: #dceaff;
+      transform: translateY(-.15rem);
+    }
+
+    .giro-demo {
+      width: 100%;
+      height: 6.5rem;
+      overflow: hidden;
+      border-radius: .45rem;
+      perspective: 18rem;
+      background: repeating-conic-gradient(
+        from 45deg,
+        #e8e1ff 0 25%,
+        #fff 0 50%
+      );
+      background-size: 2rem 2rem;
+    }
+
+    .giro-demo span {
+      display: grid;
+      width: 5.5rem;
+      height: 3.8rem;
+      margin: 1.35rem auto 0;
+      place-items: center;
+      border-radius: .45rem;
+      background: #9c2113;
+      color: white;
+      font-weight: 800;
+      transform: rotateX(18deg) rotateY(-20deg);
+      box-shadow: .4rem .55rem 0 rgb(0 0 0 / 16%);
+    }
+
+    .pie {
+      margin: 3rem 0 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--borde);
+      color: var(--suave);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 480px) {
+      .contenedor { width: min(100% - 1rem, 1120px); }
+      .tarjeta-cabecera { padding-right: .9rem; padding-left: .9rem; }
+      .muestra { margin-right: .9rem; margin-left: .9rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="contenedor cabecera">
+    <p class="sobrelinea">Guía rápida · CSS</p>
+    <h1>Funciones CSS en acción</h1>
+    <p class="introduccion">Explora funciones que calculan tamaños, crean colores y degradados, o transforman elementos. Cada tarjeta combina una muestra visual con el código que la produce.</p>
+    <aside class="nota">
+      <p><strong>De los ejercicios:</strong> ya aparecen <code>clamp()</code>, <code>calc()</code>, <code>var()</code>, <code>min()</code>, <code>max()</code>, <code>minmax()</code>, degradados, <code>transform</code> y funciones de temporización. Otros ejemplos, como <code>color-mix()</code> y <code>conic-gradient()</code>, amplían lo practicado. Prueba los botones y cambia el ancho de la ventana.</p>
+    </aside>
+    <nav aria-label="Índice de funciones">
+      <ul class="indice">
+        <li><a href="#medidas">Medidas</a></li>
+        <li><a href="#colores">Colores y fondos</a></li>
+        <li><a href="#efectos">Efectos</a></li>
+        <li><a href="#rejillas">Rejillas</a></li>
+        <li><a href="#movimiento">Scroll y animaciones</a></li>
+        <li><a href="#extras-movimiento">Más ejemplos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <section id="medidas" aria-labelledby="titulo-medidas">
+      <h2 class="grupo-titulo" id="titulo-medidas">1. Medidas y variables</h2>
+      <p class="grupo-descripcion">Calcula valores adaptables y reutiliza datos con variables personalizadas.</p>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>calc()</code></h3>
+            <span class="etiqueta">En los ejercicios</span>
+            <p>Combina unidades distintas. La barra deja un margen de 2 rem respecto al ancho disponible.</p>
+          </div>
+          <div class="muestra"><div class="barra-calculada"></div></div>
+          <pre><code>.barra {
+  width: calc(100% - 2rem);
+  height: 2.4rem;
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>clamp()</code></h3>
+            <span class="etiqueta">En los ejercicios</span>
+            <p>Fija un mínimo, un valor flexible y un máximo. El texto cambia al redimensionar la ventana.</p>
+          </div>
+          <div class="muestra"><p class="texto-fluido">Texto adaptable</p></div>
+          <pre><code>.titulo {
+  font-size: clamp(1rem, 5vw, 2.25rem);
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>min()</code> y <code>max()</code></h3>
+            <span class="etiqueta">En los ejercicios</span>
+            <p><code>min()</code> escoge el valor menor y <code>max()</code> el mayor de los argumentos.</p>
+          </div>
+          <div class="muestra muestra-ancho">
+            <div class="ancho-minimo">min(100%, 16rem)</div>
+            <div class="ancho-maximo">max(75%, 10rem)</div>
+          </div>
+          <pre><code>.contenedor {
+  width: min(100%, 16rem);
+}
+
+.panel {
+  width: max(75%, 10rem);
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>var()</code></h3>
+            <span class="etiqueta">En los ejercicios</span>
+            <p>Inserta el valor de una propiedad personalizada y permite mantener una paleta coherente.</p>
+          </div>
+          <div class="muestra muestra-variable"><div class="caja-variable">Color reutilizable</div></div>
+          <pre><code>:root {
+  --color-tarjeta: #5145cd;
+}
+
+.tarjeta {
+  background: var(--color-tarjeta);
+}</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="colores" aria-labelledby="titulo-colores">
+      <h2 class="grupo-titulo" id="titulo-colores">2. Colores y fondos</h2>
+      <p class="grupo-descripcion">Define transparencias y genera fondos sin necesitar imágenes externas.</p>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>rgb()</code> y transparencia</h3>
+            <span class="etiqueta">En los ejercicios</span>
+            <p>La cuarta componente indica la opacidad. Las franjas de abajo dejan ver la mezcla.</p>
+          </div>
+          <div class="muestra"><div class="color-rgb"></div></div>
+          <pre><code>.fondo {
+  background:
+    linear-gradient(
+      90deg,
+      rgb(220 38 38 / 95%),
+      rgb(37 99 235 / 40%)
+    ),
+    repeating-linear-gradient(
+      45deg,
+      #fff 0 8px,
+      #e6eaf0 8px 16px
+    );
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>hsl()</code></h3>
+            <span class="etiqueta">Ampliación</span>
+            <p>Expresa el color con tono, saturación y luminosidad, útil para crear variaciones relacionadas.</p>
+          </div>
+          <div class="muestra"><div class="color-hsl"></div></div>
+          <pre><code>.fondo {
+  background: hsl(155 65% 42%);
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>linear-gradient()</code></h3>
+            <span class="etiqueta">En los ejercicios</span>
+            <p>Crea una transición entre colores en una dirección. También se puede usar como imagen de fondo.</p>
+          </div>
+          <div class="muestra"><div class="degradado-lineal"></div></div>
+          <pre><code>.fondo {
+  background: linear-gradient(
+    120deg,
+    #f97316,
+    #ec4899 55%,
+    #6366f1
+  );
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>radial-gradient()</code></h3>
+            <span class="etiqueta">Ampliación</span>
+            <p>Distribuye los colores desde un centro, creando una forma circular o elíptica.</p>
+          </div>
+          <div class="muestra"><div class="degradado-radial"></div></div>
+          <pre><code>.fondo {
+  background: radial-gradient(
+    circle at 30% 35%,
+    #fff7ad,
+    #f97316 42%,
+    #7c2d12
+  );
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>conic-gradient()</code></h3>
+            <span class="etiqueta">Ampliación</span>
+            <p>Reparte colores alrededor de un punto; resulta útil para gráficos decorativos y ruedas de color.</p>
+          </div>
+          <div class="muestra"><div class="degradado-conico"></div></div>
+          <pre><code>.rueda {
+  background: conic-gradient(
+    #ef4444 0 25%,
+    #facc15 25% 50%,
+    #22c55e 50% 75%,
+    #3b82f6 75%
+  );
+  border-radius: 50%;
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>color-mix()</code></h3>
+            <span class="etiqueta">Ampliación</span>
+            <p>Mezcla colores en un espacio de color. En navegadores antiguos conviene definir un color de respaldo.</p>
+          </div>
+          <div class="muestra"><div class="mezcla">35% rojo + resto amarillo</div></div>
+          <pre><code>.aviso {
+  background: #f4c95d;
+  background: color-mix(
+    in srgb,
+    #9c2113 35%,
+    #ffd166
+  );
+}</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="efectos" aria-labelledby="titulo-efectos">
+      <h2 class="grupo-titulo" id="titulo-efectos">3. Transformaciones y efectos</h2>
+      <p class="grupo-descripcion">Mueve, rota, escala y ajusta elementos con funciones de transformación y filtros.</p>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>translate()</code>, <code>rotate()</code> y <code>scale()</code></h3>
+            <span class="etiqueta">En los ejercicios</span>
+            <p>Las funciones de <code>transform</code> se pueden encadenar para combinar varios efectos.</p>
+          </div>
+          <div class="muestra"><div class="transformable">Elemento transformado</div></div>
+          <pre><code>.elemento {
+  transform:
+    translateX(12px)
+    rotate(-5deg)
+    scale(1.08);
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>filter()</code></h3>
+            <span class="etiqueta">Ampliación</span>
+            <p>Aplica filtros gráficos como saturación, desenfoque, escala de grises o sombra.</p>
+          </div>
+          <div class="muestra"><div class="filtro">CSS</div></div>
+          <pre><code>.imagen {
+  filter:
+    saturate(.65)
+    drop-shadow(7px 8px 3px rgb(22 33 55 / 35%));
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>cubic-bezier()</code></h3>
+            <span class="etiqueta">En los ejercicios</span>
+            <p>Personaliza el ritmo de una transición. Pasa el puntero por el botón o enfócalo con el teclado.</p>
+          </div>
+          <div class="muestra"><button class="boton-animado" type="button">Pruébame</button></div>
+          <pre><code>.boton {
+  background-color: #2563eb;
+  transition:
+    transform .25s cubic-bezier(.2, .8, .2, 1.4),
+    background-color .25s ease;
+}
+
+.boton:hover, .boton:focus-visible {
+  transform: translateY(-5px) scale(1.05);
+  background-color: #1747ae;
+}</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="rejillas" aria-labelledby="titulo-rejillas">
+      <h2 class="grupo-titulo" id="titulo-rejillas">4. Funciones para rejillas</h2>
+      <p class="grupo-descripcion">Las funciones también permiten definir columnas flexibles en Grid.</p>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>repeat()</code> y <code>minmax()</code></h3>
+            <span class="etiqueta">En los ejercicios</span>
+            <p><code>repeat()</code> repite columnas y <code>minmax()</code> fija su tamaño mínimo y máximo.</p>
+          </div>
+          <div class="muestra">
+            <div class="rejilla-funcional">
+              <span>1</span><span>2</span><span>3</span>
+            </div>
+          </div>
+          <pre><code>.rejilla {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+}</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="movimiento" aria-labelledby="titulo-movimiento">
+      <h2 class="grupo-titulo" id="titulo-movimiento">5. Scroll, movimiento y animaciones</h2>
+      <p class="grupo-descripcion">Estos patrones aparecen en los ejercicios de scroll y menús. Desplaza las muestras, pasa el puntero o activa el control para probarlos.</p>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Scroll horizontal y <code>scroll-snap</code></h3>
+            <span class="etiqueta">En los ejercicios</span>
+            <p>Desplaza la galería. El navegador acerca cada panel a una posición de ajuste y conserva una barra visible.</p>
+          </div>
+          <div class="muestra muestra-scroll">
+            <div class="galeria-demo">
+              <div class="panel-demo">Panel 1</div>
+              <div class="panel-demo">Panel 2</div>
+              <div class="panel-demo">Panel 3</div>
+            </div>
+          </div>
+          <pre><code>.galeria {
+  display: flex;
+  gap: .65rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #9c2113 #e2e7ed;
+  scrollbar-width: thin;
+}
+
+.panel {
+  flex: 0 0 78%;
+  scroll-snap-align: center;
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Barra de progreso ligada al scroll</h3>
+            <span class="etiqueta">En los ejercicios · CSS moderno</span>
+            <p>Desplaza los paneles para ver cómo la barra avanza con el recorrido, sin JavaScript. Requiere soporte para scroll-driven animations.</p>
+          </div>
+          <div class="muestra muestra-scroll">
+            <div class="demo-timeline">
+              <div class="timeline-scroller">
+                <div class="timeline-panel">Desliza →</div>
+                <div class="timeline-panel">Mitad</div>
+                <div class="timeline-panel">Final</div>
+              </div>
+              <div class="barra-demo" aria-hidden="true"><span></span></div>
+            </div>
+          </div>
+          <pre><code>.contenedor {
+  timeline-scope: --avance;
+}
+
+.galeria {
+  overflow-x: auto;
+  scroll-timeline: --avance inline;
+}
+
+.barra {
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: avanzar linear both;
+  animation-timeline: --avance;
+}
+
+@keyframes avanzar {
+  to { transform: scaleX(1); }
+}</code></pre>
+          <p class="tarjeta-cabecera">Para scroll vertical, usa <code>overflow-y: auto</code> y <code>scroll-timeline: --avance block</code>.</p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>transition</code> + <code>transform</code></h3>
+            <span class="etiqueta">En los ejercicios</span>
+            <p>Una transición suaviza el cambio de estado; al pasar el puntero o enfocar el botón, este se eleva y crece.</p>
+          </div>
+          <div class="muestra"><button class="boton-transicion" type="button">Pasa o enfoca</button></div>
+          <pre><code>.boton {
+  transition: transform .3s ease;
+}
+
+.boton:hover, .boton:focus-visible {
+  transform: translateY(-5px) scale(1.05);
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>@keyframes</code> y <code>animation</code></h3>
+            <span class="etiqueta">Ampliación</span>
+            <p>Define pasos de una animación y luego asígnale duración, ritmo y repetición.</p>
+          </div>
+          <div class="muestra"><div class="pelota-animada" aria-hidden="true">↕</div></div>
+          <pre><code>.pelota {
+  animation: rebote 1.2s ease-in-out infinite;
+}
+
+@keyframes rebote {
+  0%, 100% { transform: translateY(12px); }
+  50% { transform: translateY(-12px); }
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>clip-path</code> para revelar un menú</h3>
+            <span class="etiqueta">En los ejercicios</span>
+            <p>Marca y desmarca la casilla para abrir o cerrar el panel mediante una transición circular.</p>
+          </div>
+          <div class="muestra muestra-menu">
+            <div class="menu-demo">
+              <input type="checkbox" id="menu-demo">
+              <label for="menu-demo">☰ Abrir / cerrar</label>
+              <div class="panel-revelado">Menú revelado con CSS</div>
+            </div>
+          </div>
+          <pre><code>.menu {
+  clip-path: circle(0% at 3.7rem 1.5rem);
+  transition: clip-path .55s ease;
+}
+
+input:checked ~ .menu {
+  clip-path: circle(150% at 3.7rem 1.5rem);
+}</code></pre>
+        </article>
+      </div>
+      <aside class="nota">
+        <p><strong>Accesibilidad:</strong> respeta la preferencia del sistema con <code>@media (prefers-reduced-motion: reduce)</code> para reducir o desactivar animaciones cuando la persona lo solicite.</p>
+      </aside>
+      <h3 class="grupo-titulo">Más patrones típicos de examen</h3>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Scroll vertical, ajuste y cabecera <code>sticky</code></h3>
+            <span class="etiqueta">En los ejercicios</span>
+            <p>Desplázate dentro de la muestra: cada panel encaja y el título permanece pegado arriba.</p>
+          </div>
+          <div class="muestra muestra-scroll">
+            <div class="sticky-demo">
+              <h4>Cabecera sticky</h4>
+              <div class="panel-vertical">Sección 1</div>
+              <div class="panel-vertical">Sección 2</div>
+              <div class="panel-vertical">Sección 3</div>
+            </div>
+          </div>
+          <pre><code>.contenedor {
+  height: 12rem;
+  overflow-y: auto;
+}
+
+.cabecera {
+  position: sticky;
+  top: 0;
+}
+
+.paneles {
+  height: 7rem;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+}
+
+.panel {
+  min-height: 100%;
+  scroll-snap-align: start;
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Menú hamburguesa con <code>:checked</code></h3>
+            <span class="etiqueta">En los ejercicios</span>
+            <p>Marca la casilla: las tres líneas forman una X y el panel entra desde el lateral.</p>
+          </div>
+          <div class="muestra muestra-menu-icono">
+            <div class="menu-icono-demo">
+              <input type="checkbox" id="menu-deslizable-demo">
+              <label for="menu-deslizable-demo" aria-label="Abrir o cerrar menú">
+                <span></span><span></span><span></span>
+                <span class="solo-lectores">Abrir o cerrar menú</span>
+              </label>
+              <div class="panel-deslizante">Panel del menú</div>
+            </div>
+          </div>
+          <pre><code>input:checked + label span:first-child {
+  transform: translateY(9px) rotate(45deg);
+}
+
+input:checked + label span:nth-child(2) {
+  opacity: 0;
+}
+
+input:checked + label span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+input:checked ~ nav {
+  transform: translateX(0);
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Selector con radios y marcador móvil</h3>
+            <span class="etiqueta">En los ejercicios</span>
+            <p>Selecciona una opción. Los selectores de hermanos mueven el marcador sin JavaScript.</p>
+          </div>
+          <div class="muestra">
+            <div class="selector-demo">
+              <input type="radio" name="pestana-demo" id="pestana-1" checked>
+              <label for="pestana-1">Inicio</label>
+              <input type="radio" name="pestana-demo" id="pestana-2">
+              <label for="pestana-2">Fotos</label>
+              <input type="radio" name="pestana-demo" id="pestana-3">
+              <label for="pestana-3">Info</label>
+              <span></span>
+            </div>
+          </div>
+          <pre><code>input:nth-of-type(2):checked ~ span {
+  transform: translateX(100%);
+}
+
+input:nth-of-type(3):checked ~ span {
+  transform: translateX(200%);
+}
+
+span {
+  width: calc(100% / 3);
+  transition: transform .3s ease;
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Subrayado animado con <code>::after</code></h3>
+            <span class="etiqueta">En los ejercicios</span>
+            <p>Pasa el puntero o usa el teclado para revelar la línea del enlace.</p>
+          </div>
+          <div class="muestra"><a class="enlace-animado" href="#movimiento">Pasa o enfoca este enlace</a></div>
+          <pre><code>a {
+  position: relative;
+}
+
+a::after {
+  position: absolute;
+  right: 0;
+  bottom: -.35rem;
+  left: 0;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease;
+}
+
+a:hover::after, a:focus-visible::after {
+  transform: scaleX(1);
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Animación escalonada con <code>animation-delay</code></h3>
+            <span class="etiqueta">Ampliación</span>
+            <p>Pasa el puntero por la muestra para que los elementos aparezcan uno tras otro.</p>
+          </div>
+          <div class="muestra muestra-escalonada">
+            <ol class="lista-escalonada">
+              <li style="--orden: 1">Primero</li>
+              <li style="--orden: 2">Después</li>
+              <li style="--orden: 3">Al final</li>
+            </ol>
+          </div>
+          <pre><code>.lista li {
+  animation: entrar .4s ease both;
+  animation-delay: calc(var(--orden) * .12s);
+}
+
+@keyframes entrar {
+  to { opacity: 1; transform: translateY(0); }
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>:target</code> para mostrar secciones</h3>
+            <span class="etiqueta">En los ejercicios</span>
+            <p>Pulsa una opción: el fragmento de la URL selecciona el párrafo visible.</p>
+          </div>
+          <div class="muestra muestra-target">
+            <nav aria-label="Contenido de prueba">
+              <a href="#target-demo-uno">Uno</a>
+              <a href="#target-demo-dos">Dos</a>
+            </nav>
+            <p id="target-demo-uno">Contenido de la primera opción.</p>
+            <p id="target-demo-dos">Contenido de la segunda opción.</p>
+          </div>
+          <pre><code>p { display: none; }
+
+p:target {
+  display: block;
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>:has()</code> y estado del formulario</h3>
+            <span class="etiqueta">En los ejercicios · selector moderno</span>
+            <p>Marca la casilla: el contenedor detecta el estado de su hijo y cambia de tema.</p>
+          </div>
+          <div class="muestra muestra-tema">
+            <label><input type="checkbox"> Activar modo oscuro</label>
+          </div>
+          <pre><code>.tarjeta:has(input:checked) {
+  background: #202630;
+  color: white;
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>animation-direction</code> y pausa</h3>
+            <span class="etiqueta">Ampliación</span>
+            <p>Pasa el puntero por el cuadrado para pausar; <code>alternate</code> invierte la dirección en cada ciclo.</p>
+          </div>
+          <div class="muestra"><div class="objeto-pausable" aria-hidden="true"></div></div>
+          <pre><code>.objeto {
+  animation: vaiven 1s ease-in-out
+    infinite alternate;
+}
+
+.objeto:hover {
+  animation-play-state: paused;
+}
+
+@keyframes vaiven {
+  to { transform: translateX(5rem) rotate(20deg); }
+}</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="extras-movimiento" aria-labelledby="titulo-extras-movimiento">
+      <h2 class="grupo-titulo" id="titulo-extras-movimiento">6. Más ejemplos para practicar</h2>
+      <p class="grupo-descripcion">Variantes habituales y técnicas modernas que pueden servir para ampliar un ejercicio de scroll, navegación o animación.</p>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>clamp()</code> en varias propiedades</h3>
+            <span class="etiqueta">Variación · medidas fluidas</span>
+            <p>Una misma función puede controlar ancho, alto, relleno y tipografía sin media queries.</p>
+          </div>
+          <div class="muestra">
+            <div class="clamp-variaciones">
+              <span style="font-size: clamp(.75rem, 2.5vw, 1.1rem);">Ancho fluido</span>
+              <span>Ancho limitado</span>
+            </div>
+          </div>
+          <pre><code>.bloque {
+  width: clamp(35%, 65%, 80%);
+  min-height: clamp(2.2rem, 5vw, 3.5rem);
+  padding: clamp(.35rem, 1vw, .75rem);
+  font-size: clamp(.75rem, 2.5vw, 1.1rem);
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>minmax()</code> con límite mínimo flexible</h3>
+            <span class="etiqueta">Variación · rejilla responsive</span>
+            <p><code>min()</code> evita que una columna sea más ancha que el contenedor aunque esté dentro de <code>minmax()</code>.</p>
+          </div>
+          <div class="muestra">
+            <div class="minmax-variaciones"><span>A</span><span>B</span><span>C</span></div>
+          </div>
+          <pre><code>.rejilla {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 5.5rem), 1fr)
+  );
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Variaciones de <code>transform</code></h3>
+            <span class="etiqueta">Variación · formas</span>
+            <p>Combina radio, giro, escala y recorte para crear estados visuales sin usar imágenes.</p>
+          </div>
+          <div class="muestra"><div class="ciclos-demo"><span></span><span></span><span></span><span></span></div></div>
+          <pre><code>.ovalo {
+  transform: scale(.75) rotate(-20deg);
+  border-radius: 50%;
+}
+
+.triangulo {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Pseudo-clases combinadas</h3>
+            <span class="etiqueta">Variación · selectores</span>
+            <p><code>:nth-child()</code>, <code>:nth-child(odd)</code> y <code>:not()</code> permiten reglas contextuales y sin clases extra.</p>
+          </div>
+          <div class="muestra">
+            <div class="contras-demo"><span>1</span><span>2</span><span class="especial">3</span><span>4</span><span>5</span><span>6</span></div>
+          </div>
+          <pre><code>.item:nth-child(odd) { background: #d7f3e7; }
+.item:nth-child(3n) { background: #ffe4d5; }
+.item:not(.especial) { color: #202630; }</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>:hover</code> y <code>:focus-visible</code></h3>
+            <span class="etiqueta">Variación · accesibilidad</span>
+            <p>El mismo estado puede funcionar con ratón y teclado; <code>outline</code> no sustituye al foco, lo hace visible.</p>
+          </div>
+          <div class="muestra">
+            <div class="focus-demo"><a href="#ejemplo">Primero</a><a href="#ejemplo">Segundo</a></div>
+          </div>
+          <pre><code>a:hover,
+a:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+  transform: translateY(-.15rem);
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Perspectiva y degradado cónico</h3>
+            <span class="etiqueta">Variación · fondos y 3D</span>
+            <p><code>perspective()</code> se usa en el contenedor y <code>rotateX()</code>/<code>rotateY()</code> producen la inclinación.</p>
+          </div>
+          <div class="muestra">
+            <div class="giro-demo"><span>Plano 3D</span></div>
+          </div>
+          <pre><code>.escenario {
+  perspective: 18rem;
+  background: repeating-conic-gradient(
+    from 45deg,
+    #e8e1ff 0 25%,
+    #fff 0 50%
+  );
+}
+
+.tarjeta-3d {
+  transform: rotateX(18deg) rotateY(-20deg);
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Leer datos con <code>attr()</code></h3>
+            <span class="etiqueta">Ampliación · pseudoelementos</span>
+            <p>El texto del tooltip se toma del atributo <code>data-info</code>. Prueba el ratón o el foco del teclado.</p>
+          </div>
+          <div class="muestra"><div class="tooltip-demo"><button type="button" data-info="Información desde HTML">Mostrar ayuda</button></div></div>
+          <pre><code>&lt;button data-info="Información útil"&gt;Ayuda&lt;/button&gt;
+
+button::after {
+  content: attr(data-info);
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Numerar pasos con <code>counter()</code></h3>
+            <span class="etiqueta">Ampliación · listas</span>
+            <p><code>counter-reset</code> inicia la cuenta y <code>counter-increment</code> la aumenta en cada elemento.</p>
+          </div>
+          <div class="muestra">
+            <ol class="contador-demo">
+              <li>Preparar</li>
+              <li>Programar</li>
+              <li>Comprobar</li>
+            </ol>
+          </div>
+          <pre><code>.lista {
+  counter-reset: paso;
+  list-style: none;
+}
+
+.lista li {
+  counter-increment: paso;
+}
+
+.lista li::before {
+  content: counter(paso, decimal-leading-zero);
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Contenido ajustado con <code>fit-content()</code></h3>
+            <span class="etiqueta">Ampliación · medidas</span>
+            <p>El ancho crece con el contenido, pero no supera el límite disponible.</p>
+          </div>
+          <div class="muestra">
+            <div class="ajuste-demo">
+              <span>Texto corto</span>
+              <span>Un bloque cuyo tamaño se adapta al contenido</span>
+            </div>
+          </div>
+          <pre><code>.etiqueta {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.bloque {
+  width: fit-content(20rem);
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Respetar el entorno con <code>env()</code></h3>
+            <span class="etiqueta">Ampliación · dispositivos</span>
+            <p><code>env()</code> lee áreas reservadas por el dispositivo, como el margen seguro de arriba o abajo.</p>
+          </div>
+          <div class="muestra"><div class="entorno-demo">Zona con margen seguro</div></div>
+          <pre><code>.pagina {
+  padding-bottom: env(
+    safe-area-inset-bottom,
+    1rem
+  );
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Seleccionar imagen con <code>image-set()</code></h3>
+            <span class="etiqueta">Ampliación · resolución</span>
+            <p>Permite ofrecer recursos distintos para pantallas de densidad 1x, 2x o superior.</p>
+          </div>
+          <div class="muestra"><div class="imagen-adaptable"></div></div>
+          <pre><code>.banner {
+  background-image: image-set(
+    url("banner-1x.jpg") 1x,
+    url("banner-2x.jpg") 2x
+  );
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Revelar elementos al entrar en pantalla</h3>
+            <span class="etiqueta">Ampliación · scroll-driven</span>
+            <p>Desplázate dentro del área. Cada elemento se anima según su posición visible, sin eventos de JavaScript.</p>
+          </div>
+          <div class="muestra muestra-scroll">
+            <div class="reveal-scroller">
+              <div class="reveal-item"><span>Aparece al entrar</span></div>
+              <div class="reveal-item"><span>Siguiente elemento</span></div>
+              <div class="reveal-item"><span>Otro elemento</span></div>
+            </div>
+          </div>
+          <pre><code>@supports (animation-timeline: view()) {
+  .elemento span {
+    animation: aparecer linear both;
+    animation-timeline: view(block);
+    animation-range: entry 0% cover 45%;
+  }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: translateY(0); }
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Pasos discretos con <code>steps()</code></h3>
+            <span class="etiqueta">Ampliación</span>
+            <p>En vez de moverse de forma continua, la barra avanza en saltos. Pasa el puntero para pausarla.</p>
+          </div>
+          <div class="muestra"><div class="pasos-demo"><span></span></div></div>
+          <pre><code>.barra {
+  animation: avanzar 2s steps(5, end) infinite;
+}
+
+.barra:hover {
+  animation-play-state: paused;
+}
+
+@keyframes avanzar {
+  to { transform: translateX(400%); }
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>animation-fill-mode</code> y retraso</h3>
+            <span class="etiqueta">Ampliación</span>
+            <p>Pulsa el control. <code>both</code> mantiene el estado inicial durante el retraso y el estado final al terminar.</p>
+          </div>
+          <div class="muestra">
+            <div class="relleno-demo">
+              <input type="checkbox" id="relleno-demo">
+              <label for="relleno-demo">Reproducir entrada</label>
+              <div class="relleno-caja">Entrada completada</div>
+            </div>
+          </div>
+          <pre><code>input:checked ~ .elemento {
+  animation: entrar .6s ease .15s both;
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Personalizar la barra del navegador</h3>
+            <span class="etiqueta">Ampliación</span>
+            <p>Desplaza la galería. Las propiedades estándar y los pseudoelementos de WebKit tienen soporte distinto según navegador.</p>
+          </div>
+          <div class="muestra muestra-scroll">
+            <div class="scrollbar-ejemplo">
+              <span>Desliza →</span><span>Panel dos</span><span>Panel tres</span>
+            </div>
+          </div>
+          <pre><code>.galeria {
+  scrollbar-color: #9c2113 #e2e7ed;
+  scrollbar-width: thin;
+}
+
+.galeria::-webkit-scrollbar {
+  height: 10px;
+}
+
+.galeria::-webkit-scrollbar-thumb {
+  background: #9c2113;
+  border-radius: 99px;
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3><code>overscroll-behavior</code></h3>
+            <span class="etiqueta">Ampliación</span>
+            <p>Desplázate dentro del cuadro rojo. Al llegar al borde, el scroll no se encadena al contenedor exterior.</p>
+          </div>
+          <div class="muestra muestra-scroll">
+            <div class="overscroll-demo">
+              <p>Contenedor exterior</p>
+              <div class="zona-anidada">
+                <p>Zona interna 1</p><p>Zona interna 2</p><p>Zona interna 3</p>
+                <p>Zona interna 4</p><p>Zona interna 5</p>
+              </div>
+              <p>Contenido exterior después de la zona</p>
+            </div>
+          </div>
+          <pre><code>.zona-interna {
+  max-height: 8rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Enlaces con cabecera fija y <code>scroll-padding</code></h3>
+            <span class="etiqueta">En los ejercicios</span>
+            <p>Pulsa un enlace. El destino queda separado del menú pegajoso para que no se oculte debajo.</p>
+          </div>
+          <div class="muestra muestra-scroll">
+            <div class="anclas-demo">
+              <nav aria-label="Secciones de prueba">
+                <a href="#ancla-demo-uno">Uno</a>
+                <a href="#ancla-demo-dos">Dos</a>
+                <a href="#ancla-demo-tres">Tres</a>
+              </nav>
+              <section id="ancla-demo-uno">Primera sección</section>
+              <section id="ancla-demo-dos">Segunda sección</section>
+              <section id="ancla-demo-tres">Tercera sección</section>
+            </div>
+          </div>
+          <pre><code>.contenedor {
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scroll-padding-top: 2.4rem;
+}
+
+.menu {
+  position: sticky;
+  top: 0;
+}
+
+.seccion {
+  scroll-margin-top: 2.4rem;
+}</code></pre>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <h3>Carrusel que cambia de eje con <code>@media</code></h3>
+            <span class="etiqueta">Ampliación responsive</span>
+            <p>En pantallas anchas se desplaza horizontalmente; por debajo de 600 px se convierte en una lista vertical.</p>
+          </div>
+          <div class="muestra muestra-scroll">
+            <div class="responsive-scroll">
+              <span>Panel A</span><span>Panel B</span><span>Panel C</span>
+            </div>
+          </div>
+          <pre><code>.carrusel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+@media (max-width: 600px) {
+  .carrusel {
+    max-height: 7rem;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+  }
+}</code></pre>
+        </article>
+      </div>
+      <aside class="nota">
+        <p><strong>Orden útil para el examen:</strong> identifica primero el contenedor que se desplaza (<code>overflow</code>), el eje (<code>x</code>/<code>y</code> o <code>inline</code>/<code>block</code>) y el estado que activa el estilo (<code>:hover</code>, <code>:checked</code>, <code>:target</code>). Después añade ajuste, transición o animación.</p>
+      </aside>
+    </section>
+
+    <footer class="pie">
+      <p>Consejo: copia una regla cada vez, pruébala en el inspector del navegador y cambia sus argumentos para ver cómo varía el resultado. Algunas funciones modernas pueden necesitar una alternativa para navegadores antiguos.</p>
+    </footer>
+  </main>
+</body>
+</html>

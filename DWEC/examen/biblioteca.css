@@ -1,0 +1,82 @@
+:root{
+    --anchura:30vw;
+    --altura:40vh;
+}
+
+body{
+    background-image: url("libreria.webp");
+    background-size: cover;
+    background-repeat: no-repeat;
+    height:100vh;
+    overflow:hidden;
+}
+
+header{
+    background-color: black;
+    color: white;
+    width: 100%;
+    top: 0;
+    margin: 0;
+    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr 0.1fr;
+    padding: 10px;
+}
+
+div:nth-child(1){
+    display:none;
+    width:clamp(200px, var(--anchura), 2000px);
+    height:var(--altura);
+    border:1px solid #000;
+    position:absolute;
+    top:calc((100vh - var(--altura))/2);
+    left:calc((100vw - var(--anchura))/2);
+    background-color:white;
+    padding:50px;
+    box-shadow: 0 0 0 100vmax rgba(0,0,0,0.7);
+    box-sizing: border-box;
+}
+
+div:nth-child(2){
+    display:none;
+    width:clamp(200px, var(--anchura), 2000px);
+    height:var(--altura);
+    border:1px solid #000;
+    position:absolute;
+    top:calc((100vh - var(--altura))/2);
+    left:calc((100vw - var(--anchura))/2);
+    background-color:white;
+    padding:50px;
+    box-shadow: 0 0 0 100vmax rgba(0,0,0,0.7);
+    box-sizing: border-box;
+}
+
+#listado{
+    width: 880px;
+    height: 800px;
+    border: 1px solid black;
+    padding: 10px;
+    margin: 10px auto;
+    background-color: white;
+    color: black;
+}
+
+label,input{
+    display:inline-block;
+    width:45%;
+    margin-top:10px;
+}
+
+input[type="submit"]{
+    width:96%;
+    background-color:white;
+    color:black;
+    border-radius:5px;
+}
+
+label{
+    z-index:1;
+    text-align: center;
+    color:black;
+    cursor:pointer;
+}

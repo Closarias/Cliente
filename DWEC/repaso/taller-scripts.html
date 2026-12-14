@@ -1,0 +1,2272 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Taller de scripts | Repaso DWEC</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fondo: #f3f6f7;
+            --papel: #fff;
+            --texto: #183036;
+            --suave: #52676d;
+            --borde: #d3dfe1;
+            --acento: #087f75;
+            --acento-oscuro: #075e58;
+            --codigo: #12282e;
+            --codigo-texto: #e4f4f2;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--fondo);
+            color: var(--texto);
+            font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
+
+        header, main, footer {
+            width: min(100% - 2rem, 980px);
+            margin-inline: auto;
+        }
+
+        header { padding: 3rem 0 1.5rem; }
+        h1, h2, h3 { line-height: 1.2; }
+        h1 { margin: .25rem 0 .75rem; font-size: clamp(2rem, 5vw, 3rem); }
+        h2 { margin: 0; font-size: 1.55rem; }
+        h3 { margin: 1.25rem 0 .5rem; font-size: 1rem; }
+        p { margin: .6rem 0; }
+        a { color: var(--acento-oscuro); }
+
+        .sobretitulo {
+            color: var(--acento-oscuro);
+            font-size: .82rem;
+            font-weight: 750;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .introduccion { max-width: 75ch; color: var(--suave); }
+        .volver { display: inline-block; margin-top: .75rem; font-weight: 650; }
+
+        nav.indice {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .55rem;
+            margin: 1.5rem 0 2rem;
+        }
+
+        nav.indice a {
+            padding: .35rem .7rem;
+            border: 1px solid var(--borde);
+            border-radius: 999px;
+            background: var(--papel);
+            font-size: .9rem;
+            text-decoration: none;
+        }
+
+        nav.indice a:hover, nav.indice a:focus-visible {
+            border-color: var(--acento);
+            background: #e7f5f3;
+        }
+
+        .ejemplo, .metodo {
+            margin: 1.25rem 0;
+            padding: clamp(1rem, 3vw, 1.6rem);
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            background: var(--papel);
+            box-shadow: 0 5px 20px rgb(24 48 54 / 5%);
+        }
+
+        .ejemplo-cabecera {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: .5rem 1rem;
+        }
+
+        .origen { color: var(--suave); font-size: .88rem; }
+
+        .pestanas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .4rem;
+            margin: 1rem 0 0;
+            padding-bottom: .65rem;
+            border-bottom: 1px solid var(--borde);
+        }
+
+        [role="tab"] {
+            padding: .5rem .85rem;
+            border: 1px solid var(--borde);
+            border-radius: 8px 8px 0 0;
+            background: #f4f8f8;
+            color: var(--texto);
+            cursor: pointer;
+            font: inherit;
+            font-weight: 650;
+        }
+
+        [role="tab"][aria-selected="true"] {
+            border-color: var(--acento);
+            background: var(--acento);
+            color: white;
+        }
+
+        [role="tabpanel"] { padding-top: 1rem; }
+        [role="tabpanel"]:focus { outline: 2px solid var(--acento); outline-offset: 3px; }
+        .demo {
+            margin: 1rem 0;
+            padding: 1rem;
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            background: #f8fbfb;
+        }
+
+        label { display: block; margin: .45rem 0 .2rem; font-weight: 650; }
+        input, select, textarea, button {
+            max-width: 100%;
+            padding: .6rem .7rem;
+            border: 1px solid #9aafb3;
+            border-radius: 7px;
+            color: inherit;
+            font: inherit;
+        }
+
+        input, select, textarea { background: white; }
+        input[type="text"], input[type="number"], input[type="date"], textarea, select {
+            width: min(100%, 34rem);
+        }
+
+        textarea { display: block; resize: vertical; }
+
+        button.accion {
+            margin: .65rem .35rem .1rem 0;
+            border-color: var(--acento);
+            background: var(--acento);
+            color: white;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        button.accion:hover { background: var(--acento-oscuro); }
+        button.secundario { margin: .35rem .25rem .1rem 0; background: white; cursor: pointer; }
+        button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+            outline: 3px solid #f0ad3d;
+            outline-offset: 2px;
+        }
+
+        output, .salida { display: block; min-height: 1.6em; margin-top: .6rem; font-weight: 650; }
+        .nota, .origen { color: var(--suave); }
+        .nota { font-size: .92rem; }
+        .pasos { padding-left: 1.4rem; }
+        .pasos li { margin: .5rem 0; }
+        .variacion {
+            margin: 1rem 0;
+            padding: .85rem 1rem;
+            border-left: 4px solid var(--acento);
+            background: #eef8f7;
+        }
+
+        pre {
+            overflow-x: auto;
+            margin: .6rem 0 0;
+            padding: 1rem;
+            border-radius: 9px;
+            background: var(--codigo);
+            color: var(--codigo-texto);
+            font: .86rem/1.55 Consolas, "Courier New", monospace;
+            tab-size: 4;
+        }
+
+        code { font-family: Consolas, "Courier New", monospace; }
+        ul.lista-demo { padding-left: 1.4rem; }
+        .tarea-completada { color: var(--suave); text-decoration: line-through; }
+        .tarea-prioritaria { font-weight: 750; }
+        .oculto { display: none; }
+        .vista-cookie { padding: .6rem; border-radius: 7px; background: #e7f5f3; }
+        .vista-cookie.oscuro { background: #183036; color: white; }
+        .catalogo, .controles { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+        .catalogo button { margin: .2rem 0; }
+        .cesta-fila { display: flex; flex-wrap: wrap; gap: .35rem .8rem; align-items: center; margin: .45rem 0; }
+        .cesta-fila button { margin: 0; }
+        .marcado { background: #fff0a8; }
+        .panel-final { margin-top: 2rem; }
+        footer { padding: 1rem 0 3rem; color: var(--suave); }
+
+        @media (max-width: 520px) {
+            header { padding-top: 2rem; }
+            .demo { padding: .8rem; }
+            pre { font-size: .79rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <p class="sobretitulo">DWEC · Repaso práctico</p>
+        <h1>Taller ampliado de scripts</h1>
+        <p class="introduccion">Las actividades de esta página están relacionadas con los ejercicios de la carpeta DWEC: condicionales, arrays, búsqueda, DOM, listas, carrito, cookies, almacenamiento y temporizadores. En cada ficha puedes alternar entre <strong>Práctica</strong>, <strong>Código</strong> y <strong>Explicación y variaciones</strong>; el código no queda debajo de la demo. Los ejemplos son independientes y se pueden probar por separado.</p>
+        <p class="introduccion"><strong>Importante:</strong> las cookies y <code>localStorage</code> no son lo mismo. Una cookie se envía en solicitudes al servidor y tiene expiración; <code>localStorage</code> solo la lee JavaScript en el navegador y persiste hasta que se borra.</p>
+        <a class="volver" href="guia.html">← Volver a la guía de repaso</a>
+        <nav class="indice" aria-label="Índice de ejemplos">
+            <a href="#nota">Condiciones</a>
+            <a href="#arrays">Arrays</a>
+            <a href="#tareas">Añadir y borrar</a>
+            <a href="#buscar">Buscar y resaltar</a>
+            <a href="#mostrar">Mostrar y ocultar</a>
+            <a href="#cookies">Cookies</a>
+            <a href="#cesta">Cesta</a>
+            <a href="#adivinar">Adivinar</a>
+            <a href="#fechas">Fechas</a>
+            <a href="#memoria">Almacenamiento</a>
+            <a href="#temporizador">Temporizadores</a>
+            <a href="#variaciones-reales">Variaciones reales</a>
+            <a href="#mas-apuntes">Más ejemplos de los apuntes</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="ejemplo" id="nota">
+            <div class="ejemplo-cabecera">
+                <h2>1. Clasificar una nota</h2>
+                <span class="origen">Variación de <a href="../html/condicionales.html">condicionales.html</a></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Clasificar una nota">
+                <button type="button" role="tab" id="tab-nota-practica" aria-controls="panel-nota-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-nota-codigo" aria-controls="panel-nota-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-nota-explica" aria-controls="panel-nota-explica" aria-selected="false" tabindex="-1">Explicación y variaciones</button>
+            </div>
+            <div id="panel-nota-practica" role="tabpanel" aria-labelledby="tab-nota-practica" tabindex="0">
+                <p>En el ejercicio original se usa una condición ternaria con una edad. Aquí cambiamos el dato por una nota y clasificamos varios rangos.</p>
+                <div class="demo">
+                    <label for="nota-introducida">Nota (0–10)</label>
+                    <input id="nota-introducida" type="number" min="0" max="10" step="0.1" value="7">
+                    <button class="accion" id="clasificar-nota" type="button">Ver resultado</button>
+                    <output id="resultado-nota" aria-live="polite"></output>
+                </div>
+            </div>
+            <div id="panel-nota-codigo" role="tabpanel" aria-labelledby="tab-nota-codigo" tabindex="0" hidden>
+                <p>Este es el JavaScript que controla el formulario visible en la pestaña Práctica.</p>
+                <pre><code id="codigo-nota"></code></pre>
+            </div>
+            <div id="panel-nota-explica" role="tabpanel" aria-labelledby="tab-nota-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li>Los tres <code>querySelector</code> guardan referencias al campo, al botón y a la salida. Se buscan una vez y luego se reutilizan.</li>
+                    <li><code>addEventListener("click", ...)</code> registra lo que debe ocurrir al pulsar. La función dentro del evento no se ejecuta hasta ese momento.</li>
+                    <li><code>campo.value</code> siempre es texto. <code>trim()</code> quita espacios; <code>Number()</code> lo convierte. Se comprueba el vacío aparte porque <code>Number("")</code> sería 0.</li>
+                    <li>La validación rechaza valores no numéricos y notas fuera de 0–10. El <code>return</code> termina el manejador para no clasificar un dato inválido.</li>
+                    <li><code>clasificarNota</code> separa el cálculo de la interfaz. Se prueban las condiciones de menor a mayor; el primer <code>return</code> que se cumple termina la función.</li>
+                    <li>Al final, <code>textContent</code> actualiza el texto de salida sin tratarlo como HTML.</li>
+                </ol>
+                <div class="variacion"><strong>Variación guiada: cambiar los límites.</strong> Cambia la condición de suspenso a <code>nota &lt; 6</code>. Después ajusta el siguiente rango para que empiece en 6. Prueba 5.9, 6 y 10: los bordes son donde suelen aparecer errores.</div>
+                <pre><code>if (nota &lt; 6) return "Suspenso";
+if (nota &lt; 8) return "Aprobado";
+if (nota &lt; 9) return "Notable";
+return "Sobresaliente";</code></pre>
+                <p>Otra variación sencilla es usar un ternario para dos resultados: <code>const estado = nota &gt;= 5 ? "Aprobado" : "Suspenso";</code>. Si hay más de dos categorías, <code>if / else if</code> suele leerse mejor.</p>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="arrays">
+            <div class="ejemplo-cabecera">
+                <h2>2. Procesar una lista de notas</h2>
+                <span class="origen">Variación de <a href="../html/arrays.html">arrays.html</a></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Procesar una lista de notas">
+                <button type="button" role="tab" id="tab-arrays-practica" aria-controls="panel-arrays-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-arrays-codigo" aria-controls="panel-arrays-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-arrays-explica" aria-controls="panel-arrays-explica" aria-selected="false" tabindex="-1">Explicación y variaciones</button>
+            </div>
+            <div id="panel-arrays-practica" role="tabpanel" aria-labelledby="tab-arrays-practica" tabindex="0">
+                <p>Escribe números separados por comas. El programa transforma la cadena en un array y calcula aprobados, media y orden ascendente.</p>
+                <div class="demo">
+                    <label for="lista-notas">Notas separadas por comas (0–10)</label>
+                    <input id="lista-notas" type="text" value="4, 7, 9, 3, 8" autocomplete="off">
+                    <button class="accion" id="resumir-notas" type="button">Calcular resumen</button>
+                    <output id="resultado-arrays" aria-live="polite"></output>
+                </div>
+            </div>
+            <div id="panel-arrays-codigo" role="tabpanel" aria-labelledby="tab-arrays-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-arrays"></code></pre>
+            </div>
+            <div id="panel-arrays-explica" role="tabpanel" aria-labelledby="tab-arrays-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li>Separa primero con <code>split(",")</code>: <code>"4, 7"</code> pasa a <code>["4", " 7"]</code>. Todavía son cadenas.</li>
+                    <li><code>map</code> crea un array nuevo, quitando espacios y convirtiendo cada entrada a número. Si se deja una coma sin número, lo detectamos antes del cálculo.</li>
+                    <li><code>some</code> comprueba si existe una nota inválida. Devuelve un booleano y nos permite rechazar el conjunto completo.</li>
+                    <li><code>filter</code> conserva las notas mayores o iguales a 5. Otro <code>map</code> convierte esos números en etiquetas legibles.</li>
+                    <li><code>reduce</code> acumula la suma. El segundo argumento, <code>0</code>, es el valor inicial del acumulador.</li>
+                    <li><code>[...notas]</code> hace una copia antes de <code>sort</code>; sin la copia, ordenar cambiaría el array que usamos para la media.</li>
+                </ol>
+                <div class="variacion"><strong>Variación guiada: calcular suspensos.</strong> Copia el filtro de aprobados y cambia su condición a <code>nota &lt; 5</code>. Para ordenar de mayor a menor, el comparador debe ser <code>(a, b) =&gt; b - a</code>.</div>
+                <p>Para añadir una nota desde un control nuevo, conviértela con <code>Number</code>, valida su rango y usa <code>notas.push(nuevaNota)</code>. Después vuelve a calcular o dibujar la salida.</p>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="tareas">
+            <div class="ejemplo-cabecera">
+                <h2>3. Añadir, completar y borrar elementos</h2>
+                <span class="origen">Variación de arrays y del catálogo de <a href="../html/tienda.html">tienda.html</a></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Añadir, completar y borrar tareas">
+                <button type="button" role="tab" id="tab-tareas-practica" aria-controls="panel-tareas-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-tareas-codigo" aria-controls="panel-tareas-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-tareas-explica" aria-controls="panel-tareas-explica" aria-selected="false" tabindex="-1">Explicación y variaciones</button>
+            </div>
+            <div id="panel-tareas-practica" role="tabpanel" aria-labelledby="tab-tareas-practica" tabindex="0">
+                <p>La lista de JavaScript es el estado. Cada acción modifica ese array y llama a <code>dibujarTareas()</code> para que la página refleje el estado nuevo.</p>
+                <div class="demo">
+                    <form id="formulario-tarea">
+                        <label for="texto-tarea">Nueva tarea</label>
+                        <input id="texto-tarea" type="text" maxlength="80" required>
+                        <label for="prioridad-tarea">Prioridad</label>
+                        <select id="prioridad-tarea">
+                            <option value="normal">Normal</option>
+                            <option value="alta">Alta</option>
+                        </select>
+                        <button class="accion" type="submit">Añadir tarea</button>
+                    </form>
+                    <label for="filtro-tareas">Mostrar</label>
+                    <select id="filtro-tareas">
+                        <option value="todas">Todas</option>
+                        <option value="pendientes">Pendientes</option>
+                        <option value="hechas">Completadas</option>
+                    </select>
+                    <ul id="lista-tareas" class="lista-demo"></ul>
+                    <p id="resumen-tareas" class="nota" aria-live="polite"></p>
+                </div>
+            </div>
+            <div id="panel-tareas-codigo" role="tabpanel" aria-labelledby="tab-tareas-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-tareas"></code></pre>
+            </div>
+            <div id="panel-tareas-explica" role="tabpanel" aria-labelledby="tab-tareas-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li><code>tareas</code> guarda los datos. Cada objeto contiene el texto y un booleano <code>hecha</code>; no guardamos el HTML como estado.</li>
+                    <li>El evento <code>submit</code> evita que el navegador recargue la página. El texto se limpia con <code>trim</code> y se añade con <code>push</code>.</li>
+                    <li><code>dibujarTareas</code> vacía la lista visible con <code>replaceChildren()</code> y vuelve a crear sus elementos desde el array.</li>
+                    <li>El filtro usa <code>filter</code> para elegir qué tareas mostrar. No borra las que quedan fuera del filtro: solo las oculta temporalmente de esa vista.</li>
+                    <li>Cada botón «Completar» cambia la propiedad del objeto; «Prioridad» alterna entre normal y alta; «Borrar» busca el objeto con <code>indexOf</code> y lo quita con <code>splice</code>.</li>
+                    <li><code>createElement</code> y <code>textContent</code> insertan el texto como texto literal. No usamos <code>innerHTML</code> con lo que haya escrito la persona.</li>
+                </ol>
+                <p>La prioridad ya se puede probar en la pestaña Práctica: elige «Alta» al añadir una tarea o cambia la prioridad desde su botón. Observa qué propiedades del objeto se actualizan.</p>
+                <p>Cuando se filtra una lista, borra siempre del array original, no del array filtrado. El filtro es una vista calculada; el array <code>tareas</code> sigue siendo la fuente de verdad.</p>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="buscar">
+            <div class="ejemplo-cabecera">
+                <h2>4. Buscar y resaltar coincidencias</h2>
+                <span class="origen">Variación de <a href="../html/buscador.html">buscador.html</a> y <a href="../html/buscador_resaltar.html">buscador_resaltar.html</a></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Buscar y resaltar coincidencias">
+                <button type="button" role="tab" id="tab-buscar-practica" aria-controls="panel-buscar-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-buscar-codigo" aria-controls="panel-buscar-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-buscar-explica" aria-controls="panel-buscar-explica" aria-selected="false" tabindex="-1">Explicación y variaciones</button>
+            </div>
+            <div id="panel-buscar-practica" role="tabpanel" aria-labelledby="tab-buscar-practica" tabindex="0">
+                <p>Busca una palabra en el texto. Las coincidencias se marcan sin distinguir mayúsculas y el texto se trata como contenido, no como HTML.</p>
+                <div class="demo">
+                    <label for="texto-busqueda">Texto</label>
+                    <textarea id="texto-busqueda" rows="4">JavaScript permite buscar texto. Practicar JavaScript ayuda a entender cómo buscar palabras.</textarea>
+                    <label for="termino-busqueda">Término</label>
+                    <input id="termino-busqueda" type="text" value="javascript">
+                    <button class="accion" id="ejecutar-busqueda" type="button">Buscar y resaltar</button>
+                    <p id="resultado-busqueda" class="salida" aria-live="polite"></p>
+                    <p id="contador-busqueda" class="nota"></p>
+                </div>
+            </div>
+            <div id="panel-buscar-codigo" role="tabpanel" aria-labelledby="tab-buscar-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-buscar"></code></pre>
+            </div>
+            <div id="panel-buscar-explica" role="tabpanel" aria-labelledby="tab-buscar-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li>El término vacío se rechaza; de lo contrario, <code>indexOf("", ...)</code> podría producir coincidencias sin sentido.</li>
+                    <li>Se crea un <code>DocumentFragment</code>, un contenedor temporal para preparar el resultado sin concatenar HTML.</li>
+                    <li>Se busca en una copia en minúsculas, pero se extrae cada coincidencia del texto original para conservar su capitalización.</li>
+                    <li>Antes de cada coincidencia se añade un nodo de texto; luego se crea un elemento <code>mark</code> cuyo contenido también se asigna con <code>textContent</code>.</li>
+                    <li>Se avanza el índice hasta el final de la palabra para encontrar la siguiente coincidencia no solapada.</li>
+                    <li><code>replaceChildren(fragmento)</code> reemplaza de una vez el resultado antiguo. Si no hay coincidencias, añadimos el texto completo sin resaltado.</li>
+                </ol>
+                <div class="variacion"><strong>Variación guiada: buscar en una lista.</strong> Recorre con <code>forEach</code> varios párrafos; para cada uno calcula <code>includes(termino)</code> y cambia su propiedad <code>hidden</code>. Lleva un contador para mostrar «No hay resultados» cuando no coincida ninguno.</div>
+                <p>Es tentador hacer <code>salida.innerHTML = texto.replace(...)</code>, pero el texto puede contener etiquetas o atributos escritos por una persona. Crear nodos DOM evita que ese texto se interprete como código HTML.</p>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="mostrar">
+            <div class="ejemplo-cabecera">
+                <h2>5. Mostrar, ocultar y leer contenido del DOM</h2>
+                <span class="origen">Variación de <a href="../html/ocultar.html">ocultar.html</a></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Mostrar, ocultar y leer contenido">
+                <button type="button" role="tab" id="tab-mostrar-practica" aria-controls="panel-mostrar-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-mostrar-codigo" aria-controls="panel-mostrar-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-mostrar-explica" aria-controls="panel-mostrar-explica" aria-selected="false" tabindex="-1">Explicación y variaciones</button>
+            </div>
+            <div id="panel-mostrar-practica" role="tabpanel" aria-labelledby="tab-mostrar-practica" tabindex="0">
+                <p>Prueba los distintos modos de leer el párrafo. El fragmento «secreto» está oculto con CSS: <code>innerText</code> no lo muestra, pero <code>textContent</code> sí.</p>
+                <div class="demo">
+                    <p id="texto-origen">Mensaje <strong>visible</strong> y <span class="oculto">secreto oculto</span>.</p>
+                    <div class="controles">
+                        <button class="secundario" type="button" data-modo-texto="innerHTML">Copiar con innerHTML</button>
+                        <button class="secundario" type="button" data-modo-texto="innerText">Leer con innerText</button>
+                        <button class="secundario" type="button" data-modo-texto="textContent">Leer con textContent</button>
+                        <button class="secundario" id="alternar-secreto" type="button">Mostrar / ocultar secreto</button>
+                    </div>
+                    <p><strong>Resultado:</strong></p>
+                    <div id="salida-contenido" class="salida" aria-live="polite"></div>
+                </div>
+            </div>
+            <div id="panel-mostrar-codigo" role="tabpanel" aria-labelledby="tab-mostrar-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-mostrar"></code></pre>
+            </div>
+            <div id="panel-mostrar-explica" role="tabpanel" aria-labelledby="tab-mostrar-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li><code>innerHTML</code> lee o reemplaza el marcado HTML. Al copiarlo, se conserva la etiqueta <code>strong</code> y el <code>span</code> oculto. Úsalo solo con marcado de confianza.</li>
+                    <li><code>innerText</code> representa el texto que se ve; por eso normalmente omite el elemento que CSS tiene con <code>display: none</code>.</li>
+                    <li><code>textContent</code> lee el texto de todos los descendientes, incluso el de elementos ocultos. Al asignarlo, las etiquetas se muestran como texto y no se crean.</li>
+                    <li><code>classList.toggle("oculto")</code> añade la clase si falta y la quita si ya estaba. CSS se encarga de mostrar u ocultar el fragmento.</li>
+                    <li><code>outerHTML</code>, usado en el ejercicio original, sustituye el propio elemento, no solo su contenido. Si se reemplaza, hay que volver a buscar el nodo nuevo antes de usarlo.</li>
+                </ol>
+                <div class="variacion"><strong>Variación guiada: cambiar el botón.</strong> Sustituye el <code>toggle</code> por <code>classList.add("oculto")</code> para ocultar siempre, o por <code>classList.remove("oculto")</code> para mostrar siempre. Para cambiar el texto del botón, actualiza su <code>textContent</code> según el estado.</div>
+                <p>Para introducir texto de un formulario, prefiere <code>textContent</code>. Asignar texto de usuario a <code>innerHTML</code> puede hacer que el navegador lo interprete como etiquetas.</p>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="cookies">
+            <div class="ejemplo-cabecera">
+                <h2>6. Crear, leer y borrar una cookie</h2>
+                <span class="origen">Ampliación de <a href="../html/navigator.html">navigator.html</a> (<code>navigator.cookieEnabled</code>)</span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Crear, leer y borrar cookies">
+                <button type="button" role="tab" id="tab-cookies-practica" aria-controls="panel-cookies-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-cookies-codigo" aria-controls="panel-cookies-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-cookies-explica" aria-controls="panel-cookies-explica" aria-selected="false" tabindex="-1">Explicación y variaciones</button>
+            </div>
+            <div id="panel-cookies-practica" role="tabpanel" aria-labelledby="tab-cookies-practica" tabindex="0">
+                <p>En los ejercicios DWEC aparece la comprobación de si el navegador acepta cookies; este ejemplo amplía la práctica para guardar una preferencia, recuperarla y borrarla.</p>
+                <div class="demo">
+                    <label for="tema-cookie">Preferencia que se guardará</label>
+                    <select id="tema-cookie">
+                        <option value="claro">Claro</option>
+                        <option value="oscuro">Oscuro</option>
+                    </select>
+                    <div class="controles">
+                        <button class="accion" id="guardar-cookie" type="button">Guardar cookie</button>
+                        <button class="secundario" id="leer-cookie" type="button">Leer cookie</button>
+                        <button class="secundario" id="borrar-cookie" type="button">Borrar cookie</button>
+                    </div>
+                    <p id="vista-cookie" class="vista-cookie">Vista previa del tema elegido</p>
+                    <output id="estado-cookie" aria-live="polite"></output>
+                </div>
+                <p class="nota">Para probar cookies de forma fiable, abre la página desde un servidor local (por ejemplo, Live Server o <code>http://localhost</code>). El comportamiento con páginas abiertas directamente como <code>file://</code> depende del navegador.</p>
+            </div>
+            <div id="panel-cookies-codigo" role="tabpanel" aria-labelledby="tab-cookies-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-cookies"></code></pre>
+            </div>
+            <div id="panel-cookies-explica" role="tabpanel" aria-labelledby="tab-cookies-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li><code>navigator.cookieEnabled</code> indica si el navegador declara habilitado el uso de cookies; no garantiza que cada escritura vaya a funcionar.</li>
+                    <li>La función <code>leerCookie</code> obtiene el texto completo de <code>document.cookie</code>, lo separa por punto y coma y busca el prefijo del nombre.</li>
+                    <li>Al guardar, <code>max-age</code> se expresa en segundos. Siete días son <code>7 * 24 * 60 * 60</code>. <code>path=/</code> permite leerla en las páginas del sitio.</li>
+                    <li>Al borrar, se escribe una cookie con el mismo nombre y ruta, pero con <code>max-age=0</code>. No existe un método JavaScript <code>deleteCookie()</code> universal: se hace expirar.</li>
+                    <li>Tras guardar, leemos de nuevo para comprobar el resultado y damos un mensaje si el navegador no la conservó.</li>
+                </ol>
+                <div class="variacion"><strong>Variación guiada: añadir caducidad.</strong> Cambia el número de días al guardar. Para una cookie de sesión, elimina <code>max-age</code>; se conservará normalmente mientras dure esa sesión del navegador.</div>
+                <p>No guardes contraseñas ni secretos en una cookie creada desde JavaScript. Un script no puede establecer el atributo <code>HttpOnly</code>; las cookies sensibles de autenticación deben configurarse desde el servidor con sus atributos de seguridad.</p>
+                <p><strong>Nota de análisis:</strong> <code>navigator.html</code> muestra <code>navigator.cookieEnabled</code>, pero no usa <code>document.cookie</code>. Esta ficha enseña la API de cookies como ampliación del ejercicio.</p>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="cesta">
+            <div class="ejemplo-cabecera">
+                <h2>7. Añadir y quitar productos de una cesta</h2>
+                <span class="origen">Variación de <a href="../html/cesta.html">cesta.html</a> y <a href="../js/tienda.js">tienda.js</a></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Añadir y quitar productos de una cesta">
+                <button type="button" role="tab" id="tab-cesta-practica" aria-controls="panel-cesta-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-cesta-codigo" aria-controls="panel-cesta-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-cesta-explica" aria-controls="panel-cesta-explica" aria-selected="false" tabindex="-1">Explicación y variaciones</button>
+            </div>
+            <div id="panel-cesta-practica" role="tabpanel" aria-labelledby="tab-cesta-practica" tabindex="0">
+                <p>Los botones del catálogo añaden productos; cada fila de la cesta permite quitar una unidad y el total se vuelve a calcular.</p>
+                <div class="demo">
+                    <h3>Catálogo</h3>
+                    <div class="catalogo">
+                        <button class="secundario" type="button" data-producto="libro">Añadir libro · 12 €</button>
+                        <button class="secundario" type="button" data-producto="taza">Añadir taza · 8 €</button>
+                        <button class="secundario" type="button" data-producto="cuaderno">Añadir cuaderno · 4.5 €</button>
+                    </div>
+                    <h3>Mi cesta</h3>
+                    <ul id="lista-cesta" class="lista-demo"></ul>
+                    <p id="total-cesta" class="salida" aria-live="polite"></p>
+                    <button class="secundario" id="vaciar-cesta" type="button">Vaciar cesta</button>
+                    <div class="controles">
+                        <button class="secundario" id="guardar-cesta" type="button">Guardar cesta</button>
+                        <button class="secundario" id="recuperar-cesta" type="button">Recuperar cesta</button>
+                        <button class="secundario" id="borrar-cesta-guardada" type="button">Borrar cesta guardada</button>
+                    </div>
+                    <p id="estado-cesta" class="nota" role="status"></p>
+                </div>
+                <p class="nota">La cesta actual está en memoria. Usa «Guardar cesta» y recarga para comprobar que solo la cesta guardada se puede recuperar.</p>
+            </div>
+            <div id="panel-cesta-codigo" role="tabpanel" aria-labelledby="tab-cesta-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-cesta"></code></pre>
+            </div>
+            <div id="panel-cesta-explica" role="tabpanel" aria-labelledby="tab-cesta-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li><code>catalogo</code> relaciona cada identificador con un nombre y un precio. La cesta guarda identificadores, no fragmentos HTML ni precios escritos por el usuario.</li>
+                    <li>Todos los botones con <code>data-producto</code> reciben el mismo manejador. <code>dataset.producto</code> nos dice qué producto se ha pulsado.</li>
+                    <li><code>push</code> añade una unidad. Se permiten unidades repetidas, así que añadir el libro dos veces lo deja dos veces en el array.</li>
+                    <li><code>dibujarCesta</code> reconstruye la lista desde los datos; cada fila crea su propio botón de quitar, con un manejador asociado a su índice.</li>
+                    <li>El total se calcula con <code>reduce</code> consultando el precio en el catálogo. Después se formatea con <code>toFixed(2)</code>.</li>
+                    <li><code>splice(indice, 1)</code> elimina una unidad. Vaciar cambia la longitud del array a cero y vuelve a dibujar.</li>
+                </ol>
+                <p>Prueba ahora guardar, borrar solo el dato persistido, vaciar la cesta actual y recuperar la copia. El estado en memoria y el estado guardado son dos cosas distintas.</p>
+                <p>Un precio que viene del navegador se puede modificar: en una tienda real, el servidor debe comprobar los precios antes de confirmar una compra.</p>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="adivinar">
+            <div class="ejemplo-cabecera">
+                <h2>8. Adivinar un número con intentos limitados</h2>
+                <span class="origen">Variación de <a href="../html/adivinar.html">adivinar.html</a></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Adivinar un número">
+                <button type="button" role="tab" id="tab-adivinar-practica" aria-controls="panel-adivinar-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-adivinar-codigo" aria-controls="panel-adivinar-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-adivinar-explica" aria-controls="panel-adivinar-explica" aria-selected="false" tabindex="-1">Explicación y variaciones</button>
+            </div>
+            <div id="panel-adivinar-practica" role="tabpanel" aria-labelledby="tab-adivinar-practica" tabindex="0">
+                <p>En vez de encadenar cuadros <code>prompt</code>, cada intento se introduce en un formulario sin recargar la página.</p>
+                <div class="demo">
+                    <form id="formulario-adivinar">
+                        <label for="nivel-adivinar">Dificultad</label>
+                        <select id="nivel-adivinar">
+                            <option value="20">Fácil: 1–20, 5 intentos</option>
+                            <option value="50">Media: 1–50, 7 intentos</option>
+                            <option value="100" selected>Difícil: 1–100, 10 intentos</option>
+                        </select>
+                        <label for="numero-adivinar">Número del 1 al 100</label>
+                        <input id="numero-adivinar" type="number" min="1" max="100" step="1" required>
+                        <button class="accion" id="probar-numero" type="submit">Probar</button>
+                        <button class="secundario" id="nueva-partida" type="button" hidden>Nueva partida</button>
+                    </form>
+                    <output id="resultado-adivinar" aria-live="polite"></output>
+                </div>
+            </div>
+            <div id="panel-adivinar-codigo" role="tabpanel" aria-labelledby="tab-adivinar-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-adivinar"></code></pre>
+            </div>
+            <div id="panel-adivinar-explica" role="tabpanel" aria-labelledby="tab-adivinar-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li><code>Math.floor(Math.random() * maximo) + 1</code> produce un entero desde 1 hasta el máximo seleccionado, incluidos los extremos.</li>
+                    <li><code>secreto</code> e <code>intentos</code> son estado de la partida. Se conservan entre los envíos del formulario.</li>
+                    <li><code>preventDefault()</code> impide la navegación automática del formulario. Después convertimos el campo a número y comprobamos que sea entero dentro del rango.</li>
+                    <li>Contamos el intento y usamos <code>if / else if</code> para decidir entre victoria, derrota por límite o pista.</li>
+                    <li>Al terminar se bloquean entrada y botón de prueba. Empezar de nuevo genera otro secreto, pone el contador a cero y limpia el estado visual.</li>
+                </ol>
+                <p>Cambia la dificultad en la pestaña Práctica: el máximo y los intentos se actualizan juntos y una nueva partida usa los valores elegidos.</p>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="fechas">
+            <div class="ejemplo-cabecera">
+                <h2>9. Calcular los días hasta una fecha</h2>
+                <span class="origen">Variación de <a href="../html/fechas.html">fechas.html</a></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Calcular días hasta una fecha">
+                <button type="button" role="tab" id="tab-fechas-practica" aria-controls="panel-fechas-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-fechas-codigo" aria-controls="panel-fechas-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-fechas-explica" aria-controls="panel-fechas-explica" aria-selected="false" tabindex="-1">Explicación y variaciones</button>
+            </div>
+            <div id="panel-fechas-practica" role="tabpanel" aria-labelledby="tab-fechas-practica" tabindex="0">
+                <p>El ejercicio original muestra la fecha actual y milisegundos. Aquí restamos dos fechas y presentamos el resultado como días.</p>
+                <div class="demo">
+                    <label for="fecha-objetivo">Elige una fecha</label>
+                    <input id="fecha-objetivo" type="date">
+                    <button class="accion" id="calcular-dias" type="button">Calcular días</button>
+                    <output id="resultado-fecha" aria-live="polite"></output>
+                </div>
+            </div>
+            <div id="panel-fechas-codigo" role="tabpanel" aria-labelledby="tab-fechas-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-fecha"></code></pre>
+            </div>
+            <div id="panel-fechas-explica" role="tabpanel" aria-labelledby="tab-fechas-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li>El campo de fecha devuelve una cadena como <code>2026-12-14</code>. Añadimos medianoche local para construir un objeto <code>Date</code>.</li>
+                    <li>También ponemos hoy a medianoche para que las horas del día no cambien el resultado.</li>
+                    <li>Restar fechas da milisegundos. Dividimos entre <code>24 * 60 * 60 * 1000</code> y redondeamos para absorber el cambio de hora de verano/invierno.</li>
+                    <li>La diferencia puede ser positiva, negativa o cero. Cada caso genera un mensaje distinto.</li>
+                </ol>
+                <div class="variacion"><strong>Variación guiada: días laborables.</strong> Recorre fechas desde el inicio hasta el final con un <code>while</code>. En cada vuelta, suma solo si <code>fecha.getDay()</code> está entre 1 y 5; recuerda avanzar la fecha un día en cada iteración.</div>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="memoria">
+            <div class="ejemplo-cabecera">
+                <h2>10. Recordar y borrar un nombre con localStorage</h2>
+                <span class="origen">Variación de <a href="../html/almacenamiento.html">almacenamiento.html</a></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Recordar y borrar un nombre">
+                <button type="button" role="tab" id="tab-memoria-practica" aria-controls="panel-memoria-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-memoria-codigo" aria-controls="panel-memoria-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-memoria-explica" aria-controls="panel-memoria-explica" aria-selected="false" tabindex="-1">Explicación y variaciones</button>
+            </div>
+            <div id="panel-memoria-practica" role="tabpanel" aria-labelledby="tab-memoria-practica" tabindex="0">
+                <p>El nombre se conserva al recargar la página. El botón de borrar elimina solo la clave de esta actividad.</p>
+                <div class="demo">
+                    <form id="formulario-nombre">
+                        <label for="nombre-guardado">Tu nombre</label>
+                        <input id="nombre-guardado" type="text" maxlength="40" required>
+                        <button class="accion" type="submit">Guardar nombre</button>
+                        <button class="secundario" id="borrar-nombre" type="button" hidden>Borrar nombre guardado</button>
+                    </form>
+                    <p id="saludo-guardado" class="salida" aria-live="polite"></p>
+                    <p id="estado-almacenamiento" class="nota" role="status"></p>
+                </div>
+            </div>
+            <div id="panel-memoria-codigo" role="tabpanel" aria-labelledby="tab-memoria-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-memoria"></code></pre>
+            </div>
+            <div id="panel-memoria-explica" role="tabpanel" aria-labelledby="tab-memoria-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li><code>localStorage.getItem(clave)</code> devuelve una cadena o <code>null</code>. La clave es el nombre con el que guardamos el dato.</li>
+                    <li><code>setItem(clave, valor)</code> guarda cadenas; el nombre se limpia antes con <code>trim()</code>. El navegador puede bloquear el almacenamiento, por eso se informa del error.</li>
+                    <li><code>removeItem(clave)</code> borra una sola clave. <code>clear()</code> borraría todas las claves del sitio, así que no lo usamos para una acción local.</li>
+                    <li>Al borrar, también reiniciamos el formulario y la vista. Borrar solo en la pantalla no habría borrado el dato persistido.</li>
+                    <li>Para guardar arrays u objetos, se serializan con <code>JSON.stringify</code> y se recuperan con <code>JSON.parse</code>. Después hay que validar la forma de esos datos.</li>
+                </ol>
+                <div class="variacion"><strong>Variación guiada: preferencia de tema.</strong> Guarda <code>"claro"</code> u <code>"oscuro"</code> con <code>setItem("tema", tema)</code>. Al iniciar, acepta únicamente esos valores; después usa <code>classList.toggle("oscuro", tema === "oscuro")</code>.</div>
+                <p><code>sessionStorage</code> tiene métodos parecidos, pero su duración es la sesión de la pestaña. Ni las cookies ni el almacenamiento local deben guardar contraseñas en texto.</p>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="temporizador">
+            <div class="ejemplo-cabecera">
+                <h2>11. Mostrar texto poco a poco con un temporizador</h2>
+                <span class="origen">Variación de <a href="../html/pintar_letras.html">pintar_letras.html</a></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Mostrar texto poco a poco">
+                <button type="button" role="tab" id="tab-temporizador-practica" aria-controls="panel-temporizador-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-temporizador-codigo" aria-controls="panel-temporizador-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-temporizador-explica" aria-controls="panel-temporizador-explica" aria-selected="false" tabindex="-1">Explicación y variaciones</button>
+            </div>
+            <div id="panel-temporizador-practica" role="tabpanel" aria-labelledby="tab-temporizador-practica" tabindex="0">
+                <p>Pulsa para revelar una letra cada 250 ms. Si vuelves a iniciar la animación, primero se cancela la anterior.</p>
+                <div class="demo">
+                    <label for="palabra-animada">Texto que se revelará</label>
+                    <input id="palabra-animada" type="text" value="JavaScript" maxlength="40">
+                    <label for="velocidad-animacion">Velocidad</label>
+                    <select id="velocidad-animacion">
+                        <option value="700">Lenta (700 ms)</option>
+                        <option value="250" selected>Normal (250 ms)</option>
+                        <option value="80">Rápida (80 ms)</option>
+                    </select>
+                    <button class="accion" id="iniciar-animacion" type="button">Mostrar poco a poco</button>
+                    <button class="secundario" id="parar-animacion" type="button">Detener</button>
+                    <p id="salida-animacion" class="salida" aria-live="polite"></p>
+                </div>
+            </div>
+            <div id="panel-temporizador-codigo" role="tabpanel" aria-labelledby="tab-temporizador-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-temporizador"></code></pre>
+            </div>
+            <div id="panel-temporizador-explica" role="tabpanel" aria-labelledby="tab-temporizador-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li><code>setInterval(funcion, 250)</code> repite la función aproximadamente cada 250 milisegundos.</li>
+                    <li><code>indice</code> indica qué parte del texto ya se ha mostrado. En cada repetición se incrementa una posición.</li>
+                    <li>Cuando el índice alcanza la longitud del texto, se llama a <code>clearInterval(id)</code> para detener la repetición.</li>
+                    <li>El identificador devuelto por <code>setInterval</code> se guarda en una variable. Sin guardarlo no podemos cancelarlo.</li>
+                    <li>Al iniciar de nuevo, se cancela el intervalo anterior y se reinician índice y salida. Esto evita que dos temporizadores escriban a la vez.</li>
+                </ol>
+                <p>Prueba las tres velocidades del selector. El intervalo se lee del control cada vez que empiezas; al detenerlo, el texto que ya apareció se conserva.</p>
+            </div>
+        </section>
+
+        <section class="metodo panel-final" id="variaciones-reales">
+            <h2>Variaciones prácticas ejecutables</h2>
+            <p>En estas fichas las variaciones ya están programadas: cambia las opciones y prueba cómo cambia el resultado. Después abre la pestaña Código para estudiar qué datos y condiciones producen ese comportamiento.</p>
+        </section>
+
+        <section class="ejemplo" id="nota-variable">
+            <div class="ejemplo-cabecera">
+                <h2>12. Variar el mínimo para aprobar</h2>
+                <span class="origen">Variación interactiva de condicionales</span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Cambiar el mínimo para aprobar">
+                <button type="button" role="tab" id="tab-nota-variable-practica" aria-controls="panel-nota-variable-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-nota-variable-codigo" aria-controls="panel-nota-variable-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-nota-variable-explica" aria-controls="panel-nota-variable-explica" aria-selected="false" tabindex="-1">Cómo funciona</button>
+            </div>
+            <div id="panel-nota-variable-practica" role="tabpanel" aria-labelledby="tab-nota-variable-practica" tabindex="0">
+                <p>Elige una nota y cambia el corte entre 5 y 6. Comprueba qué pasa exactamente en el límite.</p>
+                <div class="demo">
+                    <label for="campo-nota-variable">Nota (0–10)</label>
+                    <input id="campo-nota-variable" type="number" min="0" max="10" step="0.1" value="5.5">
+                    <label for="corte-aprobado">Se aprueba desde</label>
+                    <select id="corte-aprobado">
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                    </select>
+                    <button class="accion" id="probar-corte" type="button">Evaluar nota</button>
+                    <output id="resultado-corte" aria-live="polite"></output>
+                </div>
+            </div>
+            <div id="panel-nota-variable-codigo" role="tabpanel" aria-labelledby="tab-nota-variable-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-nota-variable"></code></pre>
+            </div>
+            <div id="panel-nota-variable-explica" role="tabpanel" aria-labelledby="tab-nota-variable-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li>El valor seleccionado también es texto; se convierte con <code>Number</code> igual que la nota.</li>
+                    <li>La nota se valida antes de clasificar. Cambiar el corte no altera el dato: solo cambia la primera condición.</li>
+                    <li>Al cambiar de 5 a 6, una nota 5.5 pasa de aprobado a suspenso. Prueba 4.9, 5, 5.9, 6 y 10.</li>
+                    <li>El resto de rangos permanece fijo: a partir de 7 es notable y a partir de 9 sobresaliente.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="array-variable">
+            <div class="ejemplo-cabecera">
+                <h2>13. Filtrar y ordenar un array al vuelo</h2>
+                <span class="origen">Variación interactiva de arrays y <code>filter / sort</code></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Filtrar y ordenar notas">
+                <button type="button" role="tab" id="tab-array-variable-practica" aria-controls="panel-array-variable-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-array-variable-codigo" aria-controls="panel-array-variable-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-array-variable-explica" aria-controls="panel-array-variable-explica" aria-selected="false" tabindex="-1">Cómo funciona</button>
+            </div>
+            <div id="panel-array-variable-practica" role="tabpanel" aria-labelledby="tab-array-variable-practica" tabindex="0">
+                <p>Escribe las notas y cambia los selectores sin volver a escribir el código: la lista visible se filtra y ordena con cada cambio.</p>
+                <div class="demo">
+                    <label for="notas-variacion">Notas separadas por comas</label>
+                    <input id="notas-variacion" type="text" value="8, 3, 10, 5, 6, 2">
+                    <label for="filtro-notas">Filtrar</label>
+                    <select id="filtro-notas">
+                        <option value="todas">Todas</option>
+                        <option value="aprobadas">Aprobadas (5 o más)</option>
+                        <option value="suspensas">Suspensas (menos de 5)</option>
+                    </select>
+                    <label for="orden-notas">Orden</label>
+                    <select id="orden-notas">
+                        <option value="asc">Menor a mayor</option>
+                        <option value="desc">Mayor a menor</option>
+                    </select>
+                    <button class="accion" id="aplicar-filtro-notas" type="button">Actualizar lista</button>
+                    <ul id="resultado-filtro-notas" class="lista-demo"></ul>
+                    <output id="media-filtro-notas" aria-live="polite"></output>
+                </div>
+            </div>
+            <div id="panel-array-variable-codigo" role="tabpanel" aria-labelledby="tab-array-variable-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-array-variable"></code></pre>
+            </div>
+            <div id="panel-array-variable-explica" role="tabpanel" aria-labelledby="tab-array-variable-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li>Primero se convierte cada elemento separado por coma en un número y se valida la lista.</li>
+                    <li><code>filter</code> crea una lista nueva según la opción elegida; no elimina datos del array original.</li>
+                    <li>El comparador numérico de <code>sort</code> devuelve la diferencia. Al invertir los operandos cambia el sentido del orden.</li>
+                    <li>La media se calcula sobre los resultados visibles. Si el filtro deja cero notas, se evita dividir entre cero.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="buscar-variable">
+            <div class="ejemplo-cabecera">
+                <h2>14. Buscar con opciones de mayúsculas y solapamiento</h2>
+                <span class="origen">Variación interactiva de strings y buscadores</span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Opciones avanzadas de búsqueda">
+                <button type="button" role="tab" id="tab-buscar-variable-practica" aria-controls="panel-buscar-variable-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-buscar-variable-codigo" aria-controls="panel-buscar-variable-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-buscar-variable-explica" aria-controls="panel-buscar-variable-explica" aria-selected="false" tabindex="-1">Cómo funciona</button>
+            </div>
+            <div id="panel-buscar-variable-practica" role="tabpanel" aria-labelledby="tab-buscar-variable-practica" tabindex="0">
+                <p>Prueba el texto <code>aaaa</code> con el término <code>aa</code>. Activa «Permitir solapamientos» y compara los resultados.</p>
+                <div class="demo">
+                    <label for="texto-busqueda-variable">Texto</label>
+                    <textarea id="texto-busqueda-variable" rows="3">aaaa JavaScript javascript</textarea>
+                    <label for="termino-busqueda-variable">Término</label>
+                    <input id="termino-busqueda-variable" type="text" value="aa">
+                    <p><label><input id="distinguir-mayusculas" type="checkbox"> Distinguir mayúsculas</label></p>
+                    <p><label><input id="permitir-solapamientos" type="checkbox"> Permitir solapamientos</label></p>
+                    <button class="accion" id="buscar-variable-boton" type="button">Buscar</button>
+                    <p id="salida-busqueda-variable" class="salida" aria-live="polite"></p>
+                    <output id="cuenta-busqueda-variable" aria-live="polite"></output>
+                </div>
+            </div>
+            <div id="panel-buscar-variable-codigo" role="tabpanel" aria-labelledby="tab-buscar-variable-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-buscar-variable"></code></pre>
+            </div>
+            <div id="panel-buscar-variable-explica" role="tabpanel" aria-labelledby="tab-buscar-variable-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li>El checkbox de mayúsculas decide si normalizamos los textos con <code>toLocaleLowerCase</code> o conservamos el original.</li>
+                    <li><code>indexOf</code> empieza a buscar desde <code>desde</code>. Cada coincidencia suma uno al contador.</li>
+                    <li>Sin solapamiento, avanzamos la longitud entera del término. Con solapamiento, avanzamos solo una posición.</li>
+                    <li>Para <code>aaaa</code> y <code>aa</code>, sin solapar hay 2 coincidencias; permitiendo solapamientos hay 3.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="dias-laborables">
+            <div class="ejemplo-cabecera">
+                <h2>15. Calcular días laborables y coste</h2>
+                <span class="origen">Variación interactiva de <a href="../html/fechas.html">fechas.html</a></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Calcular días laborables">
+                <button type="button" role="tab" id="tab-laborables-practica" aria-controls="panel-laborables-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-laborables-codigo" aria-controls="panel-laborables-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-laborables-explica" aria-controls="panel-laborables-explica" aria-selected="false" tabindex="-1">Cómo funciona</button>
+            </div>
+            <div id="panel-laborables-practica" role="tabpanel" aria-labelledby="tab-laborables-practica" tabindex="0">
+                <p>Elige un intervalo y un coste diario. La cuenta incluye los días inicial y final, pero excluye sábados y domingos.</p>
+                <div class="demo">
+                    <label for="fecha-inicio-laborable">Desde</label>
+                    <input id="fecha-inicio-laborable" type="date">
+                    <label for="fecha-fin-laborable">Hasta</label>
+                    <input id="fecha-fin-laborable" type="date">
+                    <label for="coste-laborable">Coste por día (€)</label>
+                    <input id="coste-laborable" type="number" min="0" step="0.01" value="50">
+                    <button class="accion" id="calcular-laborables" type="button">Calcular</button>
+                    <output id="resultado-laborables" aria-live="polite"></output>
+                </div>
+            </div>
+            <div id="panel-laborables-codigo" role="tabpanel" aria-labelledby="tab-laborables-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-laborables"></code></pre>
+            </div>
+            <div id="panel-laborables-explica" role="tabpanel" aria-labelledby="tab-laborables-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li>Validamos que ambas fechas existan, que el final no sea anterior al inicio y que el coste sea un número finito no negativo.</li>
+                    <li>El bucle parte del día inicial y continúa mientras la fecha sea menor o igual al final: por eso se cuentan ambos extremos.</li>
+                    <li><code>getDay()</code> devuelve 0 para domingo y 6 para sábado. Solo sumamos los valores del 1 al 5.</li>
+                    <li><code>setDate(getDate() + 1)</code> avanza una fecha por vuelta. Sin este paso el <code>while</code> no terminaría.</li>
+                    <li>Por último, multiplicamos días laborables por la tarifa y formateamos el importe con dos decimales.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="consentimiento-cookie">
+            <div class="ejemplo-cabecera">
+                <h2>16. Guardar y borrar preferencias de cookies</h2>
+                <span class="origen">Variación interactiva de <code>document.cookie</code></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Preferencias de cookies">
+                <button type="button" role="tab" id="tab-consentimiento-practica" aria-controls="panel-consentimiento-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-consentimiento-codigo" aria-controls="panel-consentimiento-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-consentimiento-explica" aria-controls="panel-consentimiento-explica" aria-selected="false" tabindex="-1">Cómo funciona</button>
+            </div>
+            <div id="panel-consentimiento-practica" role="tabpanel" aria-labelledby="tab-consentimiento-practica" tabindex="0">
+                <p>Marca las preferencias opcionales, guárdalas en una cookie, vuelve a leerlas o bórralas. Las cookies técnicas se consideran necesarias en este ejemplo y no se pueden desmarcar.</p>
+                <div class="demo">
+                    <p><label><input type="checkbox" checked disabled> Técnicas necesarias</label></p>
+                    <p><label><input id="consentimiento-analiticas" type="checkbox"> Analíticas</label></p>
+                    <p><label><input id="consentimiento-publicidad" type="checkbox"> Publicidad</label></p>
+                    <div class="controles">
+                        <button class="accion" id="guardar-consentimiento" type="button">Guardar selección</button>
+                        <button class="secundario" id="leer-consentimiento" type="button">Leer selección</button>
+                        <button class="secundario" id="borrar-consentimiento" type="button">Borrar cookie</button>
+                    </div>
+                    <output id="estado-consentimiento" aria-live="polite"></output>
+                </div>
+                <p class="nota">Es una práctica de programación, no un banner listo para producción ni asesoramiento legal. Para probar cookies, abre la página desde <code>localhost</code>.</p>
+            </div>
+            <div id="panel-consentimiento-codigo" role="tabpanel" aria-labelledby="tab-consentimiento-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-consentimiento"></code></pre>
+            </div>
+            <div id="panel-consentimiento-explica" role="tabpanel" aria-labelledby="tab-consentimiento-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li>Las preferencias opcionales se convierten en un objeto con dos propiedades booleanas.</li>
+                    <li><code>JSON.stringify</code> convierte el objeto a texto y <code>encodeURIComponent</code> prepara el texto para ponerlo en una cookie.</li>
+                    <li>Al leer, buscamos el nombre exacto de la cookie, decodificamos y usamos <code>JSON.parse</code>. Validamos que ambas propiedades sean booleanos antes de cambiar los controles.</li>
+                    <li>Al borrar, se escribe el mismo nombre y ruta con <code>max-age=0</code>. Después se desmarcan las opciones para que la interfaz refleje el borrado.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="metodo panel-final" id="mas-apuntes">
+            <h2>Más ejemplos directos de los apuntes</h2>
+            <p>Estos ejemplos practican las instrucciones y métodos más básicos: arrays con <code>push</code> y <code>pop</code>, bucles <code>for</code>, selección con <code>switch</code>, números aleatorios, strings y funciones con <code>return</code>. No hacen falta librerías ni patrones adicionales.</p>
+        </section>
+
+        <section class="ejemplo" id="metodos-array">
+            <div class="ejemplo-cabecera">
+                <h2>17. Añadir y quitar elementos de un array</h2>
+                <span class="origen">Repaso de <a href="../html/arrays.html">arrays.html</a></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Métodos básicos de arrays">
+                <button type="button" role="tab" id="tab-array-metodos-practica" aria-controls="panel-array-metodos-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-array-metodos-codigo" aria-controls="panel-array-metodos-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-array-metodos-explica" aria-controls="panel-array-metodos-explica" aria-selected="false" tabindex="-1">Cómo funciona</button>
+            </div>
+            <div id="panel-array-metodos-practica" role="tabpanel" aria-labelledby="tab-array-metodos-practica" tabindex="0">
+                <p>Prueba añadir por el principio o el final y quitar el primero o el último. Mira cómo cambian el array y su longitud.</p>
+                <div class="demo">
+                    <label for="color-array">Color que quieres añadir</label>
+                    <input id="color-array" type="text" value="amarillo">
+                    <div class="controles">
+                        <button class="secundario" id="push-color" type="button">push: añadir al final</button>
+                        <button class="secundario" id="unshift-color" type="button">unshift: añadir al principio</button>
+                        <button class="secundario" id="pop-color" type="button">pop: quitar el último</button>
+                        <button class="secundario" id="shift-color" type="button">shift: quitar el primero</button>
+                    </div>
+                    <output id="resultado-colores" aria-live="polite"></output>
+                </div>
+            </div>
+            <div id="panel-array-metodos-codigo" role="tabpanel" aria-labelledby="tab-array-metodos-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-array-metodos"></code></pre>
+            </div>
+            <div id="panel-array-metodos-explica" role="tabpanel" aria-labelledby="tab-array-metodos-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li><code>colores</code> es el array que conserva el estado entre pulsaciones.</li>
+                    <li><code>push</code> y <code>unshift</code> modifican ese mismo array y añaden un elemento al final o al principio.</li>
+                    <li><code>pop</code> y <code>shift</code> quitan un elemento y lo devuelven. Si el array está vacío, no hay nada que quitar.</li>
+                    <li>Después de cada operación, la función <code>mostrarColores</code> actualiza el texto y consulta <code>length</code>.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="tabla-for">
+            <div class="ejemplo-cabecera">
+                <h2>18. Crear una tabla de multiplicar con for</h2>
+                <span class="origen">Repaso de <a href="../html/bucle.html">bucle.html</a></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Tabla de multiplicar con for">
+                <button type="button" role="tab" id="tab-for-practica" aria-controls="panel-for-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-for-codigo" aria-controls="panel-for-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-for-explica" aria-controls="panel-for-explica" aria-selected="false" tabindex="-1">Cómo funciona</button>
+            </div>
+            <div id="panel-for-practica" role="tabpanel" aria-labelledby="tab-for-practica" tabindex="0">
+                <p>El bucle empieza en 1 y termina en 10. Cambia el número y observa cómo se construyen las diez líneas.</p>
+                <div class="demo">
+                    <label for="numero-tabla">Número entero</label>
+                    <input id="numero-tabla" type="number" step="1" value="4">
+                    <button class="accion" id="calcular-tabla" type="button">Mostrar tabla</button>
+                    <pre id="resultado-tabla" aria-live="polite"></pre>
+                </div>
+            </div>
+            <div id="panel-for-codigo" role="tabpanel" aria-labelledby="tab-for-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-for"></code></pre>
+            </div>
+            <div id="panel-for-explica" role="tabpanel" aria-labelledby="tab-for-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li>Se lee <code>value</code>, se convierte con <code>Number</code> y se comprueba que sea un entero.</li>
+                    <li>En <code>for (let i = 1; i &lt;= 10; i++)</code>, la primera parte inicializa, la segunda decide si repetir y la tercera incrementa.</li>
+                    <li>En cada vuelta se añade una línea al string <code>texto</code>.</li>
+                    <li>Al terminar se muestra el resultado con <code>textContent</code>; los saltos de línea se conservan dentro del elemento <code>pre</code>.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="switch-iva">
+            <div class="ejemplo-cabecera">
+                <h2>19. Elegir un porcentaje con switch</h2>
+                <span class="origen">Repaso de <a href="../html/condicionales.html">condicionales.html</a> y <a href="../html/operadores.html">operadores.html</a></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Calcular un impuesto con switch">
+                <button type="button" role="tab" id="tab-switch-practica" aria-controls="panel-switch-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-switch-codigo" aria-controls="panel-switch-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-switch-explica" aria-controls="panel-switch-explica" aria-selected="false" tabindex="-1">Cómo funciona</button>
+            </div>
+            <div id="panel-switch-practica" role="tabpanel" aria-labelledby="tab-switch-practica" tabindex="0">
+                <p>Selecciona el tipo de producto y el precio sin impuesto. El <code>switch</code> elige un porcentaje y el cálculo muestra el total.</p>
+                <div class="demo">
+                    <label for="tipo-iva">Tipo de producto</label>
+                    <select id="tipo-iva">
+                        <option value="general">General (21 %)</option>
+                        <option value="reducido">Reducido (10 %)</option>
+                        <option value="libro">Libro (4 %)</option>
+                    </select>
+                    <label for="precio-iva">Precio sin impuesto (€)</label>
+                    <input id="precio-iva" type="number" min="0" step="0.01" value="20">
+                    <button class="accion" id="calcular-iva" type="button">Calcular total</button>
+                    <output id="resultado-iva" aria-live="polite"></output>
+                </div>
+            </div>
+            <div id="panel-switch-codigo" role="tabpanel" aria-labelledby="tab-switch-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-switch"></code></pre>
+            </div>
+            <div id="panel-switch-explica" role="tabpanel" aria-labelledby="tab-switch-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li>El valor seleccionado identifica una categoría; el precio se convierte de cadena a número.</li>
+                    <li><code>switch</code> compara el tipo con cada <code>case</code>. Cada caso asigna el porcentaje.</li>
+                    <li><code>break</code> sale del switch para que no se ejecuten los casos siguientes.</li>
+                    <li>El importe final se calcula con <code>precio * (1 + porcentaje)</code>. El <code>default</code> cubre una opción inesperada.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="dado">
+            <div class="ejemplo-cabecera">
+                <h2>20. Tirar un dado con Math.random</h2>
+                <span class="origen">Repaso de <a href="../html/math.html">math.html</a></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Tirar un dado">
+                <button type="button" role="tab" id="tab-dado-practica" aria-controls="panel-dado-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-dado-codigo" aria-controls="panel-dado-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-dado-explica" aria-controls="panel-dado-explica" aria-selected="false" tabindex="-1">Cómo funciona</button>
+            </div>
+            <div id="panel-dado-practica" role="tabpanel" aria-labelledby="tab-dado-practica" tabindex="0">
+                <p>Un dado normal usa 1–6. Cambia mínimo y máximo para convertirlo en un dado de otro número de caras.</p>
+                <div class="demo">
+                    <label for="minimo-dado">Mínimo</label>
+                    <input id="minimo-dado" type="number" step="1" value="1">
+                    <label for="maximo-dado">Máximo</label>
+                    <input id="maximo-dado" type="number" step="1" value="6">
+                    <button class="accion" id="tirar-dado" type="button">Tirar</button>
+                    <output id="resultado-dado" aria-live="polite"></output>
+                </div>
+            </div>
+            <div id="panel-dado-codigo" role="tabpanel" aria-labelledby="tab-dado-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-dado"></code></pre>
+            </div>
+            <div id="panel-dado-explica" role="tabpanel" aria-labelledby="tab-dado-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li><code>Math.random()</code> produce un número desde 0 hasta menos de 1.</li>
+                    <li>Multiplicar por <code>maximo - minimo + 1</code> crea el rango de tamaños correcto.</li>
+                    <li><code>Math.floor</code> redondea hacia abajo; sumar el mínimo desplaza el resultado al intervalo pedido.</li>
+                    <li>La comprobación <code>maximo &lt; minimo</code> evita un rango invertido.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="vocales">
+            <div class="ejemplo-cabecera">
+                <h2>21. Recorrer una palabra y contar vocales</h2>
+                <span class="origen">Repaso de <a href="../html/strings.html">strings.html</a></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Contar vocales">
+                <button type="button" role="tab" id="tab-vocales-practica" aria-controls="panel-vocales-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-vocales-codigo" aria-controls="panel-vocales-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-vocales-explica" aria-controls="panel-vocales-explica" aria-selected="false" tabindex="-1">Cómo funciona</button>
+            </div>
+            <div id="panel-vocales-practica" role="tabpanel" aria-labelledby="tab-vocales-practica" tabindex="0">
+                <p>Escribe una frase. El bucle visita sus caracteres y cuenta vocales, incluidas las vocales acentuadas.</p>
+                <div class="demo">
+                    <label for="frase-vocales">Frase</label>
+                    <input id="frase-vocales" type="text" value="JavaScript es fácil">
+                    <button class="accion" id="contar-vocales" type="button">Contar</button>
+                    <output id="resultado-vocales" aria-live="polite"></output>
+                </div>
+            </div>
+            <div id="panel-vocales-codigo" role="tabpanel" aria-labelledby="tab-vocales-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-vocales"></code></pre>
+            </div>
+            <div id="panel-vocales-explica" role="tabpanel" aria-labelledby="tab-vocales-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li><code>toLowerCase()</code> normaliza las mayúsculas para no tener que comprobar «A» y «a» por separado.</li>
+                    <li>El <code>for</code> recorre índices desde 0 hasta uno menos que <code>length</code>.</li>
+                    <li><code>charAt(i)</code> devuelve la letra en la posición actual.</li>
+                    <li><code>indexOf(letra)</code> comprueba si esa letra está en el string de vocales. Si devuelve -1, no es vocal.</li>
+                    <li>El contador solo aumenta cuando la condición se cumple.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="ejemplo" id="funcion-total">
+            <div class="ejemplo-cabecera">
+                <h2>22. Calcular un total con una función que devuelve un valor</h2>
+                <span class="origen">Repaso de <a href="../html/funciones.html">funciones.html</a> y <a href="../html/operadores.html">operadores.html</a></span>
+            </div>
+            <div class="pestanas" role="tablist" aria-label="Calcular un total con una función">
+                <button type="button" role="tab" id="tab-funcion-practica" aria-controls="panel-funcion-practica" aria-selected="true">Práctica</button>
+                <button type="button" role="tab" id="tab-funcion-codigo" aria-controls="panel-funcion-codigo" aria-selected="false" tabindex="-1">Código</button>
+                <button type="button" role="tab" id="tab-funcion-explica" aria-controls="panel-funcion-explica" aria-selected="false" tabindex="-1">Cómo funciona</button>
+            </div>
+            <div id="panel-funcion-practica" role="tabpanel" aria-labelledby="tab-funcion-practica" tabindex="0">
+                <p>El botón lee precio y cantidad; la función recibe esos argumentos y devuelve el total con el descuento opcional aplicado.</p>
+                <div class="demo">
+                    <label for="precio-unidad">Precio por unidad (€)</label>
+                    <input id="precio-unidad" type="number" min="0" step="0.01" value="12">
+                    <label for="cantidad-unidades">Cantidad</label>
+                    <input id="cantidad-unidades" type="number" min="1" step="1" value="3">
+                    <label><input id="aplicar-descuento" type="checkbox"> Aplicar 10 % de descuento</label>
+                    <button class="accion" id="calcular-funcion" type="button">Calcular</button>
+                    <output id="resultado-funcion" aria-live="polite"></output>
+                </div>
+            </div>
+            <div id="panel-funcion-codigo" role="tabpanel" aria-labelledby="tab-funcion-codigo" tabindex="0" hidden>
+                <pre><code id="codigo-funcion"></code></pre>
+            </div>
+            <div id="panel-funcion-explica" role="tabpanel" aria-labelledby="tab-funcion-explica" tabindex="0" hidden>
+                <ol class="pasos">
+                    <li><code>calcularTotal</code> recibe tres parámetros: precio, cantidad y si se aplica descuento.</li>
+                    <li>Los parámetros son nombres locales; al llamar la función se pasan los valores actuales de los controles como argumentos.</li>
+                    <li>El <code>if</code> modifica el importe si el checkbox está marcado.</li>
+                    <li><code>return</code> devuelve el resultado al manejador, que lo presenta con dos decimales.</li>
+                    <li>Separar cálculo y lectura del formulario permite volver a usar la función con otros datos sin acceder al DOM desde ella.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="metodo panel-final">
+            <h2>Cómo plantear una variación por tu cuenta</h2>
+            <ol class="pasos">
+                <li><strong>Identifica el estado:</strong> ¿qué datos cambian? Por ejemplo, un array de tareas, la preferencia elegida o el índice de una animación.</li>
+                <li><strong>Localiza la acción:</strong> ¿qué evento debe producir el cambio? Normalmente <code>click</code>, <code>submit</code>, <code>input</code> o <code>change</code>.</li>
+                <li><strong>Valida antes de cambiar:</strong> convierte <code>value</code>, comprueba vacío, tipo y límites. Si no vale, muestra un mensaje y termina con <code>return</code>.</li>
+                <li><strong>Modifica los datos:</strong> ejemplos: <code>push</code> añade, <code>splice</code> elimina, una asignación cambia una propiedad, <code>setItem</code> guarda.</li>
+                <li><strong>Actualiza lo que se ve:</strong> cambia <code>textContent</code>, alterna una clase o reconstruye la lista desde el estado. No actualices solo el texto si también debes cambiar el array.</li>
+                <li><strong>Prueba los bordes:</strong> dato vacío, dato incorrecto, primer y último elemento, pulsar dos veces, borrar cuando no hay nada y recargar si usas almacenamiento.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer>
+        <p>Los enlaces «origen» llevan a los ejercicios relacionados. Los ejemplos de esta página no necesitan librerías externas; para probar cookies abre la página desde un servidor local.</p>
+    </footer>
+
+    <script id="script-nota" data-destino="codigo-nota">
+        (function () {
+            const campo = document.querySelector("#nota-introducida");
+            const boton = document.querySelector("#clasificar-nota");
+            const salida = document.querySelector("#resultado-nota");
+
+            function clasificarNota(nota) {
+                if (nota < 5) return "Suspenso";
+                if (nota < 7) return "Aprobado";
+                if (nota < 9) return "Notable";
+                return "Sobresaliente";
+            }
+
+            boton.addEventListener("click", function () {
+                const valor = campo.value.trim();
+                const nota = Number(valor);
+
+                if (valor === "" || !Number.isFinite(nota) || nota < 0 || nota > 10) {
+                    salida.textContent = "Escribe una nota válida entre 0 y 10.";
+                    return;
+                }
+
+                salida.textContent = `${nota}: ${clasificarNota(nota)}`;
+            });
+        })();
+    </script>
+
+    <script id="script-arrays" data-destino="codigo-arrays">
+        (function () {
+            const campo = document.querySelector("#lista-notas");
+            const boton = document.querySelector("#resumir-notas");
+            const salida = document.querySelector("#resultado-arrays");
+
+            boton.addEventListener("click", function () {
+                const texto = campo.value.trim();
+
+                if (texto === "") {
+                    salida.textContent = "Escribe al menos una nota.";
+                    return;
+                }
+
+                const partes = texto.split(",");
+
+                if (partes.some(function (parte) {
+                    return parte.trim() === "";
+                })) {
+                    salida.textContent = "Separa las notas con comas y no dejes valores vacíos.";
+                    return;
+                }
+
+                const notas = partes.map(function (parte) {
+                    return Number(parte.trim());
+                });
+
+                if (notas.some(function (nota) {
+                    return !Number.isFinite(nota) || nota < 0 || nota > 10;
+                })) {
+                    salida.textContent = "Cada nota debe ser un número entre 0 y 10.";
+                    return;
+                }
+
+                const aprobadas = notas.filter(function (nota) {
+                    return nota >= 5;
+                });
+                const etiquetas = aprobadas.map(function (nota) {
+                    return `${nota} (${nota >= 9 ? "sobresaliente" : "aprobada"})`;
+                });
+                const suma = notas.reduce(function (total, nota) {
+                    return total + nota;
+                }, 0);
+                const ordenadas = [...notas].sort(function (a, b) {
+                    return a - b;
+                });
+
+                salida.textContent =
+                    `Aprobadas: ${etiquetas.join(", ") || "ninguna"}. ` +
+                    `Media: ${(suma / notas.length).toFixed(2)}. ` +
+                    `Ordenadas: ${ordenadas.join(", ")}.`;
+            });
+        })();
+    </script>
+
+    <script id="script-tareas" data-destino="codigo-tareas">
+        (function () {
+            const formulario = document.querySelector("#formulario-tarea");
+            const campo = document.querySelector("#texto-tarea");
+            const selectorPrioridad = document.querySelector("#prioridad-tarea");
+            const filtro = document.querySelector("#filtro-tareas");
+            const lista = document.querySelector("#lista-tareas");
+            const resumen = document.querySelector("#resumen-tareas");
+            const tareas = [];
+
+            function dibujarTareas() {
+                lista.replaceChildren();
+
+                const visibles = tareas.filter(function (tarea) {
+                    return filtro.value === "todas" ||
+                        (filtro.value === "hechas" && tarea.hecha) ||
+                        (filtro.value === "pendientes" && !tarea.hecha);
+                });
+
+                visibles.forEach(function (tarea) {
+                    const fila = document.createElement("li");
+                    const texto = document.createElement("span");
+                    const completar = document.createElement("button");
+                    const prioridad = document.createElement("button");
+                    const borrar = document.createElement("button");
+
+                    texto.textContent = tarea.texto;
+                    if (tarea.hecha) texto.classList.add("tarea-completada");
+                    if (tarea.prioridad === "alta") texto.classList.add("tarea-prioritaria");
+
+                    completar.type = "button";
+                    completar.className = "secundario";
+                    completar.textContent = tarea.hecha ? "Desmarcar" : "Completar";
+                    completar.addEventListener("click", function () {
+                        tarea.hecha = !tarea.hecha;
+                        dibujarTareas();
+                    });
+
+                    prioridad.type = "button";
+                    prioridad.className = "secundario";
+                    prioridad.textContent = tarea.prioridad === "alta" ? "Quitar prioridad" : "Prioridad alta";
+                    prioridad.addEventListener("click", function () {
+                        tarea.prioridad = tarea.prioridad === "alta" ? "normal" : "alta";
+                        dibujarTareas();
+                    });
+
+                    borrar.type = "button";
+                    borrar.className = "secundario";
+                    borrar.textContent = "Borrar";
+                    borrar.addEventListener("click", function () {
+                        const indice = tareas.indexOf(tarea);
+                        tareas.splice(indice, 1);
+                        dibujarTareas();
+                    });
+
+                    fila.append(texto, completar, prioridad, borrar);
+                    lista.append(fila);
+                });
+
+                const completadas = tareas.filter(tarea => tarea.hecha).length;
+                const prioritarias = tareas.filter(tarea => tarea.prioridad === "alta").length;
+                resumen.textContent =
+                    `${tareas.length} tarea(s): ${completadas} completada(s), ${prioritarias} con prioridad alta.`;
+            }
+
+            formulario.addEventListener("submit", function (evento) {
+                evento.preventDefault();
+                const texto = campo.value.trim();
+                if (texto === "") return;
+
+                tareas.push({
+                    texto: texto,
+                    hecha: false,
+                    prioridad: selectorPrioridad.value
+                });
+                campo.value = "";
+                dibujarTareas();
+                campo.focus();
+            });
+
+            filtro.addEventListener("change", dibujarTareas);
+            dibujarTareas();
+        })();
+    </script>
+
+    <script id="script-buscar" data-destino="codigo-buscar">
+        (function () {
+            const campoTexto = document.querySelector("#texto-busqueda");
+            const campoTermino = document.querySelector("#termino-busqueda");
+            const boton = document.querySelector("#ejecutar-busqueda");
+            const salida = document.querySelector("#resultado-busqueda");
+            const contador = document.querySelector("#contador-busqueda");
+
+            boton.addEventListener("click", function () {
+                const texto = campoTexto.value;
+                const termino = campoTermino.value.trim();
+                salida.replaceChildren();
+
+                if (termino === "") {
+                    salida.textContent = "Escribe un término para buscar.";
+                    contador.textContent = "";
+                    return;
+                }
+
+                const textoNormalizado = texto.toLocaleLowerCase("es");
+                const terminoNormalizado = termino.toLocaleLowerCase("es");
+                const fragmento = document.createDocumentFragment();
+                let inicio = 0;
+                let coincidencias = 0;
+                let posicion = textoNormalizado.indexOf(terminoNormalizado, inicio);
+
+                while (posicion !== -1) {
+                    fragmento.append(document.createTextNode(texto.slice(inicio, posicion)));
+
+                    const marca = document.createElement("mark");
+                    marca.textContent = texto.slice(posicion, posicion + termino.length);
+                    fragmento.append(marca);
+
+                    inicio = posicion + termino.length;
+                    coincidencias++;
+                    posicion = textoNormalizado.indexOf(terminoNormalizado, inicio);
+                }
+
+                fragmento.append(document.createTextNode(texto.slice(inicio)));
+                salida.replaceChildren(fragmento);
+                contador.textContent = coincidencias === 0
+                    ? "No se encontraron coincidencias."
+                    : `Coincidencias: ${coincidencias}.`;
+            });
+        })();
+    </script>
+
+    <script id="script-mostrar" data-destino="codigo-mostrar">
+        (function () {
+            const origen = document.querySelector("#texto-origen");
+            const salida = document.querySelector("#salida-contenido");
+            const botones = document.querySelectorAll("[data-modo-texto]");
+            const botonAlternar = document.querySelector("#alternar-secreto");
+            const secreto = origen.querySelector(".oculto");
+
+            botones.forEach(function (boton) {
+                boton.addEventListener("click", function () {
+                    switch (boton.dataset.modoTexto) {
+                        case "innerHTML":
+                            salida.innerHTML = origen.innerHTML;
+                            break;
+                        case "innerText":
+                            salida.innerText = origen.innerText;
+                            break;
+                        case "textContent":
+                            salida.textContent = origen.textContent;
+                            break;
+                    }
+                });
+            });
+
+            botonAlternar.addEventListener("click", function () {
+                secreto.classList.toggle("oculto");
+            });
+        })();
+    </script>
+
+    <script id="script-cookies" data-destino="codigo-cookies">
+        (function () {
+            const clave = "dwec-tema";
+            const selector = document.querySelector("#tema-cookie");
+            const vista = document.querySelector("#vista-cookie");
+            const estado = document.querySelector("#estado-cookie");
+            const botonGuardar = document.querySelector("#guardar-cookie");
+            const botonLeer = document.querySelector("#leer-cookie");
+            const botonBorrar = document.querySelector("#borrar-cookie");
+
+            function leerCookie() {
+                const prefijo = `${clave}=`;
+                const encontrada = document.cookie.split(/;\s*/).find(function (cookie) {
+                    return cookie.startsWith(prefijo);
+                });
+                return encontrada ? encontrada.slice(prefijo.length) : null;
+            }
+
+            function aplicarTema(tema) {
+                vista.classList.toggle("oscuro", tema === "oscuro");
+            }
+
+            function guardarCookie(tema) {
+                const edadEnSegundos = 7 * 24 * 60 * 60;
+                document.cookie =
+                    `${clave}=${tema}; max-age=${edadEnSegundos}; path=/; SameSite=Lax`;
+            }
+
+            function borrarCookie() {
+                document.cookie = `${clave}=; max-age=0; path=/; SameSite=Lax`;
+            }
+
+            if (!navigator.cookieEnabled) {
+                estado.textContent = "El navegador indica que las cookies están desactivadas.";
+            } else {
+                const temaGuardado = leerCookie();
+                if (temaGuardado === "claro" || temaGuardado === "oscuro") {
+                    selector.value = temaGuardado;
+                    aplicarTema(temaGuardado);
+                    estado.textContent = "Preferencia recuperada de la cookie.";
+                }
+            }
+
+            botonGuardar.addEventListener("click", function () {
+                guardarCookie(selector.value);
+                aplicarTema(selector.value);
+                estado.textContent = leerCookie() === selector.value
+                    ? "Cookie guardada durante siete días."
+                    : "No se pudo confirmar la cookie. Prueba desde localhost y revisa la configuración del navegador.";
+            });
+
+            botonLeer.addEventListener("click", function () {
+                const temaGuardado = leerCookie();
+                if (temaGuardado === "claro" || temaGuardado === "oscuro") {
+                    selector.value = temaGuardado;
+                    aplicarTema(temaGuardado);
+                    estado.textContent = `La cookie contiene: ${temaGuardado}.`;
+                } else {
+                    estado.textContent = "No hay una preferencia válida guardada.";
+                }
+            });
+
+            botonBorrar.addEventListener("click", function () {
+                borrarCookie();
+                aplicarTema("claro");
+                selector.value = "claro";
+                estado.textContent = leerCookie() === null
+                    ? "Cookie borrada."
+                    : "No se pudo confirmar el borrado de la cookie.";
+            });
+        })();
+    </script>
+
+    <script id="script-cesta" data-destino="codigo-cesta">
+        (function () {
+            const catalogo = {
+                libro: { nombre: "Libro", precio: 12 },
+                taza: { nombre: "Taza", precio: 8 },
+                cuaderno: { nombre: "Cuaderno", precio: 4.5 }
+            };
+            const cesta = [];
+            const lista = document.querySelector("#lista-cesta");
+            const totalSalida = document.querySelector("#total-cesta");
+            const estado = document.querySelector("#estado-cesta");
+            const botonesProducto = document.querySelectorAll("[data-producto]");
+            const botonVaciar = document.querySelector("#vaciar-cesta");
+            const botonGuardar = document.querySelector("#guardar-cesta");
+            const botonRecuperar = document.querySelector("#recuperar-cesta");
+            const botonBorrarGuardada = document.querySelector("#borrar-cesta-guardada");
+
+            function dibujarCesta() {
+                lista.replaceChildren();
+
+                cesta.forEach(function (idProducto, indice) {
+                    const producto = catalogo[idProducto];
+                    const fila = document.createElement("li");
+                    const texto = document.createElement("span");
+                    const quitar = document.createElement("button");
+
+                    fila.className = "cesta-fila";
+                    texto.textContent = `${producto.nombre}: ${producto.precio.toFixed(2)} €`;
+                    quitar.type = "button";
+                    quitar.className = "secundario";
+                    quitar.textContent = "Quitar";
+                    quitar.addEventListener("click", function () {
+                        cesta.splice(indice, 1);
+                        dibujarCesta();
+                    });
+
+                    fila.append(texto, quitar);
+                    lista.append(fila);
+                });
+
+                const total = cesta.reduce(function (suma, idProducto) {
+                    return suma + catalogo[idProducto].precio;
+                }, 0);
+
+                totalSalida.textContent = `Total: ${total.toFixed(2)} € (${cesta.length} producto(s))`;
+            }
+
+            botonesProducto.forEach(function (boton) {
+                boton.addEventListener("click", function () {
+                    const idProducto = boton.dataset.producto;
+                    if (Object.prototype.hasOwnProperty.call(catalogo, idProducto)) {
+                        cesta.push(idProducto);
+                        dibujarCesta();
+                    }
+                });
+            });
+
+            botonVaciar.addEventListener("click", function () {
+                cesta.length = 0;
+                dibujarCesta();
+            });
+
+            botonGuardar.addEventListener("click", function () {
+                try {
+                    localStorage.setItem("dwec-cesta", JSON.stringify(cesta));
+                    estado.textContent = "Cesta guardada en este navegador.";
+                } catch (error) {
+                    estado.textContent = "No se pudo guardar la cesta en el navegador.";
+                }
+            });
+
+            botonRecuperar.addEventListener("click", function () {
+                let textoGuardado;
+
+                try {
+                    textoGuardado = localStorage.getItem("dwec-cesta");
+                } catch (error) {
+                    estado.textContent = "No se pudo leer la cesta guardada.";
+                    return;
+                }
+
+                if (textoGuardado === null) {
+                    estado.textContent = "No hay una cesta guardada.";
+                    return;
+                }
+
+                let cestaGuardada;
+                try {
+                    cestaGuardada = JSON.parse(textoGuardado);
+                } catch (error) {
+                    estado.textContent = "La cesta guardada no contiene JSON válido.";
+                    return;
+                }
+
+                if (!Array.isArray(cestaGuardada) || cestaGuardada.some(function (idProducto) {
+                    return !Object.prototype.hasOwnProperty.call(catalogo, idProducto);
+                })) {
+                    estado.textContent = "La cesta guardada contiene datos no válidos.";
+                    return;
+                }
+
+                cesta.length = 0;
+                cestaGuardada.forEach(idProducto => cesta.push(idProducto));
+                dibujarCesta();
+                estado.textContent = "Cesta recuperada.";
+            });
+
+            botonBorrarGuardada.addEventListener("click", function () {
+                try {
+                    localStorage.removeItem("dwec-cesta");
+                    estado.textContent = "Cesta guardada borrada; la cesta actual no ha cambiado.";
+                } catch (error) {
+                    estado.textContent = "No se pudo borrar la cesta guardada.";
+                }
+            });
+
+            dibujarCesta();
+        })();
+    </script>
+
+    <script id="script-adivinar" data-destino="codigo-adivinar">
+        (function () {
+            const formulario = document.querySelector("#formulario-adivinar");
+            const selectorNivel = document.querySelector("#nivel-adivinar");
+            const campo = document.querySelector("#numero-adivinar");
+            const etiquetaNumero = document.querySelector('label[for="numero-adivinar"]');
+            const botonProbar = document.querySelector("#probar-numero");
+            const botonNueva = document.querySelector("#nueva-partida");
+            const salida = document.querySelector("#resultado-adivinar");
+            let maximo;
+            let maxIntentos;
+            let secreto;
+            let intentos;
+
+            function reiniciarPartida() {
+                secreto = Math.floor(Math.random() * maximo) + 1;
+                intentos = 0;
+                campo.value = "";
+                campo.disabled = false;
+                botonProbar.disabled = false;
+                botonNueva.hidden = true;
+                salida.textContent = `Partida nueva: número del 1 al ${maximo}; tienes ${maxIntentos} intentos.`;
+                campo.focus();
+            }
+
+            function cambiarDificultad() {
+                maximo = Number(selectorNivel.value);
+                maxIntentos = maximo === 20 ? 5 : maximo === 50 ? 7 : 10;
+                campo.max = String(maximo);
+                etiquetaNumero.textContent = `Número del 1 al ${maximo}`;
+                reiniciarPartida();
+            }
+
+            function terminarPartida(mensaje) {
+                salida.textContent = mensaje;
+                campo.disabled = true;
+                botonProbar.disabled = true;
+                botonNueva.hidden = false;
+            }
+
+            formulario.addEventListener("submit", function (evento) {
+                evento.preventDefault();
+                const numero = Number(campo.value);
+
+                if (!Number.isInteger(numero) || numero < 1 || numero > maximo) {
+                    salida.textContent = `Introduce un entero entre 1 y ${maximo}.`;
+                    return;
+                }
+
+                intentos++;
+
+                if (numero === secreto) {
+                    terminarPartida(`¡Acertaste en ${intentos} intentos!`);
+                } else if (intentos === maxIntentos) {
+                    terminarPartida(`Se acabaron los intentos. El número era ${secreto}.`);
+                } else {
+                    const pista = numero < secreto ? "Prueba con uno mayor." : "Prueba con uno menor.";
+                    salida.textContent = `${pista} Intentos restantes: ${maxIntentos - intentos}.`;
+                }
+            });
+
+            botonNueva.addEventListener("click", reiniciarPartida);
+            selectorNivel.addEventListener("change", cambiarDificultad);
+            cambiarDificultad();
+        })();
+    </script>
+
+    <script id="script-fecha" data-destino="codigo-fecha">
+        (function () {
+            const campo = document.querySelector("#fecha-objetivo");
+            const boton = document.querySelector("#calcular-dias");
+            const salida = document.querySelector("#resultado-fecha");
+
+            boton.addEventListener("click", function () {
+                if (campo.value === "") {
+                    salida.textContent = "Elige una fecha antes de calcular.";
+                    return;
+                }
+
+                const objetivo = new Date(`${campo.value}T00:00:00`);
+                const hoy = new Date();
+                hoy.setHours(0, 0, 0, 0);
+
+                if (Number.isNaN(objetivo.getTime())) {
+                    salida.textContent = "La fecha introducida no es válida.";
+                    return;
+                }
+
+                const milisegundosPorDia = 24 * 60 * 60 * 1000;
+                const diferencia = Math.round((objetivo - hoy) / milisegundosPorDia);
+
+                if (diferencia > 0) {
+                    salida.textContent = `Faltan ${diferencia} días.`;
+                } else if (diferencia < 0) {
+                    salida.textContent = `Han pasado ${Math.abs(diferencia)} días.`;
+                } else {
+                    salida.textContent = "La fecha es hoy.";
+                }
+            });
+        })();
+    </script>
+
+    <script id="script-memoria" data-destino="codigo-memoria">
+        (function () {
+            const clave = "dwec-repaso-nombre";
+            const formulario = document.querySelector("#formulario-nombre");
+            const campo = document.querySelector("#nombre-guardado");
+            const botonBorrar = document.querySelector("#borrar-nombre");
+            const saludo = document.querySelector("#saludo-guardado");
+            const estado = document.querySelector("#estado-almacenamiento");
+
+            function mostrarSaludo(nombre) {
+                saludo.textContent = `¡Hola, ${nombre}! Recordaremos tu nombre en este navegador.`;
+            }
+
+            try {
+                const nombreGuardado = localStorage.getItem(clave);
+                if (nombreGuardado) {
+                    campo.value = nombreGuardado;
+                    mostrarSaludo(nombreGuardado);
+                    botonBorrar.hidden = false;
+                }
+            } catch (error) {
+                estado.textContent = "El navegador no permite leer el almacenamiento local.";
+            }
+
+            formulario.addEventListener("submit", function (evento) {
+                evento.preventDefault();
+                const nombre = campo.value.trim();
+
+                if (nombre === "") {
+                    estado.textContent = "Escribe un nombre antes de guardar.";
+                    return;
+                }
+
+                try {
+                    localStorage.setItem(clave, nombre);
+                } catch (error) {
+                    estado.textContent = "No se pudo guardar; el navegador puede bloquear el almacenamiento.";
+                    return;
+                }
+
+                mostrarSaludo(nombre);
+                estado.textContent = "Nombre guardado.";
+                botonBorrar.hidden = false;
+            });
+
+            botonBorrar.addEventListener("click", function () {
+                try {
+                    localStorage.removeItem(clave);
+                } catch (error) {
+                    estado.textContent = "No se pudo borrar el nombre guardado.";
+                    return;
+                }
+
+                formulario.reset();
+                saludo.textContent = "";
+                estado.textContent = "Nombre borrado.";
+                botonBorrar.hidden = true;
+                campo.focus();
+            });
+        })();
+    </script>
+
+    <script id="script-temporizador" data-destino="codigo-temporizador">
+        (function () {
+            const campo = document.querySelector("#palabra-animada");
+            const selectorVelocidad = document.querySelector("#velocidad-animacion");
+            const botonIniciar = document.querySelector("#iniciar-animacion");
+            const botonParar = document.querySelector("#parar-animacion");
+            const salida = document.querySelector("#salida-animacion");
+            let intervalo = null;
+            let indice = 0;
+
+            function detenerAnimacion() {
+                if (intervalo !== null) {
+                    clearInterval(intervalo);
+                    intervalo = null;
+                }
+            }
+
+            botonIniciar.addEventListener("click", function () {
+                detenerAnimacion();
+                indice = 0;
+                salida.textContent = "";
+                const palabra = campo.value;
+
+                if (palabra === "") {
+                    salida.textContent = "Escribe algún texto antes de iniciar.";
+                    return;
+                }
+
+                intervalo = setInterval(function () {
+                    salida.textContent += palabra.charAt(indice);
+                    indice++;
+
+                    if (indice >= palabra.length) {
+                        detenerAnimacion();
+                    }
+                }, Number(selectorVelocidad.value));
+            });
+
+            botonParar.addEventListener("click", function () {
+                detenerAnimacion();
+            });
+        })();
+    </script>
+
+    <script id="script-nota-variable" data-destino="codigo-nota-variable">
+        (function () {
+            const campoNota = document.querySelector("#campo-nota-variable");
+            const selectorCorte = document.querySelector("#corte-aprobado");
+            const boton = document.querySelector("#probar-corte");
+            const salida = document.querySelector("#resultado-corte");
+
+            boton.addEventListener("click", function () {
+                const valor = campoNota.value.trim();
+                const nota = Number(valor);
+                const corte = Number(selectorCorte.value);
+
+                if (valor === "" || !Number.isFinite(nota) || nota < 0 || nota > 10) {
+                    salida.textContent = "Escribe una nota entre 0 y 10.";
+                    return;
+                }
+
+                let resultado;
+                if (nota < corte) {
+                    resultado = "Suspenso";
+                } else if (nota < 7) {
+                    resultado = "Aprobado";
+                } else if (nota < 9) {
+                    resultado = "Notable";
+                } else {
+                    resultado = "Sobresaliente";
+                }
+
+                salida.textContent = `Con corte ${corte}, la nota ${nota} es: ${resultado}.`;
+            });
+        })();
+    </script>
+
+    <script id="script-array-variable" data-destino="codigo-array-variable">
+        (function () {
+            const campo = document.querySelector("#notas-variacion");
+            const selectorFiltro = document.querySelector("#filtro-notas");
+            const selectorOrden = document.querySelector("#orden-notas");
+            const boton = document.querySelector("#aplicar-filtro-notas");
+            const lista = document.querySelector("#resultado-filtro-notas");
+            const salida = document.querySelector("#media-filtro-notas");
+
+            boton.addEventListener("click", function () {
+                const texto = campo.value.trim();
+                lista.replaceChildren();
+
+                if (texto === "") {
+                    salida.textContent = "Escribe una o más notas.";
+                    return;
+                }
+
+                const partes = texto.split(",");
+                if (partes.some(parte => parte.trim() === "")) {
+                    salida.textContent = "Hay una nota vacía; separa números con comas.";
+                    return;
+                }
+
+                const notas = partes.map(parte => Number(parte.trim()));
+                if (notas.some(nota => !Number.isFinite(nota) || nota < 0 || nota > 10)) {
+                    salida.textContent = "Todas las notas deben estar entre 0 y 10.";
+                    return;
+                }
+
+                let visibles = notas.filter(function (nota) {
+                    if (selectorFiltro.value === "aprobadas") return nota >= 5;
+                    if (selectorFiltro.value === "suspensas") return nota < 5;
+                    return true;
+                });
+
+                visibles = [...visibles].sort(function (a, b) {
+                    return selectorOrden.value === "asc" ? a - b : b - a;
+                });
+
+                visibles.forEach(function (nota) {
+                    const elemento = document.createElement("li");
+                    elemento.textContent = nota;
+                    lista.append(elemento);
+                });
+
+                if (visibles.length === 0) {
+                    salida.textContent = "No hay notas que coincidan con ese filtro.";
+                    return;
+                }
+
+                const suma = visibles.reduce((total, nota) => total + nota, 0);
+                salida.textContent =
+                    `${visibles.length} nota(s); media de la selección: ${(suma / visibles.length).toFixed(2)}.`;
+            });
+        })();
+    </script>
+
+    <script id="script-buscar-variable" data-destino="codigo-buscar-variable">
+        (function () {
+            const campoTexto = document.querySelector("#texto-busqueda-variable");
+            const campoTermino = document.querySelector("#termino-busqueda-variable");
+            const distinguirMayusculas = document.querySelector("#distinguir-mayusculas");
+            const permitirSolapamientos = document.querySelector("#permitir-solapamientos");
+            const boton = document.querySelector("#buscar-variable-boton");
+            const salida = document.querySelector("#salida-busqueda-variable");
+            const cuenta = document.querySelector("#cuenta-busqueda-variable");
+
+            boton.addEventListener("click", function () {
+                const terminoOriginal = campoTermino.value.trim();
+
+                if (terminoOriginal === "") {
+                    salida.textContent = "Escribe un término para buscar.";
+                    cuenta.textContent = "";
+                    return;
+                }
+
+                const textoOriginal = campoTexto.value;
+                const texto = distinguirMayusculas.checked
+                    ? textoOriginal
+                    : textoOriginal.toLocaleLowerCase("es");
+                const termino = distinguirMayusculas.checked
+                    ? terminoOriginal
+                    : terminoOriginal.toLocaleLowerCase("es");
+                let desde = 0;
+                let coincidencias = 0;
+                let posicion = texto.indexOf(termino, desde);
+
+                while (posicion !== -1) {
+                    coincidencias++;
+                    desde = permitirSolapamientos.checked
+                        ? posicion + 1
+                        : posicion + termino.length;
+                    posicion = texto.indexOf(termino, desde);
+                }
+
+                salida.textContent = `Texto: ${textoOriginal}`;
+                cuenta.textContent = `Coincidencias: ${coincidencias}.`;
+            });
+        })();
+    </script>
+
+    <script id="script-laborables" data-destino="codigo-laborables">
+        (function () {
+            const campoInicio = document.querySelector("#fecha-inicio-laborable");
+            const campoFin = document.querySelector("#fecha-fin-laborable");
+            const campoCoste = document.querySelector("#coste-laborable");
+            const boton = document.querySelector("#calcular-laborables");
+            const salida = document.querySelector("#resultado-laborables");
+
+            boton.addEventListener("click", function () {
+                const coste = Number(campoCoste.value);
+
+                if (campoInicio.value === "" || campoFin.value === "") {
+                    salida.textContent = "Elige las dos fechas.";
+                    return;
+                }
+
+                if (!Number.isFinite(coste) || coste < 0) {
+                    salida.textContent = "El coste debe ser un número igual o mayor que cero.";
+                    return;
+                }
+
+                const inicio = new Date(`${campoInicio.value}T00:00:00`);
+                const fin = new Date(`${campoFin.value}T00:00:00`);
+
+                if (Number.isNaN(inicio.getTime()) || Number.isNaN(fin.getTime()) || fin < inicio) {
+                    salida.textContent = "Revisa las fechas: el final debe ser igual o posterior al inicio.";
+                    return;
+                }
+
+                let diasLaborables = 0;
+                const dia = new Date(inicio);
+
+                while (dia <= fin) {
+                    const diaSemana = dia.getDay();
+                    if (diaSemana >= 1 && diaSemana <= 5) diasLaborables++;
+                    dia.setDate(dia.getDate() + 1);
+                }
+
+                salida.textContent =
+                    `${diasLaborables} día(s) laborable(s); importe: ${(diasLaborables * coste).toFixed(2)} €.`;
+            });
+        })();
+    </script>
+
+    <script id="script-consentimiento" data-destino="codigo-consentimiento">
+        (function () {
+            const clave = "dwec-consentimiento";
+            const analiticas = document.querySelector("#consentimiento-analiticas");
+            const publicidad = document.querySelector("#consentimiento-publicidad");
+            const botonGuardar = document.querySelector("#guardar-consentimiento");
+            const botonLeer = document.querySelector("#leer-consentimiento");
+            const botonBorrar = document.querySelector("#borrar-consentimiento");
+            const estado = document.querySelector("#estado-consentimiento");
+
+            function leerCookie() {
+                const prefijo = `${clave}=`;
+                const encontrada = document.cookie.split(/;\s*/).find(cookie => cookie.startsWith(prefijo));
+                return encontrada ? encontrada.slice(prefijo.length) : null;
+            }
+
+            function cargarSeleccion() {
+                const valor = leerCookie();
+
+                if (valor === null) {
+                    estado.textContent = "No hay una selección guardada.";
+                    return;
+                }
+
+                let seleccion;
+                try {
+                    seleccion = JSON.parse(decodeURIComponent(valor));
+                } catch (error) {
+                    estado.textContent = "La cookie existe, pero su contenido no es válido.";
+                    return;
+                }
+
+                if (!seleccion || typeof seleccion.analiticas !== "boolean" ||
+                    typeof seleccion.publicidad !== "boolean") {
+                    estado.textContent = "La cookie no contiene las opciones esperadas.";
+                    return;
+                }
+
+                analiticas.checked = seleccion.analiticas;
+                publicidad.checked = seleccion.publicidad;
+                estado.textContent = "Selección recuperada desde la cookie.";
+            }
+
+            botonGuardar.addEventListener("click", function () {
+                const seleccion = {
+                    analiticas: analiticas.checked,
+                    publicidad: publicidad.checked
+                };
+                const valor = encodeURIComponent(JSON.stringify(seleccion));
+                document.cookie = `${clave}=${valor}; max-age=${30 * 24 * 60 * 60}; path=/; SameSite=Lax`;
+
+                estado.textContent = leerCookie() === valor
+                    ? "Selección guardada durante 30 días."
+                    : "No se pudo confirmar la cookie. Prueba desde localhost.";
+            });
+
+            botonLeer.addEventListener("click", cargarSeleccion);
+
+            botonBorrar.addEventListener("click", function () {
+                document.cookie = `${clave}=; max-age=0; path=/; SameSite=Lax`;
+                analiticas.checked = false;
+                publicidad.checked = false;
+                estado.textContent = leerCookie() === null
+                    ? "Cookie borrada y opciones desmarcadas."
+                    : "No se pudo confirmar el borrado de la cookie.";
+            });
+
+            if (navigator.cookieEnabled) cargarSeleccion();
+            else estado.textContent = "El navegador indica que las cookies están desactivadas.";
+        })();
+    </script>
+
+    <script id="script-array-metodos" data-destino="codigo-array-metodos">
+        let colores = ["rojo", "verde", "azul"];
+        const campoColor = document.querySelector("#color-array");
+        const salidaColores = document.querySelector("#resultado-colores");
+
+        function mostrarColores(mensaje) {
+            salidaColores.textContent =
+                `${mensaje} Array: ${colores.join(", ")}. Elementos: ${colores.length}.`;
+        }
+
+        function agregarColorFinal() {
+            const nuevoColor = campoColor.value.trim();
+            if (nuevoColor === "") {
+                mostrarColores("Escribe un color.");
+                return;
+            }
+
+            colores.push(nuevoColor);
+            mostrarColores(`Añadido al final: ${nuevoColor}.`);
+        }
+
+        function agregarColorInicio() {
+            const nuevoColor = campoColor.value.trim();
+            if (nuevoColor === "") {
+                mostrarColores("Escribe un color.");
+                return;
+            }
+
+            colores.unshift(nuevoColor);
+            mostrarColores(`Añadido al principio: ${nuevoColor}.`);
+        }
+
+        function quitarUltimoColor() {
+            if (colores.length === 0) {
+                mostrarColores("El array está vacío.");
+                return;
+            }
+
+            const quitado = colores.pop();
+            mostrarColores(`Quitado del final: ${quitado}.`);
+        }
+
+        function quitarPrimerColor() {
+            if (colores.length === 0) {
+                mostrarColores("El array está vacío.");
+                return;
+            }
+
+            const quitado = colores.shift();
+            mostrarColores(`Quitado del principio: ${quitado}.`);
+        }
+
+        document.querySelector("#push-color").addEventListener("click", agregarColorFinal);
+        document.querySelector("#unshift-color").addEventListener("click", agregarColorInicio);
+        document.querySelector("#pop-color").addEventListener("click", quitarUltimoColor);
+        document.querySelector("#shift-color").addEventListener("click", quitarPrimerColor);
+        mostrarColores("Array inicial.");
+    </script>
+
+    <script id="script-for" data-destino="codigo-for">
+        const campoTabla = document.querySelector("#numero-tabla");
+        const botonTabla = document.querySelector("#calcular-tabla");
+        const salidaTabla = document.querySelector("#resultado-tabla");
+
+        function mostrarTabla() {
+            const numero = Number(campoTabla.value);
+
+            if (campoTabla.value.trim() === "" || !Number.isInteger(numero)) {
+                salidaTabla.textContent = "Escribe un número entero.";
+                return;
+            }
+
+            let textoTabla = "";
+            for (let multiplicador = 1; multiplicador <= 10; multiplicador++) {
+                textoTabla += `${numero} x ${multiplicador} = ${numero * multiplicador}\n`;
+            }
+
+            salidaTabla.textContent = textoTabla;
+        }
+
+        botonTabla.addEventListener("click", mostrarTabla);
+        mostrarTabla();
+    </script>
+
+    <script id="script-switch" data-destino="codigo-switch">
+        const tipoIva = document.querySelector("#tipo-iva");
+        const campoPrecioIva = document.querySelector("#precio-iva");
+        const botonIva = document.querySelector("#calcular-iva");
+        const salidaIva = document.querySelector("#resultado-iva");
+
+        function calcularIva() {
+            const precio = Number(campoPrecioIva.value);
+            if (campoPrecioIva.value.trim() === "" || !Number.isFinite(precio) || precio < 0) {
+                salidaIva.textContent = "Escribe un precio válido igual o mayor que cero.";
+                return;
+            }
+
+            let porcentaje;
+            switch (tipoIva.value) {
+                case "reducido":
+                    porcentaje = 0.10;
+                    break;
+                case "libro":
+                    porcentaje = 0.04;
+                    break;
+                case "general":
+                    porcentaje = 0.21;
+                    break;
+                default:
+                    salidaIva.textContent = "Elige un tipo de producto válido.";
+                    return;
+            }
+
+            const total = precio + precio * porcentaje;
+            salidaIva.textContent =
+                `IVA: ${(porcentaje * 100).toFixed(0)} %. Total: ${total.toFixed(2)} €.`;
+        }
+
+        botonIva.addEventListener("click", calcularIva);
+    </script>
+
+    <script id="script-dado" data-destino="codigo-dado">
+        const campoMinimoDado = document.querySelector("#minimo-dado");
+        const campoMaximoDado = document.querySelector("#maximo-dado");
+        const botonDado = document.querySelector("#tirar-dado");
+        const salidaDado = document.querySelector("#resultado-dado");
+
+        function tirarDado() {
+            const minimo = Number(campoMinimoDado.value);
+            const maximo = Number(campoMaximoDado.value);
+
+            if (!Number.isInteger(minimo) || !Number.isInteger(maximo) || maximo < minimo) {
+                salidaDado.textContent = "Usa números enteros y comprueba que máximo sea mayor o igual que mínimo.";
+                return;
+            }
+
+            const resultado = Math.floor(Math.random() * (maximo - minimo + 1)) + minimo;
+            salidaDado.textContent = `Resultado: ${resultado}.`;
+        }
+
+        botonDado.addEventListener("click", tirarDado);
+    </script>
+
+    <script id="script-vocales" data-destino="codigo-vocales">
+        const campoFraseVocales = document.querySelector("#frase-vocales");
+        const botonVocales = document.querySelector("#contar-vocales");
+        const salidaVocales = document.querySelector("#resultado-vocales");
+
+        function contarVocales() {
+            const frase = campoFraseVocales.value.toLowerCase();
+            const vocales = "aeiouáéíóú";
+            let cantidad = 0;
+
+            for (let indice = 0; indice < frase.length; indice++) {
+                const letra = frase.charAt(indice);
+                if (vocales.indexOf(letra) !== -1) {
+                    cantidad++;
+                }
+            }
+
+            salidaVocales.textContent = `Vocales encontradas: ${cantidad}.`;
+        }
+
+        botonVocales.addEventListener("click", contarVocales);
+    </script>
+
+    <script id="script-funcion" data-destino="codigo-funcion">
+        const campoPrecioUnidad = document.querySelector("#precio-unidad");
+        const campoCantidadUnidades = document.querySelector("#cantidad-unidades");
+        const aplicarDescuento = document.querySelector("#aplicar-descuento");
+        const botonFuncion = document.querySelector("#calcular-funcion");
+        const salidaFuncion = document.querySelector("#resultado-funcion");
+
+        function calcularTotal(precio, cantidad, descuento) {
+            let total = precio * cantidad;
+            if (descuento) {
+                total = total * 0.9;
+            }
+            return total;
+        }
+
+        function mostrarTotal() {
+            const precio = Number(campoPrecioUnidad.value);
+            const cantidad = Number(campoCantidadUnidades.value);
+
+            if (campoPrecioUnidad.value.trim() === "" || !Number.isFinite(precio) || precio < 0) {
+                salidaFuncion.textContent = "Escribe un precio válido.";
+                return;
+            }
+
+            if (!Number.isInteger(cantidad) || cantidad < 1) {
+                salidaFuncion.textContent = "La cantidad debe ser un entero mayor que cero.";
+                return;
+            }
+
+            const total = calcularTotal(precio, cantidad, aplicarDescuento.checked);
+            salidaFuncion.textContent = `Total: ${total.toFixed(2)} €.`;
+        }
+
+        botonFuncion.addEventListener("click", mostrarTotal);
+    </script>
+
+    <script>
+        document.querySelectorAll("script[data-destino]").forEach(function (script) {
+            const bloque = document.getElementById(script.dataset.destino);
+            const lineas = script.textContent
+                .replace(/^\s*\r?\n/, "")
+                .replace(/\r?\n\s*$/, "")
+                .split(/\r?\n/);
+            const sangrias = lineas
+                .filter(function (linea) {
+                    return linea.trim() !== "";
+                })
+                .map(function (linea) {
+                    return linea.match(/^ */)[0].length;
+                });
+            const sangriaComun = Math.min.apply(null, sangrias);
+
+            bloque.textContent = lineas.map(function (linea) {
+                return linea.slice(sangriaComun);
+            }).join("\n");
+        });
+
+        document.querySelectorAll('[role="tablist"]').forEach(function (listaPestanas) {
+            const pestanas = Array.from(listaPestanas.querySelectorAll('[role="tab"]'));
+
+            function activarPestana(pestana) {
+                pestanas.forEach(function (otraPestana) {
+                    const activa = otraPestana === pestana;
+                    otraPestana.setAttribute("aria-selected", String(activa));
+                    otraPestana.tabIndex = activa ? 0 : -1;
+                    document.getElementById(otraPestana.getAttribute("aria-controls")).hidden = !activa;
+                });
+            }
+
+            pestanas.forEach(function (pestana, indice) {
+                pestana.addEventListener("click", function () {
+                    activarPestana(pestana);
+                });
+
+                pestana.addEventListener("keydown", function (evento) {
+                    let siguiente = indice;
+                    if (evento.key === "ArrowRight") siguiente = (indice + 1) % pestanas.length;
+                    if (evento.key === "ArrowLeft") siguiente = (indice - 1 + pestanas.length) % pestanas.length;
+                    if (evento.key === "Home") siguiente = 0;
+                    if (evento.key === "End") siguiente = pestanas.length - 1;
+
+                    if (siguiente !== indice) {
+                        evento.preventDefault();
+                        pestanas[siguiente].focus();
+                        activarPestana(pestanas[siguiente]);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

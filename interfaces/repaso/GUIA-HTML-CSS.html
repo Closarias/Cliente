@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guía completa de repaso de HTML y CSS con ejemplos basados en los ejercicios de interfaces.">
+  <title>Guía de repaso de HTML y CSS</title>
+  <style>
+    :root { color-scheme: light; --fondo: #f4f6f8; --papel: #fff; --texto: #202630; --acento: #9c2113; --borde: #d7dee6; --codigo: #f0f3f6; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+    body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { width: min(100% - 2rem, 940px); margin: 2rem auto; padding: clamp(1.25rem, 4vw, 3.5rem); background: var(--papel); border: 1px solid var(--borde); border-radius: 1rem; box-shadow: 0 1rem 3rem rgb(20 35 50 / 8%); }
+    h1, h2, h3, h4 { line-height: 1.25; scroll-margin-top: 1rem; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin-top: 0; }
+    h2 { margin-top: 2.8rem; padding-bottom: .45rem; border-bottom: 1px solid var(--borde); font-size: clamp(1.45rem, 3vw, 2rem); }
+    h3 { margin-top: 2rem; font-size: 1.25rem; }
+    p, li { max-width: 78ch; }
+    a { color: var(--acento); text-underline-offset: .18em; }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+    ul, ol { padding-left: 1.5rem; }
+    li + li { margin-top: .35rem; }
+    code { padding: .12em .35em; border-radius: .3rem; background: var(--codigo); font: .9em/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+    pre { max-width: 100%; overflow: auto; padding: 1rem 1.2rem; border: 1px solid var(--borde); border-radius: .65rem; background: var(--codigo); line-height: 1.5; tab-size: 2; }
+    pre code { padding: 0; background: transparent; overflow-wrap: normal; }
+    .table-wrap { max-width: 100%; overflow-x: auto; margin: 1.2rem 0; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: .65rem .8rem; border: 1px solid var(--borde); vertical-align: top; }
+    th { background: var(--codigo); }
+    .display-demo-grid, .display-layout-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .8rem; margin: 1rem 0 1.5rem; }
+    .display-demo, .display-layout-demo { padding: .9rem; border: 1px solid var(--borde); border-radius: .6rem; background: #fafbfc; }
+    .display-demo h4, .display-layout-demo h4 { margin: 0 0 .65rem; }
+    .display-piece { padding: .25rem .5rem; border: 1px solid #9c2113; border-radius: .25rem; background: #fff0ed; color: #702015; }
+    .display-block .display-piece { display: block; margin: .25rem 0; }
+    .display-inline .display-piece { display: inline; width: 7rem; height: 2rem; margin: .5rem; }
+    .display-inline-block .display-piece { display: inline-block; width: 5.5rem; height: 2rem; margin: .25rem; text-align: center; }
+    .display-flex-demo { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .display-grid-demo { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+    .display-flex-demo span, .display-grid-demo span { padding: .5rem; border-radius: .25rem; background: #e8e1ff; text-align: center; }
+    hr { margin: 2rem 0; border: 0; border-top: 1px solid var(--borde); }
+    @media (max-width: 600px) { main { width: 100%; margin: 0; border: 0; border-radius: 0; padding: 1.25rem; } pre { font-size: .85rem; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+<main>
+<h1 id="guía-de-repaso-de-html-y-css">Guía de repaso de HTML y CSS</h1>
+<p>Esta guía reúne los fundamentos para escribir páginas HTML y darles estilo con CSS. Parte de los ejercicios de <code>interfaces/</code> —tarjetas de destinos, formularios, menús, diseños adaptables y scroll— y amplía sus conceptos con patrones habituales que conviene conocer.</p>
+<p>HTML describe el contenido y su significado; CSS decide cómo se presenta. No hace falta memorizar todas las propiedades: es más útil entender la estructura, saber qué buscar y probar los cambios en el navegador.</p>
+<h2 id="análisis-de-interfaces">Análisis de <code>interfaces/</code></h2>
+<p>La carpeta contiene ejercicios que van desde estructura y estilos básicos hasta selectores modernos, animación y desplazamiento:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Ejercicio</th><th scope="col">Qué practica</th></tr></thead><tbody><tr><td><code>agencia-viajes/</code></td><td>Estructura semántica con <code>header</code>, <code>main</code>, <code>section</code> y <code>article</code>; tarjetas con imágenes y enlaces; variables, tipografía fluida con <code>clamp()</code> y cuadrícula adaptable con CSS Grid.</td></tr><tr><td><code>cambio-modos/</code></td><td>CSS dentro de <code>&lt;style&gt;</code>, variables, <code>color-scheme</code>, <code>light-dark()</code>, <code>:has()</code>, casillas y <code>:checked</code> para simular un cambio de tema y controles personalizados.</td></tr><tr><td><code>cerveza/</code></td><td>Formulario de registro con etiquetas asociadas a inputs, navegación con listas/enlaces y un menú de selección con radios; CSS externo y carga diferida de JavaScript con <code>defer</code>.</td></tr><tr><td><code>menu-deslizable/</code></td><td>Checkbox como estado del menú, relación entre input y <code>label</code>, selectores de hermanos, Flexbox, <code>clip-path</code> y transformaciones para animar el icono y el panel.</td></tr><tr><td><code>menu-pantalla-completa/</code></td><td>CSS interno, posicionamiento, variables por elemento, radios, <code>:checked</code>, <code>:has()</code>, <code>:target</code>, <code>clip-path</code>, transiciones y contenido que aparece según el fragmento de URL.</td></tr><tr><td><code>responsive.html</code></td><td>Variables, tamaños con <code>clamp()</code>, ajuste de imágenes, <code>aspect-ratio</code>, <code>object-fit</code> y selección de recursos con <code>&lt;picture&gt;</code>, <code>&lt;source&gt;</code> y <code>media</code>.</td></tr><tr><td><code>scroll-horizontal/</code></td><td>Dos variantes de paneles desplazables; Flexbox, <code>overflow</code>, enlaces a fragmentos, <code>scroll-snap</code>, barras fijas y animaciones de progreso ligadas al scroll.</td></tr></tbody></table></div>
+<p><strong>Lectura recomendada:</strong> empieza por <code>agencia-viajes/</code> para entender HTML semántico y Grid; continúa con <code>cerveza/</code> para formularios y navegación; luego compara los dos menús para practicar selectores y posicionamiento; termina con los diseños responsive y los ejercicios de scroll. Las técnicas CSS más nuevas (<code>:has()</code>, <code>light-dark()</code> y <code>scroll-timeline</code>) son útiles, pero no tienen el mismo soporte en todos los navegadores. Las secciones de accesibilidad y buenas prácticas explican las mejoras recomendables respecto de los prototipos.</p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li><a href="#análisis-de-interfaces">Análisis de <code>interfaces/</code></a></li>
+</ul>
+<ol>
+<li><a href="#1-cómo-se-relacionan-html-y-css">Cómo se relacionan HTML y CSS</a></li>
+<li><a href="#2-estructura-mínima-de-html">Estructura mínima de HTML</a></li>
+<li><a href="#3-etiquetas-atributos-y-anidación">Etiquetas, atributos y anidación</a></li>
+<li><a href="#4-contenido-y-estructura-semántica">Contenido y estructura semántica</a></li>
+<li><a href="#5-enlaces-rutas-e-imágenes">Enlaces, rutas e imágenes</a></li>
+<li><a href="#6-formularios">Formularios</a></li>
+<li><a href="#7-tablas-y-otros-elementos-útiles">Tablas y otros elementos útiles</a></li>
+<li><a href="#8-cómo-escribir-y-conectar-css">Cómo escribir y conectar CSS</a></li>
+<li><a href="#9-selectores-css">Selectores CSS</a></li>
+<li><a href="#10-cascada-especificidad-y-herencia">Cascada, especificidad y herencia</a></li>
+<li><a href="#11-colores-variables-y-tipografía">Colores, variables y tipografía</a></li>
+<li><a href="#12-unidades-y-tamaños-adaptables">Unidades y tamaños adaptables</a></li>
+<li><a href="#13-modelo-de-caja">Modelo de caja</a></li>
+<li><a href="#14-flujo-display-y-alineación">Flujo, display y alineación</a></li>
+<li><a href="#15-flexbox">Flexbox</a></li>
+<li><a href="#16-css-grid">CSS Grid</a></li>
+<li><a href="#17-posicionamiento-y-capas">Posicionamiento y capas</a></li>
+<li><a href="#18-fondos-imágenes-y-recortes">Fondos, imágenes y recortes</a></li>
+<li><a href="#19-estados-pseudoelementos-y-efectos">Estados, pseudoelementos y efectos</a></li>
+<li><a href="#20-responsive-y-contenido-adaptable">Responsive y contenido adaptable</a></li>
+<li><a href="#21-interacciones-solo-con-html-y-css">Interacciones solo con HTML y CSS</a></li>
+<li><a href="#22-scroll-animaciones-y-movimiento">Scroll, animaciones y movimiento</a></li>
+<li><a href="#23-buenas-prácticas-accesibilidad-y-errores-comunes">Buenas prácticas, accesibilidad y errores comunes</a></li>
+<li><a href="#24-método-de-trabajo-y-depuración">Método de trabajo y depuración</a></li>
+<li><a href="#25-ejemplo-completo">Ejemplo completo</a></li>
+<li><a href="#26-glosario-rápido">Glosario rápido</a></li>
+</ol>
+<hr>
+<h2 id="1-cómo-se-relacionan-html-y-css">1. Cómo se relacionan HTML y CSS</h2>
+<ul>
+<li><strong>HTML</strong> (HyperText Markup Language) marca el contenido: títulos, párrafos, enlaces, imágenes, formularios y secciones.</li>
+<li><strong>CSS</strong> (Cascading Style Sheets) controla la presentación: colores, tamaños, espacios, distribución, adaptación a pantallas y efectos.</li>
+<li><strong>JavaScript</strong> añade comportamiento programable, por ejemplo validar datos de forma personalizada o actualizar la página. No es necesario para todo: enlaces y controles HTML ya ofrecen comportamientos nativos.</li>
+</ul>
+<p>Una analogía útil: HTML es el contenido y su estructura; CSS es el diseño; JavaScript es la lógica interactiva.</p>
+<p>En los ejercicios, <code>web-responsive1.html</code> enlaza <code>estilos-viajes.css</code>; <code>menu-deslizable.html</code> enlaza <code>menu-deslizable.css</code>; otros ejemplos escriben CSS dentro de <code>&lt;style&gt;</code>. Separar HTML y CSS en ficheros distintos suele facilitar el mantenimiento.</p>
+<h2 id="2-estructura-mínima-de-html">2. Estructura mínima de HTML</h2>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Mi página&lt;/title&gt;
+  &lt;link rel="stylesheet" href="estilos.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Mi sitio&lt;/h1&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;p&gt;Contenido principal.&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Qué significa cada parte:</p>
+<ul>
+<li><code>&lt;!doctype html&gt;</code> declara que el documento usa HTML moderno. No es una etiqueta que envuelva el contenido.</li>
+<li><code>&lt;html lang="es"&gt;</code> contiene el documento. <code>lang</code> identifica el idioma principal y ayuda a lectores de pantalla, buscadores y herramientas de traducción. En los ejercicios redactados en español, lo correcto es <code>lang="es"</code> en vez de <code>lang="en"</code>.</li>
+<li><code>&lt;head&gt;</code> contiene información sobre el documento y recursos; no es el contenido visible normal de la página.</li>
+<li><code>&lt;meta charset="UTF-8"&gt;</code> permite representar correctamente tildes, eñes y otros caracteres.</li>
+<li><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> ajusta el ancho del diseño al dispositivo móvil. Sin esta línea, las reglas responsive pueden no comportarse como se espera en móviles.</li>
+<li><code>&lt;title&gt;</code> es el título de la pestaña y una referencia importante para buscadores.</li>
+<li><code>&lt;link rel="stylesheet" href="estilos.css"&gt;</code> enlaza un archivo CSS externo. La ruta se interpreta desde el archivo HTML.</li>
+<li><code>&lt;body&gt;</code> contiene el contenido de la página.</li>
+<li><code>&lt;header&gt;</code>, <code>&lt;main&gt;</code> y demás etiquetas semánticas organizan el documento.</li>
+</ul>
+<p>El orden de atributos y espacios de indentación no cambia el significado, pero una indentación consistente facilita detectar etiquetas mal anidadas.</p>
+<h2 id="3-etiquetas-atributos-y-anidación">3. Etiquetas, atributos y anidación</h2>
+<p>Una etiqueta normal tiene apertura, contenido y cierre:</p>
+<pre><code class="language-html">&lt;p&gt;Un párrafo &lt;strong&gt;con importancia&lt;/strong&gt;.&lt;/p&gt;</code></pre>
+<p><code>&lt;p&gt;</code> abre el párrafo, <code>&lt;/p&gt;</code> lo cierra y <code>&lt;strong&gt;</code> está anidado dentro. Cierra los elementos en orden inverso al que se abrieron; no se deben cruzar:</p>
+<pre><code class="language-html">&lt;!-- Correcto --&gt;
+&lt;p&gt;&lt;strong&gt;Texto importante&lt;/strong&gt;&lt;/p&gt;</code></pre>
+<p>Algunos elementos son vacíos y no tienen etiqueta de cierre:</p>
+<pre><code class="language-html">&lt;img src="foto.jpg" alt="Una montaña"&gt;
+&lt;input type="text" name="nombre"&gt;
+&lt;br&gt;</code></pre>
+<p>Un atributo aporta información al elemento y suele escribirse en la etiqueta de apertura:</p>
+<pre><code class="language-html">&lt;a href="contacto.html" class="enlace"&gt;Contacto&lt;/a&gt;</code></pre>
+<ul>
+<li><code>href</code> es el destino del enlace.</li>
+<li><code>class</code> identifica una o varias clases de estilo; se pueden repetir en muchos elementos.</li>
+<li><code>id</code> identifica un elemento único dentro de la página.</li>
+<li>Los valores se escriben normalmente entre comillas.</li>
+</ul>
+<p>Los comentarios HTML son invisibles en la página, pero se pueden leer en el código:</p>
+<pre><code class="language-html">&lt;!-- Este comentario explica la sección --&gt;</code></pre>
+<p>No uses comentarios para guardar información privada: el código fuente se puede inspeccionar.</p>
+<h3 id="id-y-class"><code>id</code> y <code>class</code></h3>
+<pre><code class="language-html">&lt;section id="destinos" class="seccion seccion-destacada"&gt;...&lt;/section&gt;</code></pre>
+<ul>
+<li>Usa <code>id</code> cuando necesitas un identificador único, por ejemplo para enlazar a una sección (<code>href="#destinos"</code>) o relacionar un <code>label</code> con un control.</li>
+<li>Usa <code>class</code> para estilos reutilizables y grupos de elementos. Un elemento puede tener varias clases separadas por espacios.</li>
+<li>No repitas un mismo <code>id</code> en una página; sí puedes repetir clases.</li>
+<li>En CSS se selecciona una clase con <code>.seccion</code> y un id con <code>#destinos</code>.</li>
+</ul>
+<h2 id="4-contenido-y-estructura-semántica">4. Contenido y estructura semántica</h2>
+<p>Elige cada elemento por su significado, no solo por su aspecto. CSS puede hacer que casi cualquier elemento parezca un botón, pero no le da el comportamiento semántico de un botón.</p>
+<h3 id="estructura-de-página">Estructura de página</h3>
+<ul>
+<li><code>&lt;header&gt;</code>: cabecera de la página o de una sección.</li>
+<li><code>&lt;nav&gt;</code>: bloque de navegación principal o secundaria.</li>
+<li><code>&lt;main&gt;</code>: contenido principal único de la página.</li>
+<li><code>&lt;section&gt;</code>: sección temática; normalmente tiene un encabezado.</li>
+<li><code>&lt;article&gt;</code>: contenido independiente o reutilizable, por ejemplo una tarjeta de destino.</li>
+<li><code>&lt;aside&gt;</code>: contenido relacionado, pero secundario.</li>
+<li><code>&lt;footer&gt;</code>: pie de página o de una sección.</li>
+<li><code>&lt;div&gt;</code>: contenedor genérico sin significado propio; úsalo cuando no haya una etiqueta semántica más adecuada.</li>
+<li><code>&lt;span&gt;</code>: contenedor genérico en línea para una parte pequeña del texto.</li>
+</ul>
+<p>En <code>web-responsive1.html</code>, un <code>&lt;main&gt;</code> contiene una <code>&lt;section&gt;</code> con varios <code>&lt;article&gt;</code> —uno por destino—, una jerarquía que describe bien el contenido.</p>
+<h3 id="texto-y-encabezados">Texto y encabezados</h3>
+<ul>
+<li><code>&lt;h1&gt;</code> a <code>&lt;h6&gt;</code> son encabezados jerárquicos, no tamaños que se eligen por estética. Mantén un orden lógico: título principal, luego secciones y subsecciones.</li>
+<li><code>&lt;p&gt;</code> representa un párrafo.</li>
+<li><code>&lt;strong&gt;</code> indica importancia; <code>&lt;em&gt;</code> enfatiza. El navegador suele mostrarlos en negrita y cursiva, respectivamente, pero su valor principal es semántico.</li>
+<li><code>&lt;br&gt;</code> fuerza un salto de línea dentro de un texto cuando el salto forma parte del contenido, como una dirección. No lo uses para crear márgenes; para eso está CSS.</li>
+<li><code>&lt;hr&gt;</code> marca un cambio temático entre contenidos.</li>
+<li><code>&lt;blockquote&gt;</code> representa una cita extensa; <code>&lt;q&gt;</code>, una cita breve en línea.</li>
+<li><code>&lt;code&gt;</code> marca código en línea y <code>&lt;pre&gt;</code> conserva espacios y saltos de línea, útil para bloques de código.</li>
+</ul>
+<h3 id="listas">Listas</h3>
+<pre><code class="language-html">&lt;ul&gt;
+  &lt;li&gt;Elemento sin orden numérico&lt;/li&gt;
+  &lt;li&gt;Otro elemento&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;Primer paso&lt;/li&gt;
+  &lt;li&gt;Segundo paso&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+<ul>
+<li><code>&lt;ul&gt;</code> crea una lista no ordenada.</li>
+<li><code>&lt;ol&gt;</code> crea una lista cuyo orden importa.</li>
+<li><code>&lt;li&gt;</code> es cada elemento de lista.</li>
+<li>Un menú suele marcarse como <code>&lt;nav&gt;&lt;ul&gt;...&lt;/ul&gt;&lt;/nav&gt;</code> o <code>&lt;nav&gt;&lt;ol&gt;...&lt;/ol&gt;&lt;/nav&gt;</code>. CSS puede quitar los marcadores y distribuir sus elementos en fila.</li>
+</ul>
+<h3 id="datos-con-tablas">Datos con tablas</h3>
+<p>Usa una tabla cuando el contenido sea realmente tabular, no para organizar el diseño:</p>
+<pre><code class="language-html">&lt;table&gt;
+  &lt;caption&gt;Horario semanal&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th scope="col"&gt;Día&lt;/th&gt;&lt;th scope="col"&gt;Actividad&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope="row"&gt;Lunes&lt;/th&gt;&lt;td&gt;Diseño&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope="row"&gt;Martes&lt;/th&gt;&lt;td&gt;Programación&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+<p><code>&lt;tr&gt;</code> es una fila, <code>&lt;th&gt;</code> una celda de encabezado y <code>&lt;td&gt;</code> una celda de datos. <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code> y <code>&lt;tbody&gt;</code> añaden contexto y organización.</p>
+<h2 id="5-enlaces-rutas-e-imágenes">5. Enlaces, rutas e imágenes</h2>
+<h3 id="enlaces">Enlaces</h3>
+<pre><code class="language-html">&lt;a href="contacto.html"&gt;Ir a contacto&lt;/a&gt;
+&lt;a href="#precios"&gt;Ver precios en esta página&lt;/a&gt;
+&lt;a href="https://example.com"&gt;Visitar otro sitio&lt;/a&gt;</code></pre>
+<p><code>href="#precios"</code> apunta al elemento cuyo <code>id="precios"</code>. Un enlace debe llevar a un destino; para ejecutar una acción en la interfaz, normalmente usa un <code>&lt;button&gt;</code>, no <code>href="#"</code>.</p>
+<p>Un enlace externo que se abra en otra pestaña se suele escribir así:</p>
+<pre><code class="language-html">&lt;a href="https://example.com" target="_blank" rel="noopener noreferrer"&gt;
+  Abrir el sitio
+&lt;/a&gt;</code></pre>
+<p>Usa texto que explique el destino. Evita enlaces sin nombre visible o textos vagos como «haz clic aquí» si no hay más contexto.</p>
+<h3 id="rutas-de-archivos">Rutas de archivos</h3>
+<p>Si <code>index.html</code> está en una carpeta y <code>estilos.css</code> junto a él, <code>href="estilos.css"</code> es una ruta relativa. Para un archivo en una subcarpeta se puede usar <code>href="css/estilos.css"</code>; <code>../</code> sube un nivel. Una ruta absoluta del sitio suele empezar con <code>/</code>.</p>
+<p>Las rutas y las mayúsculas deben coincidir con el nombre real del archivo; una ruta equivocada puede dejar la página sin estilos o sin imágenes.</p>
+<h3 id="imágenes">Imágenes</h3>
+<pre><code class="language-html">&lt;img src="imagenes/barcelona.jpg" alt="Vista de Barcelona desde la costa"&gt;</code></pre>
+<ul>
+<li><code>src</code> indica la ruta o URL.</li>
+<li><code>alt</code> es una alternativa textual. Describe la información relevante de la imagen; si es decorativa y no aporta contenido, usa <code>alt=""</code>.</li>
+<li><code>width</code> y <code>height</code> pueden declarar las dimensiones intrínsecas para reservar espacio antes de que cargue la imagen.</li>
+<li><code>loading="lazy"</code> puede posponer imágenes que están fuera de la zona inicial visible.</li>
+</ul>
+<p>En las tarjetas de viajes, cada imagen tiene un <code>alt</code>; es mejor describir la imagen que escribir solo el nombre de la ciudad si la foto aporta información visual concreta.</p>
+<p>También se puede crear una imagen adaptable a distintas resoluciones con <code>srcset</code> y <code>sizes</code>. Para elegir imágenes distintas según una condición de diseño existe <code>&lt;picture&gt;</code>:</p>
+<pre><code class="language-html">&lt;picture&gt;
+  &lt;source srcset="paisaje-movil.jpg" media="(max-width: 600px)"&gt;
+  &lt;img src="paisaje.jpg" alt="Paisaje de montaña"&gt;
+&lt;/picture&gt;</code></pre>
+<p>El <code>&lt;img&gt;</code> final es obligatorio como alternativa. En <code>interfaces/responsive.html</code> se usa <code>&lt;picture&gt;</code> con <code>&lt;source media="..."&gt;</code>; revisa que los rangos de anchura sean coherentes y no se solapen de forma inesperada. Para la mayoría de imágenes, empezar con <code>max-width: 100%</code> en CSS ya evita que se desborden del contenedor.</p>
+<h2 id="6-formularios">6. Formularios</h2>
+<p>Los formularios permiten introducir y enviar datos. La forma habitual de asociar una etiqueta y un control es que <code>for</code> coincida exactamente con el <code>id</code>:</p>
+<pre><code class="language-html">&lt;form action="/registro" method="post"&gt;
+  &lt;label for="nombre"&gt;Nombre&lt;/label&gt;
+  &lt;input id="nombre" name="nombre" type="text" autocomplete="name" required&gt;
+
+  &lt;label for="nacimiento"&gt;Fecha de nacimiento&lt;/label&gt;
+  &lt;input id="nacimiento" name="nacimiento" type="date" required&gt;
+
+  &lt;button type="submit"&gt;Registrarse&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<ul>
+<li><code>&lt;form&gt;</code> agrupa controles y define cómo enviar los datos.</li>
+<li><code>action</code> especifica el destino del envío. <code>method="get"</code> añade datos a la URL; <code>method="post"</code> los envía en el cuerpo de la petición. El destino debe existir para que el envío haga algo real; <code>action="#"</code> no implementa por sí solo el registro.</li>
+<li><code>label</code> describe el control. Asociarlo mediante <code>for</code> e <code>id</code> mejora accesibilidad y permite activar el control al pulsar el texto.</li>
+<li><code>name</code> es la clave que se envía al servidor. Un <code>id</code> sirve para identificar y relacionar elementos en el documento; no sustituye a <code>name</code>.</li>
+<li><code>required</code> pide que el navegador no envíe el formulario sin completar el dato.</li>
+<li><code>placeholder</code> es una pista de formato, no reemplaza a una etiqueta visible.</li>
+<li><code>&lt;button type="submit"&gt;</code> envía el formulario. <code>type="button"</code> no lo envía; <code>type="reset"</code> restaura los valores iniciales y normalmente conviene evitarlo si puede confundir.</li>
+</ul>
+<p>Tipos comunes de <code>&lt;input&gt;</code>:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Uso</th></tr></thead><tbody><tr><td><code>text</code></td><td>Texto corto</td></tr><tr><td><code>email</code></td><td>Dirección de correo; el navegador puede comprobar su formato</td></tr><tr><td><code>password</code></td><td>Texto sensible oculto visualmente</td></tr><tr><td><code>number</code></td><td>Valor numérico, con opciones <code>min</code>, <code>max</code> y <code>step</code></td></tr><tr><td><code>date</code></td><td>Fecha</td></tr><tr><td><code>checkbox</code></td><td>Selección independiente que se puede activar o desactivar</td></tr><tr><td><code>radio</code></td><td>Elegir una opción de un grupo</td></tr><tr><td><code>file</code></td><td>Seleccionar archivo</td></tr><tr><td><code>submit</code></td><td>Enviar el formulario</td></tr><tr><td><code>search</code>, <code>tel</code>, <code>url</code>, <code>time</code>, <code>color</code>, <code>range</code></td><td>Controles especializados para búsquedas, teléfonos, direcciones web, horas, colores o intervalos</td></tr></tbody></table></div>
+<p>Para un grupo de radios, todos comparten el mismo <code>name</code> y cada opción tiene un <code>value</code> distinto. Así solo se selecciona una opción del grupo. Cada control debe tener un <code>id</code> propio y su <code>label</code> correspondiente.</p>
+<p>Elementos de formulario adicionales:</p>
+<ul>
+<li><code>&lt;textarea&gt;</code> para texto de varias líneas.</li>
+<li><code>&lt;select&gt;</code> y <code>&lt;option&gt;</code> para una lista desplegable.</li>
+<li><code>&lt;fieldset&gt;</code> y <code>&lt;legend&gt;</code> para agrupar controles relacionados, en especial radios y casillas.</li>
+<li><code>min</code>, <code>max</code>, <code>step</code>, <code>minlength</code>, <code>maxlength</code>, <code>pattern</code> y <code>autocomplete</code> configuran restricciones, formatos o ayudas al autocompletado.</li>
+</ul>
+<p>La validación HTML mejora la experiencia, pero no sustituye la validación del servidor: los datos del navegador no son de confianza. Si se oculta visualmente un checkbox o radio para diseñar un control personalizado, asegúrate de que siga siendo accesible mediante teclado y lector de pantalla.</p>
+<h2 id="7-tablas-y-otros-elementos-útiles">7. Tablas y otros elementos útiles</h2>
+<p>Algunos elementos que completarás con frecuencia:</p>
+<ul>
+<li><code>&lt;button&gt;</code>: acción en la página; permite foco y activación por teclado.</li>
+<li><code>&lt;details&gt;</code> con <code>&lt;summary&gt;</code>: bloque desplegable nativo, sin JavaScript.</li>
+<li><code>&lt;time datetime="2026-12-10"&gt;10 de diciembre de 2026&lt;/time&gt;</code>: fecha u hora con un valor legible por máquinas.</li>
+<li><code>&lt;figure&gt;</code> con <code>&lt;figcaption&gt;</code>: contenido ilustrativo con su pie o descripción.</li>
+<li><code>&lt;audio&gt;</code> y <code>&lt;video&gt;</code>: medios; añade controles cuando el usuario necesite reproducirlos y subtítulos cuando corresponda.</li>
+<li><code>&lt;iframe&gt;</code>: incorpora otra página o contenido externo; configura un título descriptivo y evalúa cuidadosamente su origen.</li>
+</ul>
+<h2 id="8-cómo-escribir-y-conectar-css">8. Cómo escribir y conectar CSS</h2>
+<p>Una regla CSS tiene un selector y una lista de declaraciones:</p>
+<pre><code class="language-css">article {
+  background-color: white;
+  padding: 1rem;
+}</code></pre>
+<ul>
+<li><code>article</code> es el <strong>selector</strong>: a qué elementos aplicar el estilo.</li>
+<li><code>background-color</code> y <code>padding</code> son <strong>propiedades</strong>.</li>
+<li><code>white</code> y <code>1rem</code> son sus <strong>valores</strong>.</li>
+<li>Cada declaración termina normalmente en <code>;</code>; las llaves rodean el bloque.</li>
+</ul>
+<p>Las tres formas de incluir CSS:</p>
+<ol>
+<li><strong>Archivo externo</strong>: <code>&lt;link rel="stylesheet" href="estilos.css"&gt;</code>. Es la opción recomendada para la mayoría de páginas y la que se usa en varios ejercicios de <code>interfaces/</code>.</li>
+<li><strong>Bloque interno</strong>: reglas dentro de <code>&lt;style&gt;</code> en el <code>&lt;head&gt;</code>. Puede ser práctico para una demostración pequeña o un ejemplo autocontenido, como <code>cambio-modos.html</code>.</li>
+<li><strong>Estilo en línea</strong>: <code>&lt;p style="color: red"&gt;...&lt;/p&gt;</code>. Aplícalo solo para casos muy puntuales; mezcla contenido y presentación y es difícil de mantener.</li>
+</ol>
+<p>Los comentarios CSS se escriben <code>/* así */</code>. Un comentario CSS no es lo mismo que un comentario HTML.</p>
+<h2 id="9-selectores-css">9. Selectores CSS</h2>
+<p>Un selector puede apuntar a elementos por etiqueta, clase, id, atributos, estados o posición:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Selector</th><th scope="col">Selecciona</th></tr></thead><tbody><tr><td><code>p</code></td><td>Todos los párrafos</td></tr><tr><td><code>.tarjeta</code></td><td>Todos los elementos con clase <code>tarjeta</code></td></tr><tr><td><code>#inicio</code></td><td>El elemento con id <code>inicio</code></td></tr><tr><td><code>*</code></td><td>Todos los elementos</td></tr><tr><td><code>h1, h2</code></td><td>Los dos tipos de encabezado</td></tr><tr><td><code>nav a</code></td><td>Todo enlace que descienda de un <code>nav</code>, a cualquier profundidad</td></tr><tr><td><code>nav &gt; a</code></td><td>Enlaces que sean hijos directos de <code>nav</code></td></tr><tr><td><code>h1 + p</code></td><td>El párrafo inmediatamente posterior a un <code>h1</code> hermano</td></tr><tr><td><code>h1 ~ p</code></td><td>Párrafos hermanos que aparezcan después de un <code>h1</code></td></tr><tr><td><code>input[type="email"]</code></td><td>Inputs cuyo atributo <code>type</code> sea <code>email</code></td></tr><tr><td><code>li:first-child</code></td><td>Un <code>li</code> que sea el primer hijo de su padre</td></tr><tr><td><code>li:nth-child(2)</code></td><td>El segundo hijo si es un <code>li</code></td></tr><tr><td><code>article:hover</code></td><td>El <code>article</code> bajo el puntero</td></tr><tr><td><code>input:checked</code></td><td>Un control marcado</td></tr><tr><td><code>input:not(:checked)</code></td><td>Un control no marcado</td></tr><tr><td><code>p:target</code></td><td>El elemento coincidente con el fragmento actual de la URL</td></tr><tr><td><code>nav:has(:checked)</code></td><td>Un <code>nav</code> que contenga un control marcado</td></tr></tbody></table></div>
+<p>Combinadores:</p>
+<ul>
+<li>El espacio significa «descendiente»: <code>nav a</code>.</li>
+<li><code>&gt;</code> significa «hijo directo»: <code>nav &gt; a</code>.</li>
+<li><code>+</code> significa «hermano inmediato siguiente»: <code>input + label</code>.</li>
+<li><code>~</code> significa «hermano posterior»: <code>input:checked ~ nav</code>.</li>
+</ul>
+<p><code>nth-child()</code> cuenta la posición entre todos los hijos. Si interesa contar solo elementos del mismo tipo, existe <code>nth-of-type()</code>. Por ejemplo, <code>nav:nth-of-type(2)</code> selecciona el segundo <code>nav</code> entre sus hermanos del mismo tipo. Es una selección frágil si cambia el HTML; para componentes reales suele ser más claro añadir una clase, por ejemplo <code>.menu-secundario</code>.</p>
+<p>En CSS, <code>:hover</code> no es adecuado como único mecanismo de interacción: los móviles no tienen puntero y las personas que usan teclado necesitan <code>:focus-visible</code>. <code>:has()</code> permite seleccionar según los descendientes y aparece en los ejercicios de menú y cambio de tema, pero para navegadores antiguos conviene comprobar compatibilidad o ofrecer una alternativa.</p>
+<h2 id="10-cascada-especificidad-y-herencia">10. Cascada, especificidad y herencia</h2>
+<p>Cuando varias reglas cambian la misma propiedad del mismo elemento, el navegador resuelve el conflicto con la <strong>cascada</strong>:</p>
+<ol>
+<li>Considera reglas aplicables, origen, capas y declaraciones <code>!important</code>.</li>
+<li>Compara la <strong>especificidad</strong> de los selectores.</li>
+<li>Si la especificidad empata, normalmente gana la regla que aparece después.</li>
+</ol>
+<p>Como orientación, los selectores con id tienen más especificidad que clases, atributos y pseudoclases; estos tienen más que selectores de etiqueta y pseudoelementos. Por ejemplo, <code>#principal p</code> suele vencer a <code>.contenido p</code>, que suele vencer a <code>p</code>.</p>
+<p><code>!important</code> altera la prioridad de una declaración. Evítalo como solución habitual: hace más difícil entender y modificar los estilos. Es preferible simplificar los selectores y organizar las reglas.</p>
+<p>Algunas propiedades se heredan de padres a hijos, por ejemplo <code>color</code> y <code>font-family</code>; otras, como <code>margin</code> y <code>border</code>, normalmente no. El valor <code>inherit</code> pide explícitamente heredar, <code>initial</code> usa el valor inicial de la propiedad y <code>unset</code> combina el comportamiento de herencia con el inicial.</p>
+<p>Las herramientas de desarrollo del navegador muestran qué regla ganó y qué declaraciones fueron anuladas. Esto suele revelar rápidamente un problema de especificidad.</p>
+<h2 id="11-colores-variables-y-tipografía">11. Colores, variables y tipografía</h2>
+<h3 id="colores">Colores</h3>
+<pre><code class="language-css">.tarjeta {
+  color: #222;                         /* color del texto */
+  background-color: rgb(245 240 230); /* fondo */
+  border-color: hsl(20 30% 40%);     /* borde */
+}</code></pre>
+<p>Los colores pueden escribirse con nombres (<code>crimson</code>), hexadecimal (<code>#f10b0b</code>), <code>rgb()</code>/<code>rgba()</code> o <code>hsl()</code>/<code>hsla()</code>. <code>color</code> normalmente fija el color del texto; <code>background-color</code>, el fondo. Comprueba que texto y fondo tengan contraste suficiente.</p>
+<h3 id="variables-personalizadas">Variables personalizadas</h3>
+<pre><code class="language-css">:root {
+  --color-fondo: crimson;
+  --color-texto: bisque;
+}
+
+body {
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}</code></pre>
+<p>Una variable CSS personalizada empieza con <code>--</code> y se recupera mediante <code>var(--nombre)</code>. Declararla en <code>:root</code> hace que esté disponible por toda la página; declararla en un componente limita su alcance a ese elemento y sus descendientes. Se le puede dar un valor alternativo: <code>var(--acento, blue)</code>.</p>
+<p>En <code>estilos-viajes.css</code> y <code>responsive.html</code> se usan variables para colores; así se pueden cambiar desde un solo lugar. <code>--ref</code> en el menú a pantalla completa muestra otra posibilidad: definir una variable por elemento y emplearla en <code>calc()</code>.</p>
+<h3 id="tipografía-y-texto">Tipografía y texto</h3>
+<pre><code class="language-css">body {
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: left;
+}</code></pre>
+<ul>
+<li><code>font-family</code>: familia tipográfica y alternativas. Termina la lista con una familia genérica (<code>serif</code>, <code>sans-serif</code>, <code>monospace</code>).</li>
+<li><code>font-size</code>: tamaño del texto.</li>
+<li><code>font-weight</code>: grosor, como <code>400</code> (normal) o <code>700</code> (negrita).</li>
+<li><code>font-style</code>: estilo normal o cursiva.</li>
+<li><code>line-height</code>: altura de línea y legibilidad.</li>
+<li><code>text-align</code>: alineación horizontal del texto.</li>
+<li><code>text-decoration</code>: subrayado, línea superior, etc.; no quites el subrayado de enlaces sin aportar otra señal visual.</li>
+<li><code>letter-spacing</code>, <code>text-transform</code>, <code>text-overflow</code> y <code>white-space</code> ajustan espaciado, mayúsculas, recorte y tratamiento de espacios.</li>
+</ul>
+<p><code>@import url(...)</code> puede cargar una fuente externa, como hace <code>estilos-viajes.css</code>. También se pueden enlazar fuentes desde el <code>&lt;head&gt;</code>. La página depende de que el servicio externo esté disponible; incluye familias alternativas y considera privacidad y rendimiento. Una fuente instalada en un ordenador —por ejemplo <code>Mistral</code>— puede no existir en el dispositivo del usuario.</p>
+<h2 id="12-unidades-y-tamaños-adaptables">12. Unidades y tamaños adaptables</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Unidad</th><th scope="col">Significado y uso habitual</th></tr></thead><tbody><tr><td><code>px</code></td><td>Unidad CSS de longitud fija; útil en bordes finos y detalles</td></tr><tr><td><code>%</code></td><td>Porcentaje relativo a una dimensión del contexto</td></tr><tr><td><code>em</code></td><td>Relativo al tamaño de fuente del elemento o del contexto según la propiedad</td></tr><tr><td><code>rem</code></td><td>Relativo al tamaño de fuente raíz; útil para tipografía y espacios escalables</td></tr><tr><td><code>vw</code>, <code>vh</code></td><td>1% del ancho o alto del viewport</td></tr><tr><td><code>dvh</code>, <code>svh</code>, <code>lvh</code></td><td>Variantes modernas del alto del viewport que contemplan las barras móviles de distintas formas</td></tr><tr><td><code>ch</code></td><td>Aproximación al ancho del carácter «0»; útil para limitar líneas</td></tr><tr><td><code>fr</code></td><td>Fracción del espacio disponible en CSS Grid</td></tr></tbody></table></div>
+<p>Ejemplos:</p>
+<pre><code class="language-css">.contenedor {
+  width: min(90%, 70rem);
+  margin-inline: auto;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}</code></pre>
+<ul>
+<li><code>min()</code>, <code>max()</code> y <code>clamp()</code> comparan valores. <code>clamp(mínimo, preferido, máximo)</code> permite un tamaño fluido sin dejar que sea demasiado pequeño o grande.</li>
+<li><code>calc()</code> combina expresiones: <code>width: calc(100% - 2rem)</code>.</li>
+<li><code>minmax()</code> define límites: <code>minmax(15rem, 1fr)</code>.</li>
+</ul>
+<p>En <code>responsive.html</code> y <code>estilos-viajes.css</code> se emplea <code>clamp()</code> para escalas fluidas. Evita fijar todo en píxeles: una caja rígida puede recortar contenido en pantallas pequeñas o con zoom.</p>
+<h2 id="13-modelo-de-caja">13. Modelo de caja</h2>
+<p>Cada elemento genera una caja que puede tener contenido, relleno, borde y margen:</p>
+<pre><code class="language-css">.caja {
+  width: 20rem;
+  padding: 1rem;
+  border: 2px solid black;
+  margin: 1rem;
+}</code></pre>
+<ul>
+<li><strong>Contenido</strong>: texto, imagen u otros hijos.</li>
+<li><strong><code>padding</code></strong>: espacio interior entre contenido y borde.</li>
+<li><strong><code>border</code></strong>: borde alrededor del relleno y el contenido.</li>
+<li><strong><code>margin</code></strong>: espacio exterior que separa cajas.</li>
+</ul>
+<p>Con el valor predeterminado <code>content-box</code>, <code>width</code> mide el contenido y se suman el relleno y los bordes. Esto puede hacer que la caja final sea más ancha de lo esperado. El patrón habitual es:</p>
+<pre><code class="language-css">*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}</code></pre>
+<p>Con <code>border-box</code>, el ancho y alto declarados incluyen contenido, relleno y borde. <code>menu-deslizable.css</code> y <code>estilo-cerveza.css</code> aplican <code>box-sizing: border-box</code> a elementos concretos.</p>
+<p><code>margin: 0 auto</code> centra horizontalmente una caja de ancho definido disponible en un contenedor de bloque. <code>padding: 1rem 2rem</code> significa arriba/abajo <code>1rem</code> e izquierda/derecha <code>2rem</code>. Con cuatro valores, el orden es arriba, derecha, abajo, izquierda.</p>
+<h2 id="14-flujo-display-y-alineación">14. Flujo, display y alineación</h2>
+<p><code>display</code> decide cómo se coloca la caja del propio elemento en relación con sus hermanos y, en muchos valores, cómo se distribuyen sus hijos. Por eso conviene pensar en dos cosas: <strong>cómo participa por fuera</strong> (en una línea o como bloque) y <strong>cómo organiza por dentro</strong> a sus hijos.</p>
+<h3 id="valores-comunes-de-display">Valores comunes de <code>display</code></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Valor</th><th scope="col">Comportamiento</th><th scope="col">Usos habituales</th></tr></thead><tbody>
+<tr><td><code>block</code></td><td>Empieza en una línea nueva y ocupa el ancho disponible por defecto. Acepta <code>width</code> y <code>height</code>.</td><td>Secciones, párrafos y contenedores (<code>div</code>, <code>p</code>, <code>section</code>).</td></tr>
+<tr><td><code>inline</code></td><td>Fluye dentro de una línea de texto. <code>width</code> y <code>height</code> no controlan su caja como en un bloque.</td><td>Partes de texto, enlaces y énfasis (<code>span</code>, <code>a</code>, <code>strong</code>).</td></tr>
+<tr><td><code>inline-block</code></td><td>Se coloca en la línea como un elemento en línea, pero permite definir ancho y alto.</td><td>Pequeñas cajas, etiquetas o botones que deben quedar uno junto a otro.</td></tr>
+<tr><td><code>flex</code> / <code>grid</code></td><td>El elemento se comporta como bloque y activa un modelo de distribución para sus hijos directos.</td><td>Menús y filas con Flexbox; tarjetas y filas/columnas con Grid.</td></tr>
+<tr><td><code>inline-flex</code> / <code>inline-grid</code></td><td>Activa Flexbox o Grid por dentro, pero la caja exterior puede fluir junto al texto.</td><td>Controles compactos integrados en una línea.</td></tr>
+<tr><td><code>none</code></td><td>No pinta la caja ni reserva espacio en el diseño.</td><td>Ocultar contenido cuando el estado de la interfaz lo requiere.</td></tr>
+</tbody></table></div>
+<p>Estos son valores de uso frecuente, no los únicos. Por ejemplo, elementos HTML como botones o imágenes tienen sus propios valores iniciales de presentación. Las reglas CSS pueden cambiarlos, pero no cambian el significado semántico del HTML.</p>
+<h3 id="comparar-block-inline-inline-block">Comparar <code>block</code>, <code>inline</code> e <code>inline-block</code></h3>
+<p>En la muestra, cada tarjeta enseña qué sucede con varias cajas. Prueba a cambiar el valor de <code>display</code> en el inspector del navegador:</p>
+<div class="display-demo-grid">
+  <div class="display-demo display-block"><h4><code>block</code></h4><span class="display-piece">Caja A</span><span class="display-piece">Caja B</span></div>
+  <div class="display-demo display-inline"><h4><code>inline</code></h4><span class="display-piece">Caja A</span><span class="display-piece">Caja B</span></div>
+  <div class="display-demo display-inline-block"><h4><code>inline-block</code></h4><span class="display-piece">Caja A</span><span class="display-piece">Caja B</span></div>
+</div>
+<pre><code class="language-css">.bloque { display: block; }
+.en-linea { display: inline; }
+.caja-en-linea { display: inline-block; width: 8rem; }</code></pre>
+<p>En <code>inline</code>, las cajas quedan dentro del flujo del texto; las dimensiones de ancho y alto no funcionan como en un bloque. En <code>inline-block</code>, puedes definir esas dimensiones sin forzar que cada caja empiece en una línea nueva.</p>
+<h3 id="display-flex-y-grid">Usar <code>display</code> para organizar hijos</h3>
+<p><code>display: flex</code> activa Flexbox en los <strong>hijos directos</strong>; <code>display: grid</code> activa Grid. No es lo mismo que aplicar <code>display</code> a cada hijo. En estas muestras, los mismos elementos se distribuyen como fila flexible o como cuadrícula:</p>
+<div class="display-layout-examples">
+  <div class="display-layout-demo"><h4><code>display: flex</code></h4><div class="display-flex-demo"><span>Uno</span><span>Dos</span><span>Tres</span></div></div>
+  <div class="display-layout-demo"><h4><code>display: grid</code></h4><div class="display-grid-demo"><span>Uno</span><span>Dos</span><span>Tres</span></div></div>
+</div>
+<pre><code class="language-css">.fila {
+  display: flex;
+  gap: .5rem;
+}
+
+.cuadricula {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .5rem;
+}</code></pre>
+<p>Elige Flexbox para distribuir contenido principalmente en una dirección (fila o columna) y Grid cuando te convenga controlar filas y columnas a la vez. Se desarrollan en las secciones <a href="#15-flexbox">Flexbox</a> y <a href="#16-css-grid">Grid</a>.</p>
+<h3 id="ocultar-con-display">Ocultar no siempre significa lo mismo</h3>
+<ul>
+<li><code>display: none</code> quita el elemento del diseño; los elementos siguientes ocupan su espacio. Normalmente tampoco queda disponible para tecnologías de asistencia.</li>
+<li><code>visibility: hidden</code> lo hace invisible, pero conserva el espacio que ocupaba.</li>
+<li><code>opacity: 0</code> lo vuelve transparente, pero conserva espacio y puede seguir recibiendo interacción o foco. Si se usa para ocultar controles, hay que gestionar también su interactividad y accesibilidad.</li>
+</ul>
+<pre><code class="language-css">.oculto-y-sin-espacio { display: none; }
+.invisible-pero-con-espacio { visibility: hidden; }
+.transparente-pero-presente { opacity: 0; }</code></pre>
+<p><code>display: contents</code> es otro valor menos frecuente: elimina la caja del contenedor y deja que sus hijos participen directamente en el diseño del padre. Úsalo con cuidado y comprueba la accesibilidad; para ejercicios básicos suele ser suficiente con Flexbox o Grid.</p>
+<h3 id="alineacion-no-es-display">Alineación: elige la herramienta adecuada</h3>
+<ul>
+<li><code>text-align: center</code> alinea el contenido en línea (como texto) dentro de un bloque; no centra por sí mismo el bloque en la página.</li>
+<li><code>justify-content</code> y <code>align-items</code> distribuyen o alinean hijos en Flexbox o Grid. Su significado depende de los ejes del modelo: <a href="#15-flexbox">consulta Flexbox</a>.</li>
+<li><code>vertical-align</code> se aplica a elementos en línea, en línea-bloque y celdas de tabla; no es una herramienta general para centrar bloques. En imágenes en línea puede ayudar a ajustar su alineación con el texto.</li>
+<li><code>gap</code> separa los hijos de Flexbox o Grid sin añadir margen a los bordes exteriores del contenedor.</li>
+</ul>
+<h2 id="15-flexbox">15. Flexbox</h2>
+<p>Flexbox organiza elementos principalmente en <strong>una dimensión</strong>: una fila o una columna.</p>
+<pre><code class="language-css">.menu {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}</code></pre>
+<ul>
+<li><code>display: flex</code> activa el modelo en el contenedor. Sus hijos directos pasan a ser elementos flexibles.</li>
+<li><code>flex-direction: row | column</code> define el eje principal; también existen <code>row-reverse</code> y <code>column-reverse</code>.</li>
+<li><code>justify-content</code> distribuye espacio a lo largo del eje principal (<code>center</code>, <code>space-between</code>, <code>space-around</code>, <code>space-evenly</code>, entre otros).</li>
+<li><code>align-items</code> alinea elementos en el eje transversal (<code>center</code>, <code>flex-start</code>, <code>flex-end</code>, <code>stretch</code>).</li>
+<li><code>flex-wrap: wrap</code> permite que los elementos salten a otra línea.</li>
+<li><code>gap</code> controla la separación.</li>
+</ul>
+<p>Cada elemento puede usar <code>flex-grow</code>, <code>flex-shrink</code> y <code>flex-basis</code>. La abreviatura <code>flex: 0 0 75%</code> significa, en orden, no crecer, no encogerse y partir de un 75% del espacio base. En <code>scroll-horizontal.css</code>, cada sección tiene <code>flex: 0 0 75%</code>, de modo que aparecen paneles horizontales de ese ancho.</p>
+<p>En los menús de los ejercicios se aplica <code>display: flex</code> a listas para ponerlas en línea, y <code>flex-direction: column</code> para apilarlas.</p>
+<h2 id="16-css-grid">16. CSS Grid</h2>
+<p>Grid permite diseñar en <strong>dos dimensiones</strong>: filas y columnas.</p>
+<pre><code class="language-css">.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
+}</code></pre>
+<ul>
+<li><code>grid-template-columns</code> define columnas; <code>grid-template-rows</code> define filas.</li>
+<li><code>repeat(3, 1fr)</code> crea tres columnas del mismo tamaño.</li>
+<li><code>fr</code> reparte el espacio disponible.</li>
+<li><code>minmax(mínimo, máximo)</code> define límites de una pista.</li>
+<li><code>auto-fit</code> y <code>auto-fill</code> repiten tantas columnas como quepan; <code>auto-fit</code> puede expandir las pistas vacías.</li>
+<li><code>gap</code> separa filas y columnas.</li>
+</ul>
+<p><code>estilos-viajes.css</code> usa <code>repeat(auto-fit, minmax(min(100%, 29rem), 1fr))</code> para que las tarjetas cambien de número de columnas según el espacio. Es un patrón fluido que reduce la necesidad de muchos breakpoints.</p>
+<p>Para alinear un elemento dentro de su celda se usan <code>justify-self</code>, <code>align-self</code> o la abreviatura <code>place-self</code>; para alinear la cuadrícula completa, <code>justify-content</code>, <code>align-content</code> o <code>place-content</code>.</p>
+<h2 id="17-posicionamiento-y-capas">17. Posicionamiento y capas</h2>
+<p><code>position</code> determina cómo se ubica una caja:</p>
+<ul>
+<li><code>static</code>: posición normal, valor inicial.</li>
+<li><code>relative</code>: permanece en el flujo, pero puede desplazarse con <code>top</code>, <code>right</code>, <code>bottom</code> o <code>left</code>. También crea un contexto de referencia para hijos <code>absolute</code>.</li>
+<li><code>absolute</code>: sale del flujo normal y se coloca respecto al ancestro posicionado más cercano (o a otro bloque de referencia).</li>
+<li><code>fixed</code>: se fija al viewport; normalmente permanece en la misma ubicación al desplazar la página.</li>
+<li><code>sticky</code>: se comporta como elemento normal hasta alcanzar un umbral de desplazamiento, después queda fijado dentro de su contenedor.</li>
+</ul>
+<p>Ejemplo típico:</p>
+<pre><code class="language-css">.tarjeta {
+  position: relative;
+}
+
+.etiqueta {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}</code></pre>
+<p><code>z-index</code> cambia el orden de superposición de elementos posicionados o que participan en ciertos contextos. Un número más alto no garantiza quedar encima de todo: los contextos de apilamiento creados por propiedades como <code>transform</code>, <code>opacity</code> y otras pueden aislar las capas.</p>
+<p>En <code>menu-pantalla-completa.html</code>, <code>main</code> es <code>position: relative</code> y el menú es <code>position: absolute</code>; por eso el menú se referencia a <code>main</code>. En los ejercicios de scroll, la barra de navegación usa <code>position: fixed</code> para permanecer en pantalla.</p>
+<h2 id="18-fondos-imágenes-y-recortes">18. Fondos, imágenes y recortes</h2>
+<h3 id="bordes-y-sombras">Bordes y sombras</h3>
+<pre><code class="language-css">.panel {
+  border: 1px solid #222;
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 20%);
+}</code></pre>
+<p><code>border</code> acepta grosor, estilo y color. <code>border-radius</code> redondea esquinas; <code>999px</code> suele crear extremos completamente redondeados. <code>box-shadow</code> recibe desplazamiento horizontal, desplazamiento vertical, desenfoque, expansión opcional y color.</p>
+<h3 id="fondos">Fondos</h3>
+<pre><code class="language-css">.hero {
+  background-image: url("paisaje.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}</code></pre>
+<ul>
+<li><code>background-image</code> carga una imagen decorativa o de composición.</li>
+<li><code>background-size: cover</code> cubre toda la caja, recortando lo que no quepa.</li>
+<li><code>contain</code> muestra la imagen entera, pero puede dejar espacios.</li>
+<li><code>background-position</code> cambia la zona visible; <code>background-repeat</code> controla la repetición.</li>
+</ul>
+<p>Si la imagen transmite contenido, usa <code>&lt;img&gt;</code> con texto <code>alt</code>; una imagen de fondo no tiene alternativa textual accesible por sí sola. En <code>scroll-horizontal.css</code> las imágenes se aplican como fondos porque son decorativas para el panel.</p>
+<h3 id="recorte-y-desbordamiento">Recorte y desbordamiento</h3>
+<ul>
+<li><code>overflow: visible | hidden | auto | scroll</code> decide qué hacer con contenido que rebasa una caja.</li>
+<li><code>overflow-x</code> y <code>overflow-y</code> configuran cada eje.</li>
+<li><code>clip-path: circle(...)</code> o <code>clip-path: inset(...)</code> recortan visualmente una región.</li>
+<li>El recorte no elimina el contenido de la página semánticamente; evalúa el foco y la accesibilidad de elementos ocultos.</li>
+</ul>
+<p><code>menu-pantalla-completa.html</code> anima <code>clip-path</code> para revelar el menú como un círculo. <code>menu-deslizable.css</code> usa <code>clip-path: inset(...)</code> para ocultarlo desde un lateral. <code>overflow: hidden</code> puede impedir que se vea el contenido que queda fuera de un contenedor; úsalo intencionalmente porque también puede recortar foco, sombras o contenido ampliado.</p>
+<h2 id="19-estados-pseudoelementos-y-efectos">19. Estados, pseudoelementos y efectos</h2>
+<h3 id="pseudoclases">Pseudoclases</h3>
+<p>Una pseudoclase selecciona un elemento que está en un estado o posición concreta:</p>
+<ul>
+<li><code>:hover</code>: puntero encima.</li>
+<li><code>:focus</code>: tiene foco.</li>
+<li><code>:focus-visible</code>: tiene foco visible, habitualmente al navegar con teclado.</li>
+<li><code>:active</code>: se está activando.</li>
+<li><code>:checked</code>: checkbox o radio marcado.</li>
+<li><code>:disabled</code>: control desactivado.</li>
+<li><code>:required</code> / <code>:valid</code> / <code>:invalid</code>: estados de validación.</li>
+<li><code>:first-child</code>, <code>:last-child</code>, <code>:nth-child(...)</code>: posición entre hermanos.</li>
+<li><code>:not(...)</code>: excluye elementos que cumplen otra condición.</li>
+<li><code>:has(...)</code>: selecciona un elemento según su contenido o descendientes.</li>
+<li><code>:target</code>: elemento indicado en el fragmento de la URL.</li>
+</ul>
+<p>Ejemplo:</p>
+<pre><code class="language-css">a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}</code></pre>
+<h3 id="pseudoelementos">Pseudoelementos</h3>
+<p>Un pseudoelemento representa una parte del elemento o genera una caja de presentación:</p>
+<pre><code class="language-css">.enlace::after {
+  content: "";
+  display: block;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease;
+}
+
+.enlace:hover::after,
+.enlace:focus-visible::after {
+  transform: scaleX(1);
+}</code></pre>
+<ul>
+<li><code>::before</code> y <code>::after</code> generan contenido de presentación antes o después del contenido del elemento. Necesitan <code>content</code>, aunque sea <code>""</code>.</li>
+<li><code>::selection</code> cambia el aspecto del texto seleccionado.</li>
+<li><code>::placeholder</code> cambia la apariencia del texto de ayuda en un control.</li>
+</ul>
+<p>No pongas información esencial, texto importante o controles interactivos en <code>::before</code>/<code>::after</code>: ese contenido generado no es una estructura HTML equivalente.</p>
+<h3 id="transformaciones-y-transiciones">Transformaciones y transiciones</h3>
+<ul>
+<li><code>transform: translate(...)</code>, <code>scale(...)</code>, <code>rotate(...)</code> y <code>skew(...)</code> modifican visualmente un elemento sin reorganizar el flujo normal.</li>
+<li><code>transition</code> suaviza el cambio entre valores de estado: <code>transition: transform 200ms ease</code>.</li>
+<li><code>transition-duration</code>, <code>transition-delay</code>, <code>transition-property</code> y <code>transition-timing-function</code> detallan la transición.</li>
+<li><code>transform-origin</code> cambia el punto desde el que gira o escala.</li>
+</ul>
+<p>Las transiciones no crean el estado que las activa; hace falta una regla diferente, por ejemplo <code>:hover</code>, <code>:checked</code> o una clase añadida por JavaScript. En <code>estilo-cerveza.css</code>, el indicador del menú cambia de posición según el radio marcado y <code>transition</code> anima el cambio. Es mejor animar <code>transform</code> y <code>opacity</code> que propiedades que fuerzan recálculos de diseño, cuando el efecto lo permita.</p>
+<h2 id="20-responsive-y-contenido-adaptable">20. Responsive y contenido adaptable</h2>
+<p>Un diseño responsive se adapta a anchuras, alturas, zoom, orientación y contenido, no solo a un modelo concreto de móvil.</p>
+<h3 id="estrategias">Estrategias</h3>
+<ol>
+<li>Añade la etiqueta <code>viewport</code> al HTML.</li>
+<li>Empieza por contenido fluido: <code>width: 100%</code>, <code>max-width</code>, Grid/Flexbox y unidades relativas.</li>
+<li>Evita anchos y alturas fijos si el texto o la pantalla pueden variar.</li>
+<li>Usa media queries solo cuando el contenido necesite un cambio de diseño.</li>
+<li>Comprueba que no hay desplazamiento horizontal accidental y que el zoom no recorta nada.</li>
+</ol>
+<pre><code class="language-css">.contenedor {
+  width: min(92%, 70rem);
+  margin-inline: auto;
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .columnas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}</code></pre>
+<p>Una media query condiciona reglas a características del dispositivo o viewport:</p>
+<pre><code class="language-css">@media (max-width: 40rem) { ... }
+@media (orientation: landscape) { ... }
+@media (prefers-reduced-motion: reduce) { ... }</code></pre>
+<p><code>max-width</code> aplica hasta un límite; <code>min-width</code>, desde ese límite. La unidad <code>rem</code> hace que el breakpoint se base en la escala tipográfica del navegador.</p>
+<h3 id="imágenes-y-vídeo-adaptables">Imágenes y vídeo adaptables</h3>
+<pre><code class="language-css">img,
+video {
+  max-width: 100%;
+  height: auto;
+}</code></pre>
+<p><code>object-fit: cover</code> rellena una caja recortando la imagen; <code>contain</code> la muestra entera. <code>object-position</code> ajusta el recorte. <code>aspect-ratio: 16 / 9</code> fija una proporción sin necesitar calcular manualmente ambas dimensiones. En <code>responsive.html</code> aparecen <code>width</code>, <code>height</code>, <code>aspect-ratio</code> y <code>&lt;picture&gt;</code>; cuida que <code>object-fit</code> se aplique a elementos que realmente contienen una imagen y que dimensiones fijas no deformen el recurso.</p>
+<h2 id="21-interacciones-solo-con-html-y-css">21. Interacciones solo con HTML y CSS</h2>
+<p>Con HTML semántico y selectores de estado se pueden construir efectos sencillos sin JavaScript. Los ejercicios de menú usan radios/checkboxes y selectores como <code>:checked</code>, <code>+</code> y <code>~</code>.</p>
+<h3 id="checkbox-para-abrircerrar-un-panel">Checkbox para abrir/cerrar un panel</h3>
+<pre><code class="language-html">&lt;input type="checkbox" id="abrir-menu"&gt;
+&lt;label for="abrir-menu"&gt;Mostrar menú&lt;/label&gt;
+&lt;nav class="panel-menu"&gt;...&lt;/nav&gt;</code></pre>
+<pre><code class="language-css">.panel-menu {
+  display: none;
+}
+
+#abrir-menu:checked ~ .panel-menu {
+  display: block;
+}</code></pre>
+<p><code>~</code> selecciona un hermano posterior que comparte padre. <code>+</code> selecciona solo el hermano inmediato, por ejemplo <code>input:checked + label</code>. Por eso el orden y la relación de los elementos en el HTML importan.</p>
+<h3 id="cuándo-elegir-cada-control">Cuándo elegir cada control</h3>
+<ul>
+<li><strong>Checkbox</strong>: estado independiente que puede alternarse; tiene marcado y desmarcado.</li>
+<li><strong>Radio</strong>: selección entre varias opciones que comparten <code>name</code>.</li>
+<li><strong>Enlace</strong>: navegar a otra URL o a una sección.</li>
+<li><strong>Botón</strong>: ejecutar una acción.</li>
+</ul>
+<p>Un menú con estados combinados puede volverse frágil si se representa con muchos radios escondidos, estilos por <code>nth-child()</code> y reglas muy dependientes del orden del HTML. Además, <code>display: none</code> saca el contenido del orden de foco y del árbol de accesibilidad; un control con <code>opacity: 0</code> puede seguir recibiendo foco. Para un menú real, mantén un botón accesible con nombre y estado (por ejemplo <code>aria-expanded</code> actualizado por JavaScript), o usa una solución nativa apropiada; CSS por sí solo no actualiza atributos ARIA ni implementa toda la lógica de teclado.</p>
+<p>No ocultes controles importantes con <code>display: none</code> si el usuario debe poder descubrirlos y operarlos. Si ocultas visualmente un input para dar estilo al <code>label</code>, conserva el acceso por teclado y un indicador de foco visible, y prueba con tecnologías de asistencia.</p>
+<h2 id="22-scroll-animaciones-y-movimiento">22. Scroll, animaciones y movimiento</h2>
+<h3 id="desplazamiento-y-ajuste-de-paneles">Desplazamiento y ajuste de paneles</h3>
+<ul>
+<li><code>overflow-x: auto</code> o <code>overflow-y: auto</code> permite desplazarse cuando el contenido desborda.</li>
+<li><code>scroll-behavior: smooth</code> suaviza desplazamientos programáticos o enlaces a fragmentos; no es necesario para que el scroll exista.</li>
+<li><code>scroll-snap-type: x proximity</code> o <code>y mandatory</code> configura el ajuste de posición en el eje correspondiente. <code>mandatory</code> puede sentirse restrictivo; elige el comportamiento según el contenido.</li>
+<li><code>scroll-snap-align: center</code> alinea cada panel cuando termina el desplazamiento.</li>
+<li><code>scrollbar-width</code> y <code>scrollbar-color</code> permiten personalizar algunas barras, pero el soporte visual varía por navegador.</li>
+</ul>
+<p>Los archivos <code>scroll-horizontal.css</code> y <code>scroll-vertical.css</code> crean paneles flexibles con ajuste al centro y una barra de navegación fija. Para una navegación comprensible, conserva nombres descriptivos en los enlaces y destinos reales en <code>id</code>.</p>
+<h3 id="animaciones">Animaciones</h3>
+<pre><code class="language-css">.elemento {
+  animation: aparecer 500ms ease both;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}</code></pre>
+<p><code>@keyframes</code> define estados de una animación; <code>animation</code> configura su nombre, duración, curva, demora, iteraciones y modo de relleno. <code>both</code> conserva el estado inicial/final durante la demora y después de terminar. Una transición ocurre entre estados; una animación con <code>@keyframes</code> puede ejecutarse aunque no haya interacción.</p>
+<p>Los ejercicios de scroll usan <code>scroll-timeline</code> y <code>animation-timeline</code> para vincular el progreso de una barra al desplazamiento. Es una función moderna cuya disponibilidad depende del navegador; considera una alternativa y no hagas depender información esencial de ella.</p>
+<p>Respeta la preferencia del usuario por reducir movimiento:</p>
+<pre><code class="language-css">@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}</code></pre>
+<p>Usa movimiento breve y con propósito; evita animaciones que distraigan o parpadeen.</p>
+<h2 id="23-buenas-prácticas-accesibilidad-y-errores-comunes">23. Buenas prácticas, accesibilidad y errores comunes</h2>
+<h3 id="html">HTML</h3>
+<ul>
+<li>Usa <code>lang="es"</code> si la página está en español y no olvides <code>charset</code> y <code>viewport</code>.</li>
+<li>Mantén encabezados jerárquicos y emplea elementos semánticos.</li>
+<li>Asocia cada etiqueta de formulario con su input y conserva <code>name</code> para enviar datos.</li>
+<li>Pon un texto <code>alt</code> útil a imágenes informativas y <code>alt=""</code> a las decorativas.</li>
+<li>Un <code>id</code> debe ser único; las clases se reutilizan.</li>
+<li>Usa <code>&lt;a&gt;</code> para navegar y <code>&lt;button&gt;</code> para acciones.</li>
+<li>Cierra y anida correctamente las etiquetas. No uses espacios o saltos <code>&lt;br&gt;</code> para maquetar.</li>
+<li>No dejes enlaces ficticios <code>href="#"</code> en la versión terminada; pueden saltar al comienzo de la página.</li>
+</ul>
+<h3 id="css">CSS</h3>
+<ul>
+<li>Separa estructura y presentación; usa nombres de clase que describan la función (<code>.tarjeta-destino</code>, <code>.menu-principal</code>).</li>
+<li>Evita selectores demasiado amplios, como estilizar todos los <code>div</code>, <code>label</code> o <code>span</code> cuando las páginas tienen varios componentes. Una clase explícita reduce efectos secundarios.</li>
+<li>Evita depender de <code>nth-child()</code> para identificar componentes con significado: basta insertar un elemento y cambia la selección.</li>
+<li>Usa <code>box-sizing: border-box</code>, espaciado consistente y unidades fluidas.</li>
+<li>No ocultes el foco; crea estados <code>:focus-visible</code> claros.</li>
+<li>Comprueba contraste, zoom, teclado y pantallas estrechas.</li>
+<li>Evita alturas fijas para texto variable; usa <code>min-height</code> si necesitas una altura mínima.</li>
+<li>Un elemento visualmente oculto y uno eliminado con <code>display: none</code> no se comportan igual.</li>
+<li>No confíes en que una función CSS reciente (por ejemplo <code>:has()</code>, <code>light-dark()</code> o animaciones ligadas al scroll) exista en todos los navegadores objetivo.</li>
+</ul>
+<h3 id="detalles-que-conviene-revisar-en-los-ejercicios">Detalles que conviene revisar en los ejercicios</h3>
+<ul>
+<li>Varias páginas tienen <code>lang="en"</code> aunque el contenido esté en español; conviene cambiarlo a <code>es</code>.</li>
+<li>Las etiquetas <code>&lt;label&gt;</code> deben estar asociadas a un control real; los nombres de radio suelen identificar el grupo en el input, no en la etiqueta.</li>
+<li>Los radios usados como interruptor no permiten desmarcarse con una segunda pulsación. Para alternar abierto/cerrado, un checkbox puede representar mejor el estado; para navegación entre opciones, es preferible usar enlaces o botones con el comportamiento adecuado.</li>
+<li><code>estilo-cerveza.css</code> usa <code>nth-child()</code> y reglas que dependen del orden y estructura concretos del HTML. Para un proyecto ampliable, añade clases explícitas.</li>
+<li>En <code>menu-deslizable.html</code>, las opciones de la lista son texto en <code>&lt;li&gt;</code>, no enlaces; si llevan a otras páginas o secciones, deben ser <code>&lt;a href="..."&gt;</code>.</li>
+<li>En <code>menu-pantalla-completa.html</code>, <code>onclick</code> introduce JavaScript en línea y el <code>label</code> también cambia la URL. Para navegar, un <code>&lt;a href="#opcion1"&gt;Inicio&lt;/a&gt;</code> resulta más claro y funciona sin lógica de clic. El panel <code>span</code> no tiene por qué representar un control; usa un enlace o botón semántico.</li>
+<li><code>display: none</code> es práctico para un panel que debe desaparecer, pero no es suficiente para una implementación accesible de un menú interactivo.</li>
+<li>Algunas medidas de los ejemplos, como <code>height: 50vh</code> o <code>overflow: hidden</code>, pueden cortar contenido con poco alto de pantalla o con zoom. Comprueba el comportamiento con contenido real, no solo con la vista inicial.</li>
+<li><code>object-fit</code> controla el encaje de una imagen o vídeo dentro de su caja; no controla el ajuste de un fondo CSS. Para un fondo se usa <code>background-size</code>.</li>
+</ul>
+<h2 id="24-método-de-trabajo-y-depuración">24. Método de trabajo y depuración</h2>
+<ol>
+<li><strong>Define el contenido</strong>: qué información y acciones necesita la página.</li>
+<li><strong>Escribe HTML semántico</strong>: estructura primero; añade clases solo donde ayuden a diseñar o identificar componentes.</li>
+<li><strong>Comprueba los vínculos</strong>: CSS, imágenes, fuentes, <code>href</code>, <code>for</code> e <code>id</code>.</li>
+<li><strong>Aplica una base CSS</strong>: tipografía, colores, <code>box-sizing</code> y contenedores.</li>
+<li><strong>Construye la distribución</strong>: Flexbox para una dimensión; Grid para filas y columnas; flujo normal para el contenido.</li>
+<li><strong>Adapta el diseño</strong>: deja que el contenido fluya y añade breakpoints cuando hagan falta.</li>
+<li><strong>Añade estados y movimiento</strong>: hover, foco, marcado, transiciones; comprueba teclado y movimiento reducido.</li>
+<li><strong>Prueba el resultado</strong>: móvil, escritorio, zoom, teclado, contenido largo e imágenes que tarden o fallen.</li>
+</ol>
+<p>Si algo no funciona:</p>
+<ul>
+<li>Comprueba que la etiqueta CSS esté bien cerrada y que cada declaración tenga <code>:</code>.</li>
+<li>Comprueba el nombre de clase y el punto (<code>.tarjeta</code>) o id y almohadilla (<code>#cabecera</code>).</li>
+<li>Comprueba la ruta y el nombre del archivo enlazado, incluyendo mayúsculas.</li>
+<li>Mira en las herramientas del navegador si la regla aparece tachada por otra de mayor prioridad.</li>
+<li>Inspecciona la caja: ancho, alto, margen, relleno, <code>display</code>, posición y <code>overflow</code>.</li>
+<li>Para selectores con <code>+</code> o <code>~</code>, confirma que los elementos sean hermanos y estén en el orden esperado.</li>
+<li>Prueba con un ejemplo mínimo para separar un problema de HTML de uno de CSS.</li>
+</ul>
+<h2 id="25-ejemplo-completo">25. Ejemplo completo</h2>
+<p>El siguiente ejemplo aplica estructura semántica, formulario accesible, tarjetas con Grid, estilos responsive y foco visible:</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Destinos favoritos&lt;/title&gt;
+  &lt;link rel="stylesheet" href="estilos.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="cabecera"&gt;
+    &lt;a class="marca" href="/"&gt;Viajes&lt;/a&gt;
+    &lt;nav aria-label="Navegación principal"&gt;
+      &lt;ul class="navegacion"&gt;
+        &lt;li&gt;&lt;a href="#destinos"&gt;Destinos&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#suscripcion"&gt;Suscripción&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section id="destinos" class="contenedor"&gt;
+      &lt;h1&gt;Destinos favoritos&lt;/h1&gt;
+      &lt;div class="tarjetas"&gt;
+        &lt;article class="tarjeta"&gt;
+          &lt;img src="barcelona.jpg" alt="Edificios de Barcelona al atardecer"&gt;
+          &lt;div class="tarjeta-contenido"&gt;
+            &lt;h2&gt;Barcelona&lt;/h2&gt;
+            &lt;p&gt;Una ciudad para disfrutar de la arquitectura y el mar.&lt;/p&gt;
+            &lt;a href="barcelona.html"&gt;Descubrir Barcelona&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/article&gt;
+        &lt;article class="tarjeta"&gt;
+          &lt;img src="bilbao.jpg" alt="Museo junto a la ría de Bilbao"&gt;
+          &lt;div class="tarjeta-contenido"&gt;
+            &lt;h2&gt;Bilbao&lt;/h2&gt;
+            &lt;p&gt;Arte, gastronomía y paseos junto a la ría.&lt;/p&gt;
+            &lt;a href="bilbao.html"&gt;Descubrir Bilbao&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/article&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section id="suscripcion" class="contenedor"&gt;
+      &lt;h2&gt;Recibe novedades&lt;/h2&gt;
+      &lt;form action="/suscripcion" method="post"&gt;
+        &lt;label for="correo"&gt;Correo electrónico&lt;/label&gt;
+        &lt;input id="correo" name="correo" type="email" autocomplete="email" required&gt;
+        &lt;button type="submit"&gt;Suscribirme&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre><code class="language-css">:root {
+  color-scheme: light;
+  --color-fondo: #f7f4ef;
+  --color-texto: #202020;
+  --color-acento: #9c2113;
+  --ancho-contenido: 72rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.cabecera,
+.contenedor {
+  width: min(92%, var(--ancho-contenido));
+  margin-inline: auto;
+}
+
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1rem;
+}
+
+.navegacion {
+  display: flex;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
+}
+
+.tarjeta {
+  overflow: hidden;
+  border-radius: 1rem;
+  background: white;
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 10%);
+}
+
+.tarjeta img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.tarjeta-contenido {
+  padding: 1rem;
+}
+
+a {
+  color: var(--color-acento);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 35rem) {
+  .cabecera {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}</code></pre>
+<h2 id="26-glosario-rápido">26. Glosario rápido</h2>
+<ul>
+<li><strong>Elemento</strong>: etiqueta, atributos y contenido considerados como una unidad, por ejemplo <code>&lt;a href="/"&gt;Inicio&lt;/a&gt;</code>.</li>
+<li><strong>Atributo</strong>: opción o dato de un elemento, por ejemplo <code>href</code>, <code>id</code> o <code>alt</code>.</li>
+<li><strong>Selector</strong>: patrón CSS que identifica a qué elementos aplicar reglas.</li>
+<li><strong>Declaración</strong>: pareja propiedad y valor dentro de una regla, como <code>color: red;</code>.</li>
+<li><strong>Cascada</strong>: mecanismo para decidir qué estilos prevalecen cuando varias reglas se aplican.</li>
+<li><strong>Especificidad</strong>: prioridad comparativa de los selectores CSS.</li>
+<li><strong>DOM</strong>: representación estructurada del documento HTML que usa el navegador.</li>
+<li><strong>Viewport</strong>: área visible de la página dentro del navegador.</li>
+<li><strong>Breakpoint</strong>: punto en el que una media query cambia el diseño.</li>
+<li><strong>Responsive</strong>: diseño que se adapta a distintas condiciones de pantalla y uso.</li>
+<li><strong>Semántica</strong>: significado que transmite un elemento, además de su presentación.</li>
+<li><strong>Accesibilidad</strong>: posibilidad de percibir, entender y usar la página con distintas capacidades, dispositivos y tecnologías de asistencia.</li>
+</ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Biblioteca</title>
+    <link rel="stylesheet" href="biblioteca.css">
+    <script src="biblioteca.js" defer></script>
+</head>
+<body>
+
+    <div id="registrar">
+        <form action="#">
+            <h1>Registrate</h1>
+
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre">
+
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" name="usuario">
+
+            <label for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" name="contrasena">
+
+            <input type="submit" value="Registrese">
+
+        </form>
+
+        <a href="biblioteca.html">Validar</a>
+    </div>
+
+    <div id="formulario">
+        <form action="#">
+            <h1>Inicia sesión</h1>
+
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" name="usuario">
+
+            <label for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" name="contrasena">
+
+            <input type="submit" value="Iniciar sesión">
+        </form>
+    </div>
+
+    <header>
+        <p id="diaHoy"></p>
+        <button><img src="logout.svg" style="color: black"></button>
+    </header>
+
+    <div id="listado">
+        <h1 id="saludo">Bienvenido</h1>
+        <p id="libros"></p>
+    </div>
+
+</body>
+</html>
